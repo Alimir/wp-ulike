@@ -184,6 +184,10 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 				if ( isset( $dismissed[ $id ] ) ) {
 					continue;
 				}
+				// Stored copies are hours old, so the show window is checked here.
+				if ( ( ! empty( $item['starts'] ) && $item['starts'] > $context['current_time'] ) || ( ! empty( $item['ends'] ) && $item['ends'] <= $context['current_time'] ) ) {
+					continue;
+				}
 				if ( 'general' !== $item['audience'] && $build !== $item['audience'] ) {
 					continue;
 				}
@@ -426,6 +430,8 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 				'rules'    => $rules,
 				'button'   => $button,
 				'modified' => isset( $raw['modified'] ) ? absint( $raw['modified'] ) : 0,
+				'starts'   => isset( $raw['starts'] ) ? absint( $raw['starts'] ) : 0,
+				'ends'     => isset( $raw['ends'] ) ? absint( $raw['ends'] ) : 0,
 			);
 		}
 
