@@ -166,6 +166,10 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 				'overview_today'     => (int) $live['today'],
 				'overview_yesterday' => (int) $live['yesterday'],
 				'build_type'         => $build,
+				'days_active'        => wp_ulike_get_days_since_activation(),
+				'plugin_version'     => WP_ULIKE_VERSION,
+				'pro_version'        => defined( 'WP_ULIKE_PRO_VERSION' ) ? (string) WP_ULIKE_PRO_VERSION : '',
+				'active_plugin'      => self::active_plugins(),
 			);
 
 			usort(
@@ -206,7 +210,8 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 		}
 
 		/* ------------------------------------------------------------------
-		 * Rules: same meaning as in the Statistics notifications
+		 * Rules: same meaning as in the Statistics notifications, plus
+		 * days_active, plugin_version, pro_version and active_plugin.
 		 * ------------------------------------------------------------------ */
 
 		/**
@@ -241,11 +246,38 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 		 * @return bool
 		 */
 		protected static function rule_matches( $rule, $context ) {
-			$param = $rule['param'];
-			$have  = $context[ $param ];
-			$want  = $rule['value'];
+			$param    = $rule['param'];
+			$operator = $rule['operator'];
+			$have     = $context[ $param ];
+			$want     = $rule['value'];
+
+			if ( '!=empty' === $operator ) {
+				return null !== $have && '' !== $have && array() !== $have;
+			}
+			if ( '==empty' === $operator ) {
+				return null === $have || '' === $have || array() === $have;
+			}
+			// An unknown value, such as the install date on some old sites,
+			// matches nothing, so "used for over a year" never guesses.
+			if ( null === $have ) {
+				return false;
+			}
 
 			switch ( $param ) {
+				case 'active_plugin':
+					$active = in_array( sanitize_key( $want ), $have, true );
+					return '!=' === $operator ? ! $active : ( '==' === $operator && $active );
+				case 'plugin_version':
+				case 'pro_version':
+					$compare = array(
+						'==' => 'eq',
+						'!=' => 'ne',
+						'>'  => 'gt',
+						'<'  => 'lt',
+						'>=' => 'ge',
+						'<=' => 'le',
+					);
+					return '' !== $have && '' !== $want && isset( $compare[ $operator ] ) && version_compare( $have, $want, $compare[ $operator ] );
 				case 'current_time':
 					$want = self::parse_time( $want );
 					if ( null === $want ) {
@@ -265,7 +297,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 					$want = (float) $want;
 			}
 
-			switch ( $rule['operator'] ) {
+			switch ( $operator ) {
 				case '==':
 					return $have === $want || ( is_numeric( $have ) && is_numeric( $want ) && (float) $have === (float) $want );
 				case '!=':
@@ -280,10 +312,6 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 					return $have <= $want;
 				case '==contains':
 					return is_string( $have ) && is_string( $want ) && '' !== $want && false !== strpos( $have, $want );
-				case '!=empty':
-					return null !== $have && '' !== $have;
-				case '==empty':
-					return null === $have || '' === $have;
 			}
 
 			return false;
@@ -311,6 +339,26 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 		 */
 		protected static function lang( $value ) {
 			return substr( strtolower( (string) $value ), 0, 2 );
+		}
+
+		/**
+		 * Folder names of active plugins, such as "buddypress" or "woocommerce".
+		 *
+		 * @return string[]
+		 */
+		protected static function active_plugins() {
+			$files = (array) get_option( 'active_plugins', array() );
+			if ( is_multisite() ) {
+				$files = array_merge( $files, array_keys( (array) get_site_option( 'active_sitewide_plugins', array() ) ) );
+			}
+
+			$slugs = array();
+			foreach ( $files as $file ) {
+				$dir     = dirname( (string) $file );
+				$slugs[] = sanitize_key( '.' === $dir ? basename( (string) $file, '.php' ) : $dir );
+			}
+
+			return array_values( array_unique( $slugs ) );
 		}
 
 		/**
@@ -386,7 +434,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 		 * @return array<string, string>|null
 		 */
 		protected static function sanitize_rule( $rule ) {
-			$params    = array( 'current_time', 'site_lang', 'overview_total', 'overview_today', 'overview_yesterday', 'build_type' );
+			$params    = array( 'current_time', 'site_lang', 'overview_total', 'overview_today', 'overview_yesterday', 'build_type', 'days_active', 'plugin_version', 'pro_version', 'active_plugin' );
 			$operators = array( '==', '!=', '>', '<', '>=', '<=', '==contains', '!=empty', '==empty' );
 
 			if ( ! is_array( $rule ) || empty( $rule['param'] ) || empty( $rule['operator'] ) ) {
