@@ -126,7 +126,7 @@ No. The like button loads minimal code on your pages, and vote responses are lig
 We follow WordPress security practices: nonces, hardened AJAX, optional IP anonymization. Found a security issue? Please report it privately through [wpulike.com/support](https://wpulike.com/support/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) rather than the public forum.
 
 = All guest votes come from the same IP address. How do I fix it? =
-Your site is behind a reverse proxy or CDN (such as nginx, Varnish, a load balancer, Sucuri, Fastly, or CloudFront) that does not pass the visitor address to WordPress. Cloudflare works out of the box, and WP ULike shows a notice on its admin pages when it spots a proxy on your own network. For other proxies, add their address to `wp-config.php`, for example `define( 'WP_ULIKE_TRUSTED_PROXIES', '10.0.0.5' );`. Separate several addresses or ranges with commas, like `'10.0.0.0/8,127.0.0.1'`.
+Your site is behind a reverse proxy or CDN (such as nginx, Varnish, a load balancer, Sucuri, Fastly, or CloudFront) that does not pass the visitor address to WordPress. Cloudflare works out of the box, and WP ULike shows a notice on its admin pages when it spots a proxy or CDN that forwards visitor addresses. For other proxies, add their address to `wp-config.php`, for example `define( 'WP_ULIKE_TRUSTED_PROXIES', '10.0.0.5' );`. Separate several addresses or ranges with commas, like `'10.0.0.0/8,127.0.0.1'`. Entries that are not a valid address or range (up to /32 for IPv4 and /128 for IPv6) are ignored, and WP ULike lists them in a notice.
 
 = Why can't I edit my PHP snippets? =
 Editing PHP snippets requires an account that can post unfiltered HTML and edit plugin files. They also follow your site's rule for editing plugin files, so they are read-only when `DISALLOW_FILE_EDIT` or `DISALLOW_FILE_MODS` is set. Saved snippets keep running either way. To edit them on a site with that rule set, add `define( 'WP_ULIKE_ALLOW_PHP_SNIPPETS', true );` to `wp-config.php` (an account also needs to manage options). PHP snippets are unavailable on multisite, on every subsite.
@@ -187,17 +187,15 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 = 5.2.7 =
 * Security: Hardened public lists, voting, and guest address detection. Thanks to Patchstack for the responsible report.
-* Added: Likers box avatars link to each person's profile out of the box. The new `%PROFILE_URL%` variable uses BuddyPress, BuddyBoss, PeepSo, Ultimate Member, UsersWP, WP User Manager, ProfileGrid, wpForo, or bbPress when active, and the WordPress author page otherwise. `%AUTHOR_URL%` always uses the author page.
-* Added: The Top List block and the users widget can link to any of the supported profile plugins.
-* Improved: ULike Hub opens instantly, even on large sites, with a fresh new look and smarter tips.
+* Added: Likers box avatars link to each person's profile, using BuddyPress, BuddyBoss, PeepSo, Ultimate Member and other profile plugins, or the author page. Use the new `%PROFILE_URL%` variable in your own templates.
+* Added: The Top List block and the users widget can link to the same profile plugins.
 * Added: Occasional WP ULike news in the Hub for administrators. You can turn it off in Settings.
-* Changed: The review request now lives in the Hub instead of a dashboard notice.
-* Fixed: Today counts, statistics charts, best-time hours and log dates now follow your site's time zone.
-* Fixed: Profile variables for plugins that are not installed no longer produce broken links. They fall back to the author page, and people with no published posts get no author page link instead of an empty archive.
-* Fixed: The likers popover arrow follows the Likers Background and Border colors in the customizer, including in RTL.
-* Added: An Outline color for the Wrapper and Counter in the customizer, so the thin gray frame on the Heart template and the Simple counter's frame and pointer can match dark sites.
+* Added: An Outline color for the Wrapper and Counter in the customizer.
+* Improved: ULike Hub opens instantly, even on large sites, with a fresh look and smarter tips. The review request now lives there.
 * Changed: PHP snippets can be edited only by accounts that can edit plugin files. Saved snippets keep running.
-* Tweak: Code brought in line with the latest WordPress coding standards.
+* Changed: If your site is behind a CDN or proxy other than Cloudflare, add it to `WP_ULIKE_TRUSTED_PROXIES` so each guest keeps their own vote. See the FAQ.
+* Fixed: Counts, charts and log dates follow your site's time zone.
+* Fixed: The likers popover arrow follows the customizer colors.
 
 = 5.2.6.1 =
 * Fixed: Likers lists show again on buttons that use custom IDs, such as `[wp_ulike id="…"]` on items that are not posts. Hidden content (drafts, private and password-protected posts, unapproved comments, hidden activity, and private forums) stays hidden.
