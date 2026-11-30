@@ -25,7 +25,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 
 		const TRANSIENT = 'wp_ulike_hub_feed';
 		const LOCK      = 'wp_ulike_hub_feed_lock';
-		const VERSION   = 2;
+		const VERSION   = 3;
 
 		/**
 		 * Grouped rows the panel shows.
@@ -270,8 +270,11 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 
 			switch ( $item_type ) {
 				case 'comment':
+					// The snapshot is shared by everyone who can open the Hub, so only
+					// items any visitor could read are named: an approved comment on a
+					// public, unprotected post.
 					$comment = get_comment( $item_id );
-					if ( ! $comment || '1' !== (string) $comment->comment_approved ) {
+					if ( ! $comment || ! wp_ulike_is_public_comment( $comment ) ) {
 						return null;
 					}
 
@@ -292,7 +295,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 
 				default:
 					$post = get_post( $item_id );
-					if ( ! $post || 'trash' === $post->post_status ) {
+					if ( ! self::is_public_post( $post ) ) {
 						return null;
 					}
 
@@ -303,6 +306,25 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 						'thumb' => (string) get_the_post_thumbnail_url( $item_id, 'thumbnail' ),
 					);
 			}
+		}
+
+		/**
+		 * Whether any visitor could read a post, whoever builds the snapshot.
+		 *
+		 * Drafts, pending, scheduled, private, trashed and password-protected
+		 * posts are left out. Attachments follow their parent's status.
+		 *
+		 * @param WP_Post|null $post Post.
+		 * @return bool
+		 */
+		public static function is_public_post( $post ) {
+			if ( ! $post instanceof WP_Post || '' !== (string) $post->post_password ) {
+				return false;
+			}
+
+			$status = get_post_status( $post );
+
+			return $status && is_post_status_viewable( $status );
 		}
 
 		/**

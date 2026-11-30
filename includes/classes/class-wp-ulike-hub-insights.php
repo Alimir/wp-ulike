@@ -89,28 +89,71 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 
 			if ( ! is_array( $facts ) || ! isset( $facts['v'] ) || self::VERSION !== $facts['v'] ) {
 				// Nothing stored yet. Counting can take a while on a large site, so
-				// leave it to the background task, unless that has not run in ten minutes.
+				// leave it to the background task, or count after this response is
+				// sent if that has not run in ten minutes.
 				$waiting = (int) get_transient( self::LOCK . '_since' );
 				if ( $waiting && time() - $waiting > 10 * MINUTE_IN_SECONDS ) {
-					$facts = self::refresh();
+					self::refresh_after_response();
 				} else {
 					if ( ! $waiting ) {
 						set_transient( self::LOCK . '_since', time(), HOUR_IN_SECONDS );
 					}
 					self::schedule();
-					$facts = self::placeholder();
 				}
+				$facts = self::placeholder();
 			} else {
 				$age = time() - (int) $facts['built'];
 
+				// Old numbers are shown as they are; day-bound ones read as unknown
+				// once the day changes (see live()). Nobody waits on a count.
 				if ( $age > self::HARD_AGE ) {
-					$facts = self::refresh();
+					self::refresh_after_response();
 				} elseif ( $age > self::MAX_AGE || current_time( 'Ymd' ) !== $facts['day'] ) {
 					self::schedule();
 				}
 			}
 
 			return self::$facts = $facts;
+		}
+
+		/**
+		 * Count once this request is over, for sites where the background task
+		 * does not run (DISABLE_WP_CRON with no system cron).
+		 *
+		 * Runs only where the response can be sent first (PHP-FPM, LiteSpeed),
+		 * so nobody waits on the count. Other servers keep the scheduled task.
+		 *
+		 * @return void
+		 */
+		protected static function refresh_after_response() {
+			static $queued = false;
+
+			self::schedule();
+
+			if ( $queued || ! ( function_exists( 'fastcgi_finish_request' ) || function_exists( 'litespeed_finish_request' ) ) ) {
+				return;
+			}
+			$queued = true;
+
+			add_action(
+				'shutdown',
+				static function () {
+					// Another request may have counted in the meantime.
+					$facts = get_option( self::OPTION );
+					if ( is_array( $facts ) && isset( $facts['v'], $facts['built'] ) && self::VERSION === $facts['v'] && time() - (int) $facts['built'] <= self::MAX_AGE ) {
+						return;
+					}
+
+					if ( function_exists( 'fastcgi_finish_request' ) ) {
+						fastcgi_finish_request();
+					} else {
+						litespeed_finish_request();
+					}
+
+					self::refresh();
+				},
+				PHP_INT_MAX
+			);
 		}
 
 		/**
@@ -636,6 +679,11 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 		 */
 		protected static function top_today_hint( $live ) {
 			if ( empty( $live['top'] ) || $live['top']['count'] < 3 ) {
+				return null;
+			}
+
+			// Tips are shared by everyone who can open the Hub, so never name a hidden post.
+			if ( ! WP_Ulike_Hub_Feed::is_public_post( get_post( (int) $live['top']['id'] ) ) ) {
 				return null;
 			}
 
