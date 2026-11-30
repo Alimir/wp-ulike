@@ -25,7 +25,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 
 		const TRANSIENT = 'wp_ulike_hub_feed';
 		const LOCK      = 'wp_ulike_hub_feed_lock';
-		const VERSION   = 2;
+		const VERSION   = 3;
 
 		/**
 		 * Grouped rows the panel shows.
@@ -129,7 +129,8 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 				$kind = (string) $row['engagement_kind'];
 				$key  = (string) $row['engagement_key'];
 				$uid  = is_numeric( $row['user_id'] ) && (int) $row['user_id'] > 0 ? (int) $row['user_id'] : 0;
-				$ts   = (int) mysql2date( 'U', (string) $row['date_time'] );
+				// Votes are stored in UTC. A real Unix time, compared only with time() and Date.now().
+				$ts   = (int) get_date_from_gmt( (string) $row['date_time'], 'U' );
 
 				$group_key = $type . '|' . $id . '|' . $kind . '|' . ( 'vote' === $kind ? $key : '' );
 
