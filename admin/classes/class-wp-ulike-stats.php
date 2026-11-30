@@ -387,7 +387,7 @@ if ( ! class_exists( 'wp_ulike_stats' ) ) {
 			foreach( $results as $result ){
 				if( isset( $result->labels ) && isset( $result->counts ) ){
 					$output[]= [
-						'date'  => wp_date( "Y-m-d", strtotime( $result->labels ) ),
+						'date'  => (string) $result->labels,
 						'total' => (int) $result->counts
 					];
 				}
@@ -760,7 +760,8 @@ if ( ! class_exists( 'wp_ulike_stats' ) ) {
 					for ( $h = 0; $h < 24; $h++ ) {
 						$data[] = array(
 							'hour'  => $h,
-							'label' => wp_date( 'g A', strtotime( sprintf( 'today %02d:00', $h ) ) ),
+							// The slot is already a site hour.
+							'label' => wp_date( 'g A', $h * HOUR_IN_SECONDS, new DateTimeZone( 'UTC' ) ),
 							'count' => $hours[ $h ],
 						);
 					}

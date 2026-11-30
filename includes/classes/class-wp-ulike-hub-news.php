@@ -453,7 +453,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 			return array(
 				'param'    => $rule['param'],
 				'operator' => $rule['operator'],
-				'value'    => substr( sanitize_text_field( isset( $rule['value'] ) ? (string) $rule['value'] : '' ), 0, 100 ),
+				'value'    => substr( sanitize_text_field( isset( $rule['value'] ) && is_scalar( $rule['value'] ) ? (string) $rule['value'] : '' ), 0, 100 ),
 				'action'   => isset( $rule['action'] ) && 'hide' === $rule['action'] ? 'hide' : 'show',
 			);
 		}

@@ -137,17 +137,24 @@ if( ! function_exists( 'wp_ulike_date_i18n' ) ){
 if ( ! function_exists( 'wp_ulike_local_time_sql' ) ) {
 	/**
 	 * SQL expression for a stored UTC time column in the site's time zone,
-	 * for grouping by day or hour. Uses today's offset, so votes from the
-	 * other side of a daylight-saving change can move by an hour.
+	 * for grouping by day or hour. CONVERT_TZ() follows daylight saving but
+	 * returns NULL when the database has no time zone tables; today's offset
+	 * is the fallback then.
 	 *
 	 * @param string $column Column name.
 	 * @return string
 	 */
 	function wp_ulike_local_time_sql( $column = 'date_time' ) {
-		$column = preg_replace( '/[^A-Za-z0-9_.]/', '', (string) $column );
-		$offset = wp_timezone()->getOffset( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) );
+		$column   = preg_replace( '/[^A-Za-z0-9_.]/', '', (string) $column );
+		$offset   = wp_timezone()->getOffset( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) );
+		$fallback = 0 === $offset ? $column : sprintf( 'DATE_ADD(%s, INTERVAL %d SECOND)', $column, $offset );
+		$zone     = (string) get_option( 'timezone_string' );
 
-		return 0 === $offset ? $column : sprintf( 'DATE_ADD(%s, INTERVAL %d SECOND)', $column, $offset );
+		if ( '' === $zone || 'UTC' === $zone || ! preg_match( '#^[A-Za-z_]+(/[A-Za-z0-9_+\-]+)*$#', $zone ) ) {
+			return $fallback;
+		}
+
+		return sprintf( "COALESCE(CONVERT_TZ(%s, '+00:00', '%s'), %s)", $column, $zone, $fallback );
 	}
 }
 

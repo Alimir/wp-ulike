@@ -85,7 +85,11 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 			$snapshot = get_transient( self::TRANSIENT );
 			$usable   = is_array( $snapshot ) && isset( $snapshot['v'] ) && self::VERSION === $snapshot['v'];
 
-			if ( $usable && ( (int) $snapshot['total'] === $total || time() - (int) $snapshot['built'] < self::THROTTLE ) ) {
+			$age = $usable ? time() - (int) $snapshot['built'] : 0;
+
+			// The counter can stand still while votes come in (a filter or a migration
+			// skips it), so a matching counter is trusted for five minutes only.
+			if ( $usable && ( ( (int) $snapshot['total'] === $total && $age < 5 * MINUTE_IN_SECONDS ) || $age < self::THROTTLE ) ) {
 				return self::$snapshot = $snapshot;
 			}
 

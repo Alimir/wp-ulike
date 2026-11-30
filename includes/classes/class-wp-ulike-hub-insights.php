@@ -179,8 +179,9 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 			$previous = get_option( self::OPTION );
 			$previous = is_array( $previous ) && isset( $previous['v'] ) && self::VERSION === $previous['v'] ? $previous : array();
 
-			if ( $previous && get_transient( self::LOCK ) ) {
-				return $previous;
+			// Another request is already counting.
+			if ( get_transient( self::LOCK ) ) {
+				return $previous ? $previous : self::placeholder();
 			}
 			set_transient( self::LOCK, 1, 5 * MINUTE_IN_SECONDS );
 
