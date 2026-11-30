@@ -177,7 +177,9 @@ class wp_ulike_setting_repo {
 	 * @return string
 	 */
 	public static function getMethod( $typeName ){
-		return self::getOption( self::getSettingKey( $typeName ) . '|logging_method', 'by_username' );
+		$method = self::getOption( self::getSettingKey( $typeName ) . '|logging_method', 'by_username' );
+		// Older settings screens could save the select cleared.
+		return ( is_string( $method ) && '' !== $method ) ? $method : 'by_username';
 	}
 
 	/**
