@@ -1089,6 +1089,8 @@ if ( ! class_exists( 'wp_ulike_settings_api' ) ) {
                 'errors.timeout' => __( 'Request timed out. Please try again.', 'wp-ulike' ),
                 /* translators: Error when settings configuration cannot be loaded */
                 'errors.no_schema' => __( 'Unable to load settings. Configuration data is missing.', 'wp-ulike' ),
+                /* translators: Shown in place of a single setting that failed to display */
+                'errors.field_render' => __( 'This setting could not be displayed. Your other changes are kept; try again or save and reload.', 'wp-ulike' ),
 
                 // Actions
                 /* translators: Button text to save changes */
