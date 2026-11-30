@@ -512,7 +512,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 
 			$mode         = WP_Ulike_Pulse_Query::read_mode();
 			$union_parts  = array();
-			$period_limit = ' AND date_time >= DATE_SUB( NOW(), INTERVAL 30 DAY )';
+			$period_limit = ' AND date_time >= DATE_SUB( UTC_TIMESTAMP(), INTERVAL 30 DAY )';
 
 			foreach ( $table_suffixes as $suffix ) {
 				$source = self::source_for_suffix( $suffix );
@@ -563,10 +563,11 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- fragments use registered table names only.
 			return $wpdb->get_results(
 				sprintf(
-					'SELECT HOUR(date_time) AS hour_slot, COUNT(*) AS total_count
+					'SELECT HOUR(%s) AS hour_slot, COUNT(*) AS total_count
 					FROM ( %s ) AS combined
 					GROUP BY hour_slot
 					ORDER BY hour_slot ASC',
+					wp_ulike_local_time_sql(),
 					implode( ' UNION ALL ', $union_parts )
 				)
 			);
@@ -593,7 +594,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 			// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- identifiers come from the plugin table registry; values are prepared.
 			$rows = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT DATE(date_time) AS labels, COUNT(date_time) AS counts
+					"SELECT DATE(" . wp_ulike_local_time_sql() . ") AS labels, COUNT(date_time) AS counts
 					FROM `{$table}` WHERE date_time >= %s AND date_time <= %s
 					GROUP BY labels ORDER BY labels ASC",
 					$start,
@@ -650,7 +651,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- identifiers come from the plugin table registry; values are prepared.
 		$rows = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT DATE(date_time) AS labels, COUNT(date_time) AS counts
+				"SELECT DATE(" . wp_ulike_local_time_sql() . ") AS labels, COUNT(date_time) AS counts
 				FROM `{$pulse_table}`
 				WHERE item_type = %s
 				AND date_time >= %s AND date_time <= %s {$since_sql}

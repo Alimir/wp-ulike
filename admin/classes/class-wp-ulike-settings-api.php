@@ -82,6 +82,8 @@ if ( ! class_exists( 'wp_ulike_settings_api' ) ) {
             // Decode HTML entities in titles and descriptions
             $schema = $this->decode_html_entities_in_schema( $schema );
 
+            $schema = $this->require_choice_defaults_in_schema( $schema );
+
             // Cache the schema (static for request-level sharing)
             self::$schema_cache = $schema;
 
@@ -210,6 +212,71 @@ if ( ! class_exists( 'wp_ulike_settings_api' ) ) {
                     foreach ( $field['tabs'] as &$tab ) {
                         if ( isset( $tab['fields'] ) && is_array( $tab['fields'] ) ) {
                             $tab['fields'] = $this->resolve_static_select_options_in_fields( $tab['fields'] );
+                        }
+                    }
+                }
+            }
+
+            return $fields;
+        }
+
+        /**
+         * Single-choice fields with a default must always hold a value.
+         *
+         * Without this, the select clear button or a second click on the active
+         * button/template saves "", and readers such as getMethod() get "" instead
+         * of their default. Fields can still opt in with 'allow_empty' => true.
+         *
+         * @param array $schema Schema structure.
+         * @return array
+         */
+        protected function require_choice_defaults_in_schema( $schema ) {
+            if ( ! isset( $schema['pages'] ) || ! is_array( $schema['pages'] ) ) {
+                return $schema;
+            }
+
+            foreach ( $schema['pages'] as &$page ) {
+                if ( isset( $page['sections'] ) && is_array( $page['sections'] ) ) {
+                    foreach ( $page['sections'] as &$section ) {
+                        if ( isset( $section['fields'] ) && is_array( $section['fields'] ) ) {
+                            $section['fields'] = $this->require_choice_defaults_in_fields( $section['fields'] );
+                        }
+                    }
+                }
+            }
+
+            return $schema;
+        }
+
+        /**
+         * Mark required single-choice fields recursively.
+         *
+         * @param array $fields Fields array.
+         * @return array
+         */
+        protected function require_choice_defaults_in_fields( $fields ) {
+            foreach ( $fields as &$field ) {
+                $type = isset( $field['type'] ) ? $field['type'] : '';
+
+                if (
+                    in_array( $type, array( 'select', 'button_set', 'image_select', 'radio' ), true )
+                    && empty( $field['multiple'] )
+                    && ! isset( $field['allow_empty'] )
+                    && isset( $field['default'] )
+                    && is_scalar( $field['default'] )
+                    && '' !== (string) $field['default']
+                ) {
+                    $field['allow_empty'] = false;
+                }
+
+                if ( isset( $field['fields'] ) && is_array( $field['fields'] ) ) {
+                    $field['fields'] = $this->require_choice_defaults_in_fields( $field['fields'] );
+                }
+
+                if ( isset( $field['tabs'] ) && is_array( $field['tabs'] ) ) {
+                    foreach ( $field['tabs'] as &$tab ) {
+                        if ( isset( $tab['fields'] ) && is_array( $tab['fields'] ) ) {
+                            $tab['fields'] = $this->require_choice_defaults_in_fields( $tab['fields'] );
                         }
                     }
                 }
@@ -1089,6 +1156,8 @@ if ( ! class_exists( 'wp_ulike_settings_api' ) ) {
                 'errors.timeout' => __( 'Request timed out. Please try again.', 'wp-ulike' ),
                 /* translators: Error when settings configuration cannot be loaded */
                 'errors.no_schema' => __( 'Unable to load settings. Configuration data is missing.', 'wp-ulike' ),
+                /* translators: Shown in place of a single setting that failed to display */
+                'errors.field_render' => __( 'This setting could not be displayed. Your other changes are kept; try again or save and reload.', 'wp-ulike' ),
 
                 // Actions
                 /* translators: Button text to save changes */

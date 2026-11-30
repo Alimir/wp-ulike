@@ -133,7 +133,8 @@ function wp_ulike_notice_manager(){
 	$notice_list = [];
 
 	// Show review notice once the site has meaningful engagement (likes only).
-	if ( ! wp_ulike_is_notice_dismissed( 'wp_ulike_leave_a_review' ) ) {
+	// With the ULike Hub on, the request is a Hub tip instead of a dashboard banner.
+	if ( ! WP_Ulike_Hub::is_enabled() && ! wp_ulike_is_notice_dismissed( 'wp_ulike_leave_a_review' ) ) {
 		$count_logs = wp_ulike_count_all_logs();
 
 		if ( $count_logs >= 25 ) {
@@ -280,8 +281,38 @@ function wp_ulike_untrusted_proxy_notice() {
 		return;
 	}
 
+	$invalid = WP_Ulike_Ip_Detector::get_invalid_trusted_proxies();
+	if ( ! empty( $invalid ) ) {
+		?>
+		<div class="notice notice-error">
+			<p>
+				<strong><?php esc_html_e( 'WP ULike: some trusted proxy entries are ignored', 'wp-ulike' ); ?></strong>
+			</p>
+			<p>
+				<?php
+				/* translators: %s: comma-separated list of the ignored entries. */
+				echo esc_html( sprintf( __( 'These entries in WP_ULIKE_TRUSTED_PROXIES are not an IP address or a valid range, so WP ULike skips them: %s. Use an address like 10.0.0.5 or a range like 10.0.0.0/8 (up to /32 for IPv4 and /128 for IPv6).', 'wp-ulike' ), implode( ', ', $invalid ) ) );
+				?>
+			</p>
+		</div>
+		<?php
+	}
+
 	$proxy = get_transient( 'wp_ulike_untrusted_proxy' );
 	if ( ! $proxy || ! WP_Ulike_Ip_Detector::validate_ip( $proxy ) || WP_Ulike_Ip_Detector::is_trusted_proxy( $proxy ) ) {
+		if ( get_transient( 'wp_ulike_untrusted_public_proxy' ) && ! WP_Ulike_Ip_Detector::get_trusted_proxies() ) {
+			?>
+			<div class="notice notice-warning">
+				<p>
+					<strong><?php esc_html_e( 'WP ULike: guest votes may come through a proxy or CDN', 'wp-ulike' ); ?></strong>
+				</p>
+				<p>
+					<?php esc_html_e( 'Guest votes arrive with forwarded visitor addresses from a server WP ULike does not trust, so guests may share one vote. If your site uses a CDN, firewall, or proxy other than Cloudflare (such as Sucuri, Fastly, CloudFront, or Varnish), ask your host for its IP ranges and add them to wp-config.php, for example:', 'wp-ulike' ); ?>
+				</p>
+				<p><code>define( 'WP_ULIKE_TRUSTED_PROXIES', '203.0.113.0/24' );</code></p>
+			</div>
+			<?php
+		}
 		return;
 	}
 

@@ -28,25 +28,25 @@ if( ! function_exists( 'wp_ulike_generate_templates_list' ) ){
 			'wpulike-default' => array(
 				'name'            => esc_html__('Simple', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_default_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/simple.svg',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/simple.svg?v=2',
 				'is_text_support' => true
 			),
 			'wpulike-heart' => array(
 				'name'            => esc_html__('Heart', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_simple_heart_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/heart.svg',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/heart.svg?v=2',
 				'is_text_support' => true
 			),
 			'wpulike-robeen' => array(
 				'name'            => esc_html__('Twitter Heart', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_robeen_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/twitter.svg',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/twitter.svg?v=2',
 				'is_text_support' => false
 			),
 			'wpulike-animated-heart' => array(
 				'name'            => esc_html__('Animated Heart', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_animated_heart_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/animated-heart.svg',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/animated-heart.svg?v=2',
 				'is_text_support' => false
 			)
 		);
@@ -81,127 +81,127 @@ if( ! function_exists( 'wp_ulike_get_pro_templates_list' ) ){
 			'wp-ulike-pro-default' => array(
 				'name'      => esc_html__('Simple Up/Down Vote', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/simplePro.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/simplePro.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-book-heart' => array(
 				'name'      => esc_html__('Book Heart', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/bookHeart.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/bookHeart.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-checkmark' => array(
 				'name'      => esc_html__('Check Mark', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/checkMark.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/checkMark.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-voters' => array(
 				'name'      => esc_html__('Voter Thumb', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/voters.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/voters.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-check-like' => array(
 				'name'      => esc_html__('Check Vote', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/checkVote.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/checkVote.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-broken-heart' => array(
 				'name'      => esc_html__('Broken Heart', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/brokenHeart.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/brokenHeart.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-positive-negative' => array(
 				'name'      => esc_html__('Positive/Negative Circles', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/posNeg.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/posNeg.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-feedback' => array(
 				'name'      => esc_html__('FeedBack', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/feedback.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/feedback.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-rating-face' => array(
 				'name'      => esc_html__('Rating Face', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingFace.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingFace.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-rating-boy' => array(
 				'name'      => esc_html__('Rating Boy', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingBoy.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingBoy.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-rating-girl' => array(
 				'name'      => esc_html__('Rating Girl', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingGirl.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/ratingGirl.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-stack-votings' => array(
 				'name'      => esc_html__('Up/Down Votes', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/stackVotings.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/stackVotings.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-star-thumb' => array(
 				'name'      => esc_html__('Star Thumb', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/starThumb.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/starThumb.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-arrow-votings' => array(
 				'name'      => esc_html__('Arrow Votings', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/arrowVotings.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/arrowVotings.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-minimal-votings' => array(
 				'name'      => esc_html__('Minimal Votings', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/minimalVotings.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/minimalVotings.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-badge-thumb' => array(
 				'name'      => esc_html__('Badge Thumb', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/badgeThumb.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/badgeThumb.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-fave-star' => array(
 				'name'      => esc_html__('Fave Star', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/faveStar.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/faveStar.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pin' => array(
 				'name'      => esc_html__('Pin Button', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/pin.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/pin.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-clapping' => array(
 				'name'      => esc_html__('Clapping Button', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/clapping.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/clapping.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-smiley-switch' => array(
 				'name'      => esc_html__('Smiley Switch button', 'wp-ulike'),
 				'callback'  => 'wp_ulike_set_default_template',
-				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/smileySwitch.svg',
+				'symbol'    => WP_ULIKE_ASSETS_URL . '/img/templates/smileySwitch.svg?v=2',
 				'is_locked' => true
 			),
 			'wp-ulike-pro-emoji-reactions' => array(
 				'name'                   => esc_html__('Emoji Reactions', 'wp-ulike'),
 				'callback'               => 'wp_ulike_set_default_template',
-				'symbol'                 => WP_ULIKE_ASSETS_URL . '/img/templates/emojiReactions.svg',
+				'symbol'                 => WP_ULIKE_ASSETS_URL . '/img/templates/emojiReactions.svg?v=2',
 				'is_locked'              => true,
 				'is_engagement_template' => true,
 				'engagement_kind'        => 'emoji'
@@ -209,7 +209,7 @@ if( ! function_exists( 'wp_ulike_get_pro_templates_list' ) ){
 			'wp-ulike-pro-star-rating' => array(
 				'name'                   => esc_html__('Star Rating', 'wp-ulike'),
 				'callback'               => 'wp_ulike_set_default_template',
-				'symbol'                 => WP_ULIKE_ASSETS_URL . '/img/templates/starRating.svg',
+				'symbol'                 => WP_ULIKE_ASSETS_URL . '/img/templates/starRating.svg?v=2',
 				'is_locked'              => true,
 				'is_engagement_template' => true,
 				'engagement_kind'        => 'star'
