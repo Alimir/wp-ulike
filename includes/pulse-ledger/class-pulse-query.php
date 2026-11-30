@@ -590,9 +590,10 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			$item_id      = isset( $args['item_id'] ) ? absint( $args['item_id'] ) : 0;
 			$user_id      = isset( $args['current_user'] ) ? (string) $args['current_user'] : '';
 			$settings     = isset( $args['settings'] ) ? $args['settings'] : null;
+			// The site's day, as stored UTC times.
 			$today        = current_time( 'Y-m-d' );
-			$today_start  = $today . ' 00:00:00';
-			$today_end    = $today . ' 23:59:59';
+			$today_start  = get_gmt_from_date( $today . ' 00:00:00' );
+			$today_end    = get_gmt_from_date( $today . ' 23:59:59' );
 			$mode         = self::read_mode();
 
 			if ( ! $item_id || '' === $user_id || ! is_object( $settings ) ) {

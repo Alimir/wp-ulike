@@ -120,7 +120,7 @@ if( ! function_exists('wp_ulike_is_cache_exist') ){
 
 if( ! function_exists( 'wp_ulike_date_i18n' ) ){
 	/**
-	 * Date in localized format
+	 * A stored vote time (UTC) in the site's time zone and date format.
 	 *
 	 * @author       	Alimir
 	 * @param           String (Date)
@@ -128,10 +128,26 @@ if( ! function_exists( 'wp_ulike_date_i18n' ) ){
 	 * @return          String
 	 */
 	function wp_ulike_date_i18n($date){
-		return date_i18n(
-			get_option( 'date_format' ) . ' ' . get_option( 'time_format' ),
-			strtotime($date)
-		);
+		$datetime = date_create( (string) $date, new DateTimeZone( 'UTC' ) );
+
+		return $datetime ? wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $datetime->getTimestamp() ) : '';
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_local_time_sql' ) ) {
+	/**
+	 * SQL expression for a stored UTC time column in the site's time zone,
+	 * for grouping by day or hour. Uses today's offset, so votes from the
+	 * other side of a daylight-saving change can move by an hour.
+	 *
+	 * @param string $column Column name.
+	 * @return string
+	 */
+	function wp_ulike_local_time_sql( $column = 'date_time' ) {
+		$column = preg_replace( '/[^A-Za-z0-9_.]/', '', (string) $column );
+		$offset = wp_timezone()->getOffset( new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) );
+
+		return 0 === $offset ? $column : sprintf( 'DATE_ADD(%s, INTERVAL %d SECOND)', $column, $offset );
 	}
 }
 
@@ -315,6 +331,15 @@ if( ! function_exists('wp_ulike_get_period_limit_sql') ){
             return '';
         }
 
+        // Ranges are whole days in the site's time zone; votes are stored in UTC.
+        $between = static function ( $from, $to ) use ( $wpdb ) {
+            return $wpdb->prepare(
+                ' AND date_time >= %s AND date_time <= %s',
+                get_gmt_from_date( $from ),
+                get_gmt_from_date( $to )
+            );
+        };
+
         // Handle array-based date ranges
         if( is_array( $date_range ) ){
             // Interval-based range (e.g., last 30 days)
@@ -325,7 +350,7 @@ if( ! function_exists('wp_ulike_get_period_limit_sql') ){
                 $interval_value = absint( $date_range['interval_value'] );
 
                 $period_limit = $wpdb->prepare(
-                    " AND date_time >= DATE_ADD( NOW(), INTERVAL - %d {$unit})",
+                    " AND date_time >= DATE_ADD( UTC_TIMESTAMP(), INTERVAL - %d {$unit})",
                     $interval_value
                 );
             }
@@ -343,11 +368,7 @@ if( ! function_exists('wp_ulike_get_period_limit_sql') ){
                         : gmdate( 'Y-m-d 23:59:59', $end_timestamp );
                 }
 
-                $period_limit = $wpdb->prepare(
-                    ' AND date_time >= %s AND date_time <= %s',
-                    $start_date,
-                    $end_date
-                );
+                $period_limit = $between( $start_date, $end_date );
             }
 
             return apply_filters( 'wp_ulike_period_limit_sql', $period_limit, $date_range );
@@ -357,29 +378,17 @@ if( ! function_exists('wp_ulike_get_period_limit_sql') ){
         switch ( $date_range ) {
             case "today":
                 $today = current_time( 'Y-m-d' );
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $today . ' 00:00:00',
-                    $today . ' 23:59:59'
-                );
+                $period_limit = $between( $today . ' 00:00:00', $today . ' 23:59:59' );
                 break;
 
             case "yesterday":
                 $yesterday = gmdate( 'Y-m-d', current_time( 'timestamp' ) - DAY_IN_SECONDS );
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $yesterday . ' 00:00:00',
-                    $yesterday . ' 23:59:59'
-                );
+                $period_limit = $between( $yesterday . ' 00:00:00', $yesterday . ' 23:59:59' );
                 break;
 
             case "day_before_yesterday":
                 $day_before = gmdate( 'Y-m-d', current_time( 'timestamp' ) - ( 2 * DAY_IN_SECONDS ) );
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $day_before . ' 00:00:00',
-                    $day_before . ' 23:59:59'
-                );
+                $period_limit = $between( $day_before . ' 00:00:00', $day_before . ' 23:59:59' );
                 break;
             case "week":
             case "last_week":
@@ -394,46 +403,27 @@ if( ! function_exists('wp_ulike_get_period_limit_sql') ){
                 $week_start = gmdate( 'Y-m-d', $today_timestamp - ( ( $days_to_subtract + $days_offset ) * DAY_IN_SECONDS ) );
                 $week_end = gmdate( 'Y-m-d', strtotime( $week_start . ' +6 days' ) );
 
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $week_start . ' 00:00:00',
-                    $week_end . ' 23:59:59'
-                );
+                $period_limit = $between( $week_start . ' 00:00:00', $week_end . ' 23:59:59' );
                 break;
             case "month":
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    current_time( 'Y-m-01 00:00:00' ),
-                    current_time( 'Y-m-t 23:59:59' )
-                );
+                $period_limit = $between( current_time( 'Y-m-01 00:00:00' ), current_time( 'Y-m-t 23:59:59' ) );
                 break;
 
             case "last_month":
                 $current_timestamp = current_time( 'timestamp' );
-                $last_month_start = gmdate( 'Y-m-01 00:00:00', strtotime( 'first day of last month', $current_timestamp ) );
-                $last_month_end = gmdate( 'Y-m-t 23:59:59', strtotime( 'last day of last month', $current_timestamp ) );
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $last_month_start,
-                    $last_month_end
+                $period_limit = $between(
+                    gmdate( 'Y-m-01 00:00:00', strtotime( 'first day of last month', $current_timestamp ) ),
+                    gmdate( 'Y-m-t 23:59:59', strtotime( 'last day of last month', $current_timestamp ) )
                 );
                 break;
 
             case "year":
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    current_time( 'Y-01-01 00:00:00' ),
-                    current_time( 'Y-12-31 23:59:59' )
-                );
+                $period_limit = $between( current_time( 'Y-01-01 00:00:00' ), current_time( 'Y-12-31 23:59:59' ) );
                 break;
 
             case "last_year":
                 $last_year = gmdate( 'Y', strtotime( '-1 year', current_time( 'timestamp' ) ) );
-                $period_limit = $wpdb->prepare(
-                    " AND date_time >= %s AND date_time <= %s",
-                    $last_year . '-01-01 00:00:00',
-                    $last_year . '-12-31 23:59:59'
-                );
+                $period_limit = $between( $last_year . '-01-01 00:00:00', $last_year . '-12-31 23:59:59' );
                 break;
         }
 

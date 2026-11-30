@@ -25,7 +25,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Feed' ) ) {
 
 		const TRANSIENT = 'wp_ulike_hub_feed';
 		const LOCK      = 'wp_ulike_hub_feed_lock';
-		const VERSION   = 3;
+		const VERSION   = 2;
 
 		/**
 		 * Grouped rows the panel shows.

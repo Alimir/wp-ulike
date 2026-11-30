@@ -384,10 +384,18 @@
 	/**
 	 * Group rows the way activity feeds do: new, today, this week, earlier.
 	 */
-	function sections( items ) {
-		var startOfDay = new Date();
-		startOfDay.setHours( 0, 0, 0, 0 );
-		var today = startOfDay.getTime() / 1000;
+	function sections( items, midnight ) {
+		var now = Date.now() / 1000;
+		var today = parseInt( midnight, 10 ) || 0;
+		if ( ! today ) {
+			var startOfDay = new Date();
+			startOfDay.setHours( 0, 0, 0, 0 );
+			today = startOfDay.getTime() / 1000;
+		}
+		// A copy restored from the session may be from before midnight.
+		while ( now - today >= 86400 ) {
+			today += 86400;
+		}
 		var week = today - 6 * 86400;
 		var order = [ 'new', 'today', 'week', 'earlier' ];
 		var groups = { new: [], today: [], week: [], earlier: [] };
@@ -444,7 +452,7 @@
 
 		if ( payload.items && payload.items.length ) {
 			var feed = el( 'div', 'wp-ulike-hub-panel__feed' );
-			feed.appendChild( sections( payload.items ) );
+			feed.appendChild( sections( payload.items, payload.midnight ) );
 			panel.appendChild( feed );
 		} else {
 			var empty = el( 'div', 'wp-ulike-hub-panel__empty' );

@@ -192,6 +192,7 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Improved: ULike Hub opens instantly, even on large sites, with a fresh new look and smarter tips.
 * Added: Occasional WP ULike news in the Hub for administrators. You can turn it off in Settings.
 * Changed: The review request now lives in the Hub instead of a dashboard notice.
+* Fixed: Today counts, statistics charts, best-time hours and log dates now follow your site's time zone.
 * Fixed: Profile variables for plugins that are not installed no longer produce broken links. They fall back to the author page, and people with no published posts get no author page link instead of an empty archive.
 * Fixed: The likers popover arrow follows the Likers Background and Border colors in the customizer, including in RTL.
 * Added: An Outline color for the Wrapper and Counter in the customizer, so the thin gray frame on the Heart template and the Simple counter's frame and pointer can match dark sites.

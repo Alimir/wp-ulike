@@ -363,6 +363,8 @@ if ( ! class_exists( 'WP_Ulike_Hub' ) ) {
 						number_format_i18n( $live['today'] )
 					),
 					'quiet'    => 0 === $live['today'],
+					// The site's day, so "Today" in the list matches the "today" count.
+					'midnight' => ( new DateTimeImmutable( 'today', wp_timezone() ) )->getTimestamp(),
 					'trend'    => self::day_trend( $live ),
 					'logsUrl'  => self::logs_url( isset( $items[0]['type'] ) ? $items[0]['type'] : 'post' ),
 					'statsUrl' => self::statistics_url(),
