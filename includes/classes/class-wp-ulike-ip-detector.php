@@ -25,6 +25,17 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 	class WP_Ulike_Ip_Detector {
 
 		/**
+		 * Distinct public visitor addresses one untrusted public peer must
+		 * forward before the admin is told the site may sit behind a CDN.
+		 */
+		const PROBE_CLIENTS = 3;
+
+		/**
+		 * Untrusted public peers tracked at once while probing.
+		 */
+		const PROBE_PEERS = 10;
+
+		/**
 		 * Cached Cloudflare IP ranges
 		 *
 		 * @var array|null
@@ -44,6 +55,13 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 		 * @var array
 		 */
 		private static $cloudflare_ip_cache = array();
+
+		/**
+		 * Configured proxy entries that were ignored as malformed.
+		 *
+		 * @var string[]
+		 */
+		private static $invalid_proxies = array();
 
 		/**
 		 * Get user IP address
@@ -91,22 +109,77 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 		}
 
 		/**
-		 * Note a private-network peer that forwards visitor addresses, so the
-		 * admin can be told which proxy to trust. A visitor on the public
-		 * internet cannot connect from a private address.
+		 * Note a peer that forwards visitor addresses, so the admin can be told
+		 * that guests may share one address.
+		 *
+		 * A private-network peer is named in the notice: a visitor on the public
+		 * internet cannot connect from a private address. A public peer is only
+		 * reported once it has forwarded several different public client
+		 * addresses, and it is never named, because anyone can send a forwarded
+		 * header from their own address and must not be suggested as trusted.
 		 *
 		 * @param string $remote_addr TCP peer address.
 		 * @return void
 		 */
 		private static function remember_untrusted_proxy( $remote_addr ) {
-			$is_private = false === filter_var( $remote_addr, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
-			if ( ! $is_private || '' === self::get_forwarded_client_ip() ) {
+			$client = self::get_forwarded_client_ip();
+			if ( '' === $client || $client === $remote_addr ) {
 				return;
 			}
 
-			if ( get_transient( 'wp_ulike_untrusted_proxy' ) !== $remote_addr ) {
-				set_transient( 'wp_ulike_untrusted_proxy', $remote_addr, DAY_IN_SECONDS );
+			if ( ! self::is_public_ip( $remote_addr ) ) {
+				if ( get_transient( 'wp_ulike_untrusted_proxy' ) !== $remote_addr ) {
+					set_transient( 'wp_ulike_untrusted_proxy', $remote_addr, DAY_IN_SECONDS );
+				}
+				return;
 			}
+
+			// A corporate or carrier proxy forwards private addresses; a CDN forwards public ones.
+			if ( ! self::is_public_ip( $client ) || get_transient( 'wp_ulike_untrusted_public_proxy' ) ) {
+				return;
+			}
+
+			// CDNs reach the site from several edge addresses, so a few peers are
+			// tracked at once. Hashed keys keep the stored list small; it never
+			// holds more than PROBE_PEERS peers with PROBE_CLIENTS clients each.
+			$probe = get_transient( 'wp_ulike_public_proxy_probe' );
+			if ( ! is_array( $probe ) ) {
+				$probe = array();
+			}
+
+			// Prefixed so a hash made only of digits never becomes an integer key.
+			$peer   = 'p' . substr( md5( $remote_addr ), 0, 12 );
+			$client = 'c' . substr( md5( $client ), 0, 12 );
+			$seen   = isset( $probe[ $peer ] ) && is_array( $probe[ $peer ] ) ? $probe[ $peer ] : array();
+
+			if ( in_array( $client, $seen, true ) ) {
+				return;
+			}
+
+			$seen[] = $client;
+			if ( count( $seen ) >= self::PROBE_CLIENTS ) {
+				set_transient( 'wp_ulike_untrusted_public_proxy', 1, DAY_IN_SECONDS );
+				delete_transient( 'wp_ulike_public_proxy_probe' );
+				return;
+			}
+
+			unset( $probe[ $peer ] );
+			$probe[ $peer ] = $seen;
+			if ( count( $probe ) > self::PROBE_PEERS ) {
+				$probe = array_slice( $probe, -self::PROBE_PEERS, null, true );
+			}
+
+			set_transient( 'wp_ulike_public_proxy_probe', $probe, DAY_IN_SECONDS );
+		}
+
+		/**
+		 * Whether an address is on the public internet.
+		 *
+		 * @param string $ip IP address.
+		 * @return bool
+		 */
+		private static function is_public_ip( $ip ) {
+			return false !== filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE );
 		}
 
 		/**
@@ -160,16 +233,41 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 				$proxies = array();
 			}
 
-			$clean = array();
+			$clean   = array();
+			$invalid = array();
 			foreach ( $proxies as $proxy ) {
+				if ( ! is_scalar( $proxy ) ) {
+					continue;
+				}
+
 				$proxy = trim( (string) $proxy );
-				if ( '' !== $proxy ) {
+				if ( '' === $proxy ) {
+					continue;
+				}
+
+				// A malformed entry must never widen trust or break a request, so it is dropped.
+				if ( self::validate_ip( $proxy ) || null !== self::parse_range( $proxy ) ) {
 					$clean[] = $proxy;
+				} else {
+					$invalid[] = $proxy;
 				}
 			}
 
+			self::$invalid_proxies = $invalid;
+
 			$cached = $clean;
 			return $cached;
+		}
+
+		/**
+		 * Configured proxy entries that were ignored because they are not an IP
+		 * address or a valid CIDR range.
+		 *
+		 * @return string[]
+		 */
+		public static function get_invalid_trusted_proxies() {
+			self::get_trusted_proxies();
+			return self::$invalid_proxies;
 		}
 
 		/**
@@ -298,22 +396,39 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 		 * @return bool
 		 */
 		public static function ip_in_range( $ip, $range ) {
-			if ( strpos( $range, '/' ) === false ) {
-				// Single IP comparison
-				return $ip === $range;
+			if ( ! is_string( $ip ) || ! is_string( $range ) ) {
+				return false;
 			}
 
-			list( $subnet, $mask ) = explode( '/', $range, 2 );
-			$mask = (int) $mask;
+			$range = trim( $range );
+			if ( strpos( $range, '/' ) === false ) {
+				// Single IP comparison, in binary so IPv6 spellings such as
+				// 2001:DB8::1 and 2001:db8:0::1 match.
+				if ( ! self::validate_ip( $range ) || ! self::validate_ip( $ip ) ) {
+					return false;
+				}
+				return inet_pton( $ip ) === inet_pton( $range );
+			}
+
+			// A malformed range (bad subnet, empty or out-of-range mask) matches nothing.
+			$parsed = self::parse_range( $range );
+			if ( null === $parsed ) {
+				return false;
+			}
+
+			list( $subnet, $mask ) = $parsed;
 
 			// IPv4
 			if ( filter_var( $ip, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
 				if ( ! filter_var( $subnet, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
 					return false;
 				}
-				$ip_long = ip2long( $ip );
+				if ( 0 === $mask ) {
+					return true;
+				}
+				$ip_long     = ip2long( $ip );
 				$subnet_long = ip2long( $subnet );
-				$mask_long = -1 << ( 32 - $mask );
+				$mask_long   = -1 << ( 32 - $mask ); // Shift is 0-31 here, valid on 32- and 64-bit PHP.
 				return ( $ip_long & $mask_long ) === ( $subnet_long & $mask_long );
 			}
 
@@ -344,6 +459,35 @@ if ( ! class_exists( 'WP_Ulike_Ip_Detector' ) ) {
 			}
 
 			return false;
+		}
+
+		/**
+		 * Split a CIDR range into subnet and prefix length.
+		 *
+		 * The prefix must be written as digits and fit the address family:
+		 * 0-32 for IPv4 and 0-128 for IPv6.
+		 *
+		 * @param string $range CIDR range, such as '10.0.0.0/8'.
+		 * @return array{0: string, 1: int}|null Null when the range is malformed.
+		 */
+		private static function parse_range( $range ) {
+			$parts = explode( '/', trim( (string) $range ) );
+			if ( 2 !== count( $parts ) || '' === $parts[1] || ! ctype_digit( $parts[1] ) || strlen( $parts[1] ) > 3 ) {
+				return null;
+			}
+
+			$subnet = $parts[0];
+			$mask   = (int) $parts[1];
+
+			if ( filter_var( $subnet, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4 ) ) {
+				return $mask <= 32 ? array( $subnet, $mask ) : null;
+			}
+
+			if ( filter_var( $subnet, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6 ) ) {
+				return $mask <= 128 ? array( $subnet, $mask ) : null;
+			}
+
+			return null;
 		}
 
 		/**
