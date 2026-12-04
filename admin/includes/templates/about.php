@@ -293,7 +293,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						shown.setAttribute( 'aria-hidden', 'true' );
 						out.appendChild( plain );
 						out.appendChild( shown );
-						var step = Math.max( 12, Math.min( 45, 1600 / Math.max( words.length, 1 ) ) );
+						var step = Math.max( 12, Math.min( 30, 900 / Math.max( words.length, 1 ) ) );
 						words.forEach( function ( w, n ) {
 							var el = document.createElement( 'span' );
 							el.className = 'wp-ulike-about-ask__w';
