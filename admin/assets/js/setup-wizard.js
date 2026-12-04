@@ -14,6 +14,8 @@
 	var total = 4;
 	var lastFocus = null;
 	var saving = false;
+	var saved = false;
+	var template = null;
 
 	function qs( selector, context ) {
 		return ( context || document ).querySelector( selector );
@@ -227,6 +229,12 @@
 	// finishes the last step, so leaving never changes their settings. A fresh
 	// install is already seeded with working defaults, and a re-run keeps what it has.
 	function closeWizard() {
+		// After the last step the answers are already saved, so the close control only closes.
+		if ( saved ) {
+			close();
+			return;
+		}
+
 		dismiss();
 	}
 
@@ -290,6 +298,9 @@
 					close();
 					return;
 				}
+
+				saved = true;
+				saving = false;
 
 				var success = qs( '[data-setup-success]', dialog );
 				var successText = qs( '[data-setup-success-text]', dialog );
@@ -390,6 +401,14 @@
 			} );
 		} );
 
+		// "Use these choices" is an explicit save of the answers as they stand.
+		qsa( '[data-setup-save]', dialog ).forEach( function ( button ) {
+			button.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				persist( true );
+			} );
+		} );
+
 		qsa( '[data-setup-step-label]', dialog ).forEach( function ( item ) {
 			item.setAttribute( 'role', 'button' );
 			item.setAttribute( 'tabindex', '0' );
@@ -467,13 +486,18 @@
 	}
 
 	function open() {
-		var source = qs( '#wp-ulike-setup-wizard-root .wp-ulike-setup' );
+		var source = template || qs( '#wp-ulike-setup-wizard-root .wp-ulike-setup' );
 		if ( ! source ) {
 			return;
 		}
 
 		lastFocus = document.activeElement;
-		dialog = source.cloneNode( true );
+		// Keep one pristine copy and take the original out of the page, so ids stay unique.
+		if ( ! template ) {
+			template = source.cloneNode( true );
+			source.parentNode.removeChild( source );
+		}
+		dialog = template.cloneNode( true );
 		document.body.appendChild( dialog );
 		document.body.classList.add( 'wp-ulike-setup-open' );
 

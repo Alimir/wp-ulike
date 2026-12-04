@@ -35,7 +35,9 @@ if ( class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 $saved_settings = get_option( 'wp_ulike_settings', array() );
 $current_style  = ( is_array( $saved_settings ) && ! empty( $saved_settings['posts_group']['template'] ) ) ? (string) $saved_settings['posts_group']['template'] : 'wpulike-default';
 if ( ! isset( $style_options[ $current_style ] ) ) {
-	$current_style = 'wpulike-default';
+	// A saved style the wizard does not offer (a Pro style) is kept: nothing is pre-selected,
+	// and finishing without picking one leaves it as it is.
+	$current_style = ! empty( $saved_settings['posts_group']['template'] ) ? '' : 'wpulike-default';
 }
 $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_options[ $current_style ]['symbol'] : '';
 ?>
@@ -223,7 +225,7 @@ $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_o
 			</section>
 
 			<div class="wp-ulike-setup__footer">
-				<button type="button" class="button-link wp-ulike-setup__skip" data-setup-dismiss><?php esc_html_e( 'Use these choices', 'wp-ulike' ); ?></button>
+				<button type="button" class="button-link wp-ulike-setup__skip" data-setup-save><?php esc_html_e( 'Use these choices', 'wp-ulike' ); ?></button>
 				<div class="wp-ulike-setup__nav">
 					<button type="button" class="button" data-setup-back hidden><?php esc_html_e( 'Back', 'wp-ulike' ); ?></button>
 					<button type="button" class="button button-primary" data-setup-next><?php esc_html_e( 'Continue', 'wp-ulike' ); ?></button>

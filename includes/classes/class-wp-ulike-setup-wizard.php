@@ -558,6 +558,11 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				$settings = array();
 			}
 
+			// Running the wizard again must only change what the person changes: everything it
+			// does not ask about, and every answer left as it was, keeps its saved value.
+			$rerun   = self::is_rerun();
+			$current = $rerun ? self::current_choices() : array();
+
 			$wants_posts    = in_array( 'post', $surfaces, true );
 			$wants_home     = in_array( 'home', $surfaces, true );
 			$wants_pages    = in_array( 'page', $surfaces, true );
@@ -594,6 +599,18 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			}
 
 			$posts = self::group( $settings, 'posts_group' );
+
+			// Post types the wizard has no question for (custom ones) stay as they were.
+			if ( $rerun && isset( $posts['auto_display_filter_post_types'] ) ) {
+				$post_types = array_values( array_unique( array_merge( $post_types, array_diff( (array) $posts['auto_display_filter_post_types'], array( 'post', 'page', 'product' ) ) ) ) );
+			}
+
+			// Search results and shop grids are not asked about either: keep their saved state.
+			if ( $rerun && isset( $posts['auto_display_filter'] ) && is_array( $posts['auto_display_filter'] ) && class_exists( 'wp_ulike_setting_repo' ) ) {
+				$old_show = wp_ulike_setting_repo::convertHideFiltersToShowOn( $posts['auto_display_filter'] );
+				$show_on  = array_merge( array_diff( $show_on, array( 'wc_grid' ) ), array_intersect( $old_show, array( 'search', 'wc_grid' ) ) );
+			}
+
 			$posts['enable_auto_display'] = $wants_content;
 
 			if ( $wants_content ) {
@@ -605,14 +622,21 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				// Lists are the top "it did not show up" complaint. Many themes
 				// print excerpts there, which skip the_content, so a list choice
 				// has to cover them too or the button silently never appears.
-				$posts['auto_display_on_excerpts'] = $wants_home || $wants_archive;
+				if ( $wants_home || $wants_archive || ! $rerun ) {
+					$posts['auto_display_on_excerpts'] = $wants_home || $wants_archive;
+				}
 			}
 
-			$settings['posts_group'] = self::apply_vote_rules( $posts, $who_can_vote, $unlike_rule, $show_likers && $wants_content );
+			$rules_changed = ! $rerun
+				|| $who_can_vote !== $current['who_can_vote']
+				|| $unlike_rule !== $current['unlike_rule']
+				|| ( $show_likers ? 'yes' : 'no' ) !== $current['show_likers'];
+
+			$settings['posts_group'] = $rules_changed ? self::apply_vote_rules( $posts, $who_can_vote, $unlike_rule, $show_likers && $wants_content ) : $posts;
 
 			$comments = self::group( $settings, 'comments_group' );
 			$comments['enable_auto_display'] = $wants_comments;
-			$settings['comments_group']      = self::apply_vote_rules( $comments, $who_can_vote, $unlike_rule, $show_likers && $wants_comments );
+			$settings['comments_group']      = $rules_changed ? self::apply_vote_rules( $comments, $who_can_vote, $unlike_rule, $show_likers && $wants_comments ) : $comments;
 
 			if ( function_exists( 'is_buddypress' ) ) {
 				$buddypress = self::group( $settings, 'buddypress_group' );
@@ -623,25 +647,31 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				if ( $wants_bp && empty( $buddypress['auto_display_position'] ) ) {
 					$buddypress['auto_display_position'] = 'content';
 				}
-				$settings['buddypress_group']      = self::apply_vote_rules( $buddypress, $who_can_vote, $unlike_rule, $show_likers && $wants_bp );
+				$settings['buddypress_group']      = $rules_changed ? self::apply_vote_rules( $buddypress, $who_can_vote, $unlike_rule, $show_likers && $wants_bp ) : $buddypress;
 			}
 
 			if ( function_exists( 'is_bbpress' ) ) {
 				$bbpress = self::group( $settings, 'bbpress_group' );
 				$bbpress['enable_auto_display'] = $wants_bb;
-				$settings['bbpress_group']      = self::apply_vote_rules( $bbpress, $who_can_vote, $unlike_rule, $show_likers && $wants_bb );
+				$settings['bbpress_group']      = $rules_changed ? self::apply_vote_rules( $bbpress, $who_can_vote, $unlike_rule, $show_likers && $wants_bb ) : $bbpress;
 			}
 
-			// A big animated heart under every comment makes a thread busy, so
-			// comments quietly get the light button unless the person chose one.
-			if ( empty( $template_overrides['comments_group'] ) && in_array( $template, array( 'wpulike-animated-heart', 'wpulike-robeen' ), true ) && in_array( 'wpulike-default', self::selectable_templates(), true ) ) {
-				$template_overrides['comments_group'] = 'wpulike-default';
-			}
+			// A style is written only when it is a real change: a saved style the wizard does not
+			// offer (a Pro style, a comment style) is never replaced by choosing nothing.
+			$write_template = '' !== $template && ( ! $rerun || $template !== $current['template'] );
 
-			foreach ( array( 'posts_group', 'comments_group', 'buddypress_group', 'bbpress_group' ) as $group_key ) {
-				$group_template = isset( $template_overrides[ $group_key ] ) ? $template_overrides[ $group_key ] : $template;
-				if ( '' !== $group_template && isset( $settings[ $group_key ] ) ) {
-					$settings[ $group_key ]['template'] = $group_template;
+			if ( $write_template || ! empty( $template_overrides ) ) {
+				// A big animated heart under every comment makes a thread busy, so
+				// comments quietly get the light button unless the person chose one.
+				if ( $write_template && empty( $template_overrides['comments_group'] ) && in_array( $template, array( 'wpulike-animated-heart', 'wpulike-robeen' ), true ) && in_array( 'wpulike-default', self::selectable_templates(), true ) ) {
+					$template_overrides['comments_group'] = 'wpulike-default';
+				}
+
+				foreach ( array( 'posts_group', 'comments_group', 'buddypress_group', 'bbpress_group' ) as $group_key ) {
+					$group_template = isset( $template_overrides[ $group_key ] ) ? $template_overrides[ $group_key ] : ( $write_template ? $template : '' );
+					if ( '' !== $group_template && isset( $settings[ $group_key ] ) ) {
+						$settings[ $group_key ]['template'] = $group_template;
+					}
 				}
 			}
 
