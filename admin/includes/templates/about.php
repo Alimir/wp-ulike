@@ -200,7 +200,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 								</div>
 							<?php endif; ?>
 						</div>
-						<?php if ( ! empty( $digest['pace'] ) && is_array( $digest['pace'] ) ) : ?>
+						<?php if ( ! empty( $digest['pace'] ) && is_array( $digest['pace'] ) && (int) $digest['pace']['days'] >= 2 ) : ?>
 							<?php
 							$pace      = $digest['pace'];
 							$pace_diff = (int) $pace['likes'] - (int) $pace['base'];
