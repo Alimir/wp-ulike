@@ -661,12 +661,6 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			$write_template = '' !== $template && ( ! $rerun || $template !== $current['template'] );
 
 			if ( $write_template || ! empty( $template_overrides ) ) {
-				// A big animated heart under every comment makes a thread busy, so
-				// comments quietly get the light button unless the person chose one.
-				if ( $write_template && empty( $template_overrides['comments_group'] ) && in_array( $template, array( 'wpulike-animated-heart', 'wpulike-robeen' ), true ) && in_array( 'wpulike-default', self::selectable_templates(), true ) ) {
-					$template_overrides['comments_group'] = 'wpulike-default';
-				}
-
 				foreach ( array( 'posts_group', 'comments_group', 'buddypress_group', 'bbpress_group' ) as $group_key ) {
 					$group_template = isset( $template_overrides[ $group_key ] ) ? $template_overrides[ $group_key ] : ( $write_template ? $template : '' );
 					if ( '' !== $group_template && isset( $settings[ $group_key ] ) ) {
