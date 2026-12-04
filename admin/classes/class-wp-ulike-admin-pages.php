@@ -52,6 +52,8 @@ if ( ! class_exists( 'wp_ulike_admin_pages' ) ) {
 		 */
 		public function __construct() {
 			add_action( 'admin_menu', array( $this, 'menus' ) );
+			// After every add-on has added its own pages, so nothing else changes position.
+			add_action( 'admin_menu', array( $this, 'overview_first' ), PHP_INT_MAX );
 		}
 
 		/**
@@ -78,6 +80,34 @@ if ( ! class_exists( 'wp_ulike_admin_pages' ) ) {
 
 			// Add menu badge if needed.
 			$this->menu_badge();
+		}
+
+		/**
+		 * Put Overview first, so the top-level menu opens it. Only the order changes: slugs,
+		 * capabilities and callbacks are untouched, so Pro and older Pro versions keep working.
+		 *
+		 * @return void
+		 */
+		public function overview_first() {
+			global $submenu;
+
+			/**
+			 * Return false to keep the previous menu order.
+			 *
+			 * @param bool $enabled Whether Overview moves to the top.
+			 */
+			if ( ! apply_filters( 'wp_ulike_overview_first', true ) || empty( $submenu['wp-ulike-settings'] ) ) {
+				return;
+			}
+
+			foreach ( $submenu['wp-ulike-settings'] as $index => $item ) {
+				if ( isset( $item[2] ) && 'wp-ulike-about' === $item[2] ) {
+					$overview = array( $index => $item );
+					unset( $submenu['wp-ulike-settings'][ $index ] );
+					$submenu['wp-ulike-settings'] = $overview + $submenu['wp-ulike-settings'];
+					break;
+				}
+			}
 		}
 
 		/**

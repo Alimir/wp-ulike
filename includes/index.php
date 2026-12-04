@@ -31,3 +31,15 @@ include_once( 'hooks/third-party.php' );
 include_once( 'blocks/index.php' );
 // ULike Hub: new likes and hints in the admin bar (users who can see Statistics only).
 WP_Ulike_Hub::init();
+
+// WordPress Abilities: read-only stats for AI assistants and connected tools.
+require_once __DIR__ . '/classes/class-wp-ulike-abilities.php';
+WP_Ulike_Abilities::init();
+
+// Optional weekly email summary (off until an administrator turns it on).
+require_once __DIR__ . '/classes/class-wp-ulike-weekly-summary.php';
+require_once __DIR__ . '/classes/class-wp-ulike-assistant.php';
+require_once __DIR__ . '/classes/class-wp-ulike-quick-settings.php';
+WP_Ulike_Weekly_Summary::init();
+WP_Ulike_Assistant::init();
+WP_Ulike_Quick_Settings::init();

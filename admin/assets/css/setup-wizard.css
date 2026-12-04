@@ -1,8 +1,21 @@
 /**
- * Fresh-install setup wizard — WP admin tokens, Optiwich rhythm.
+ * Fresh-install setup wizard.
+ *
+ * One pattern on every step: a soft stage that shows the answer, pill
+ * choices under it, and a one-line hint. WP admin colors, no extra weight.
  */
 
 .wp-ulike-setup {
+	--wpu-accent: var(--wp-admin-theme-color, #3858e9);
+	--wpu-accent-rgb: var(--wp-admin-theme-color--rgb, 56, 88, 233);
+	--wpu-accent-dark: var(--wp-admin-theme-color-darker-20, #2c4ab8);
+	--wpu-accent-surface: rgba(var(--wpu-accent-rgb), 0.08);
+	--wpu-focus: 0 0 0 1px #fff, 0 0 0 var(--wp-admin-border-width-focus, 1.5px) var(--wpu-accent);
+	--wpu-ink: #1d2327;
+	--wpu-muted: #646970;
+	--wpu-line: #dcdcde;
+	--wpu-soft: #f6f7f7;
+
 	position: fixed;
 	inset: 0;
 	z-index: 100100;
@@ -11,38 +24,44 @@
 	justify-content: center;
 	padding: 24px 16px;
 	box-sizing: border-box;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+}
+
+.wp-ulike-setup [hidden] {
+	display: none !important;
 }
 
 .wp-ulike-setup__backdrop {
 	position: absolute;
 	inset: 0;
-	background: rgba(29, 35, 39, 0.45);
+	background: rgba(29, 35, 39, 0.5);
 }
 
 .wp-ulike-setup__card {
 	position: relative;
 	z-index: 1;
-	width: min(42rem, calc(100vw - 32px));
-	max-height: min(40rem, calc(100vh - 48px));
+	width: min(36rem, calc(100vw - 32px));
+	max-height: calc(100vh - 48px);
 	overflow: auto;
-	padding: 28px 28px 20px;
+	padding: 32px 32px 24px;
 	background: #fff;
 	border: 1px solid #c3c4c7;
 	border-radius: 2px;
-	box-shadow: 0 8px 28px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.2);
 	box-sizing: border-box;
 }
 
 .wp-ulike-setup__close {
 	position: absolute;
-	top: 10px;
-	inset-inline-end: 12px;
+	top: 14px;
+	inset-inline-end: 14px;
 	width: 2rem;
 	height: 2rem;
 	padding: 0;
 	border: 0;
+	border-radius: 2px;
 	background: transparent;
-	color: #646970;
+	color: var(--wpu-muted);
 	font-size: 22px;
 	line-height: 1;
 	cursor: pointer;
@@ -50,192 +69,471 @@
 
 .wp-ulike-setup__close:hover,
 .wp-ulike-setup__close:focus-visible {
-	color: #1d2327;
+	color: var(--wpu-ink);
+	background: var(--wpu-soft);
+}
+
+.wp-ulike-setup__close:focus-visible {
+	box-shadow: var(--wpu-focus);
 }
 
 .wp-ulike-setup__kicker {
 	margin: 0 0 6px;
 	font-size: 11px;
 	font-weight: 600;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.08em;
 	text-transform: uppercase;
-	color: #646970;
+	color: var(--wpu-accent);
 }
 
 .wp-ulike-setup__title {
-	margin: 0 28px 8px 0;
+	margin: 0 0 6px;
 	padding: 0;
 	font-size: 22px;
-	font-weight: 400;
-	line-height: 1.3;
-	color: #1d2327;
+	font-weight: 600;
+	line-height: 1.25;
+	color: var(--wpu-ink);
 }
 
 .wp-ulike-setup__lead {
-	margin: 0 0 20px;
-	font-size: 13px;
-	line-height: 1.55;
-	color: #50575e;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.5;
+	color: var(--wpu-muted);
 }
 
+.wp-ulike-setup__detected {
+	display: inline-block;
+	margin: 12px 0 0;
+	padding: 4px 10px;
+	font-size: 12px;
+	line-height: 1.4;
+	color: var(--wpu-accent);
+	background: var(--wpu-accent-surface);
+	border-radius: 2px;
+}
+
+/* Stepper: numbered dots on a line */
 .wp-ulike-setup__steps {
 	display: flex;
-	gap: 8px;
-	margin: 0 0 22px;
+	margin: 26px 0 28px;
 	padding: 0;
 	list-style: none;
-	border-bottom: 1px solid #dcdcde;
 }
 
 .wp-ulike-setup__steps li {
 	position: relative;
 	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
 	margin: 0;
-	padding: 0 0 10px;
 	font-size: 12px;
 	font-weight: 600;
-	line-height: 1.3;
+	line-height: 1.2;
 	color: #8c8f94;
 	text-align: center;
-	cursor: default;
+}
+
+.wp-ulike-setup__steps li::before {
+	content: "";
+	position: absolute;
+	top: 13px;
+	inset-inline-end: 50%;
+	width: 100%;
+	height: 2px;
+	background: var(--wpu-line);
+}
+
+.wp-ulike-setup__steps li:first-child::before {
+	display: none;
+}
+
+.wp-ulike-setup__step-dot {
+	position: relative;
+	z-index: 1;
+	display: grid;
+	place-items: center;
+	width: 28px;
+	height: 28px;
+	font-size: 12px;
+	color: var(--wpu-muted);
+	background: #fff;
+	border: 2px solid var(--wpu-line);
+	border-radius: 50%;
+	transition: all 0.2s ease;
 }
 
 .wp-ulike-setup__steps li.is-done {
 	cursor: pointer;
+	color: var(--wpu-ink);
 }
 
-.wp-ulike-setup__steps li::after {
-	content: "";
-	position: absolute;
-	inset-inline: 0;
-	bottom: -1px;
-	height: 2px;
-	background: transparent;
+.wp-ulike-setup__steps li.is-done::before,
+.wp-ulike-setup__steps li.is-current::before {
+	background: var(--wpu-accent);
 }
 
-.wp-ulike-setup__steps li.is-current,
-.wp-ulike-setup__steps li.is-done {
-	color: #1d2327;
+.wp-ulike-setup__steps li.is-done .wp-ulike-setup__step-dot {
+	color: #fff;
+	background: var(--wpu-accent);
+	border-color: var(--wpu-accent);
 }
 
-.wp-ulike-setup__steps li.is-current::after {
-	background: var(--wp-admin-theme-color, #3858e9);
+.wp-ulike-setup__steps li.is-current {
+	color: var(--wpu-ink);
 }
 
-.wp-ulike-setup__steps li.is-done::after {
-	background: #c3c4c7;
+.wp-ulike-setup__steps li.is-current .wp-ulike-setup__step-dot {
+	color: var(--wpu-accent);
+	border-color: var(--wpu-accent);
+	box-shadow: 0 0 0 4px rgba(var(--wpu-accent-rgb), 0.16);
 }
 
+/* Panels */
 .wp-ulike-setup__panel-title {
-	margin: 0 0 6px;
+	margin: 0 0 4px;
 	padding: 0;
-	font-size: 15px;
+	font-size: 16px;
 	font-weight: 600;
 	line-height: 1.4;
-	color: #1d2327;
+	color: var(--wpu-ink);
 }
 
 .wp-ulike-setup__panel-desc {
-	margin: 0 0 14px;
+	margin: 0 0 16px;
 	font-size: 13px;
 	line-height: 1.55;
-	color: #50575e;
-}
-
-.wp-ulike-setup__choices {
-	display: flex;
-	flex-direction: column;
-	gap: 8px;
-}
-
-.wp-ulike-setup__choices--grid {
-	display: grid;
-	grid-template-columns: 1fr 1fr;
-}
-
-.wp-ulike-setup__block {
-	margin-top: 16px;
-}
-
-.wp-ulike-setup__block:first-child {
-	margin-top: 0;
+	color: var(--wpu-muted);
 }
 
 .wp-ulike-setup__block-title {
-	margin: 0 0 8px;
+	margin: 20px 0 10px;
 	font-size: 13px;
 	font-weight: 600;
 	line-height: 1.4;
-	color: #1d2327;
+	color: var(--wpu-ink);
 }
 
-.wp-ulike-setup__choice {
+/* Stage: the soft canvas that shows the answer */
+.wp-ulike-setup__stage {
 	display: flex;
+	flex-direction: column;
 	align-items: flex-start;
-	gap: 12px;
-	margin: 0;
-	padding: 12px 14px;
+	gap: 8px;
+	min-height: 112px;
+	padding: 22px 24px;
+	background: var(--wpu-soft);
 	border: 1px solid #dcdcde;
 	border-radius: 2px;
+	box-sizing: border-box;
+}
+
+.wp-ulike-setup__line {
+	display: block;
+	width: 100%;
+	height: 8px;
+	border-radius: 4px;
+	background: #e2e4e7;
+}
+
+.wp-ulike-setup__line--title {
+	width: 55%;
+	height: 12px;
+	background: #d5d8dc;
+}
+
+.wp-ulike-setup__line--short {
+	width: 70%;
+}
+
+.wp-ulike-setup__stage-img {
+	display: block;
+	height: 40px;
+	width: auto;
+	max-width: 100%;
+	margin-top: 14px;
+	object-fit: contain;
+}
+
+/* Where: a mini card for each chosen place */
+.wp-ulike-setup__stage--places {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: stretch;
+	gap: 10px;
+}
+
+.wp-ulike-setup__place {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	width: calc(25% - 8px);
+	min-width: 96px;
+	padding: 10px 10px 18px;
 	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	box-sizing: border-box;
+	animation: wp-ulike-setup-pop 0.2s ease;
+}
+
+.wp-ulike-setup__place b {
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.2;
+	color: var(--wpu-ink);
+}
+
+.wp-ulike-setup__place i {
+	display: block;
+	height: 5px;
+	border-radius: 3px;
+	background: #e8eaed;
+}
+
+.wp-ulike-setup__place i + i {
+	width: 65%;
+}
+
+.wp-ulike-setup__place em {
+	position: absolute;
+	inset-inline-end: 8px;
+	bottom: 4px;
+	font-size: 11px;
+	font-style: normal;
+	color: #e0446a;
+}
+
+@keyframes wp-ulike-setup-pop {
+	from {
+		opacity: 0;
+		transform: scale(0.94);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Who / After: the button in its real states */
+.wp-ulike-setup__chips {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	margin-top: 12px;
+}
+
+.wp-ulike-setup__chip {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 7px 14px;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1;
+	color: #e0446a;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+.wp-ulike-setup__chip--locked {
+	color: var(--wpu-muted);
+}
+
+.wp-ulike-setup__chip-icon {
+	display: block;
+}
+
+/* Who: a visitor and a member meet the button */
+.wp-ulike-setup__stage--rows {
+	gap: 10px;
+	justify-content: center;
+}
+
+.wp-ulike-setup__row {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 40px;
+}
+
+.wp-ulike-setup__avatar {
+	flex: none;
+	width: 26px;
+	height: 26px;
+	background: #c3c4c7;
+	border-radius: 50%;
+}
+
+.wp-ulike-setup__avatar--member {
+	background: var(--wpu-accent);
+}
+
+.wp-ulike-setup__arrow {
+	color: #a7aaad;
+	font-size: 14px;
+}
+
+html[dir="rtl"] .wp-ulike-setup__arrow {
+	transform: scaleX(-1);
+}
+
+.wp-ulike-setup__row--member,
+.wp-ulike-setup__chip--locked {
+	display: none;
+}
+
+.wp-ulike-setup[data-who="logged_in"] .wp-ulike-setup__row--member,
+.wp-ulike-setup[data-who="logged_in"] .wp-ulike-setup__chip--locked {
+	display: flex;
+}
+
+.wp-ulike-setup[data-who="logged_in"] .wp-ulike-setup__row--guest .wp-ulike-setup__stage-img--inline {
+	display: none;
+}
+
+/* After: can a like be taken back? */
+.wp-ulike-setup__undo {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 10px;
+	font-size: 14px;
+	line-height: 1;
+	color: var(--wpu-muted);
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+}
+
+.wp-ulike-setup__undo .wp-ulike-setup__chip-icon {
+	display: block;
+}
+
+.wp-ulike-setup[data-unlike="allow"] .wp-ulike-setup__undo-lock,
+.wp-ulike-setup[data-unlike="lock"] .wp-ulike-setup__undo-swap {
+	display: none;
+}
+
+.wp-ulike-setup__faces {
+	display: none;
+	align-items: center;
+}
+
+.wp-ulike-setup__faces i {
+	width: 22px;
+	height: 22px;
+	margin-inline-start: -6px;
+	background: #c3c4c7;
+	border: 2px solid var(--wpu-soft);
+	border-radius: 50%;
+}
+
+.wp-ulike-setup__faces i:nth-child(2) {
+	background: #a7aaad;
+}
+
+.wp-ulike-setup__faces i:nth-child(3) {
+	background: #8c8f94;
+}
+
+.wp-ulike-setup__faces i:first-child {
+	margin-inline-start: 0;
+}
+
+.wp-ulike-setup[data-likers="yes"] .wp-ulike-setup__faces {
+	display: inline-flex;
+}
+
+/* Pills */
+.wp-ulike-setup__stage-img--inline {
+	margin-top: 0;
+	height: 36px;
+	transition: opacity 0.2s;
+}
+
+.wp-ulike-setup__pills {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem;
+	margin-top: 18px;
+}
+
+.wp-ulike-setup__block-title + .wp-ulike-setup__pills {
+	margin-top: 0;
+}
+
+.wp-ulike-setup__stage-img--inline {
+	margin-top: 0;
+	height: 36px;
+	transition: opacity 0.2s;
+}
+
+.wp-ulike-setup__pill {
+	position: relative;
 	cursor: pointer;
 }
 
-.wp-ulike-setup__choice:hover {
-	border-color: #c3c4c7;
-	background: #f6f7f7;
+.wp-ulike-setup__pill input {
+	position: absolute;
+	opacity: 0;
+	width: 1px;
+	height: 1px;
 }
 
-.wp-ulike-setup__choice:has(input:checked) {
-	border-color: var(--wp-admin-theme-color, #3858e9);
-	background: var(--wp-admin-theme-color-background, #f0f1f8);
-}
-
-.wp-ulike-setup__choice:has(input:focus-visible) {
-	box-shadow: 0 0 0 1px #fff, 0 0 0 3px var(--wp-admin-theme-color, #3858e9);
-}
-
-.wp-ulike-setup__choice input {
-	margin: 4px 0 0;
-	flex-shrink: 0;
-}
-
-.wp-ulike-setup__choice-body {
-	display: flex;
-	flex-direction: column;
-	gap: 2px;
-	min-width: 0;
-}
-
-.wp-ulike-setup__choice-top {
-	display: flex;
-	flex-wrap: wrap;
+.wp-ulike-setup__pill span {
+	display: inline-flex;
 	align-items: center;
-	gap: 8px;
+	justify-content: center;
+	min-height: 1.875rem;
+	padding: 0.25rem 0.625rem;
+	font-size: 0.8125rem;
+	font-weight: 400;
+	line-height: 1.3;
+	color: #646970;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 2px;
+	transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.wp-ulike-setup__choice-title {
-	font-size: 14px;
-	font-weight: 600;
-	line-height: 1.4;
-	color: #1d2327;
+.wp-ulike-setup__pill:hover span {
+	color: var(--wpu-ink);
+	background: var(--wpu-soft);
+	border-color: #c3c4c7;
 }
 
-.wp-ulike-setup__choice-hint {
+.wp-ulike-setup__pill input:checked + span {
+	font-weight: 500;
+	color: #fff;
+	background: var(--wpu-accent);
+	border-color: var(--wpu-accent);
+}
+
+.wp-ulike-setup__pill:hover input:checked + span {
+	background: var(--wpu-accent-dark);
+	border-color: var(--wpu-accent-dark);
+}
+
+.wp-ulike-setup__pill input:focus-visible + span {
+	box-shadow: var(--wpu-focus);
+}
+
+.wp-ulike-setup__hint {
+	min-height: 20px;
+	margin: 12px 0 0;
 	font-size: 12px;
 	line-height: 1.5;
-	color: #50575e;
+	color: var(--wpu-muted);
 }
 
-.wp-ulike-setup__badge {
-	display: inline-block;
-	padding: 1px 7px;
-	font-size: 11px;
-	font-weight: 600;
-	line-height: 1.5;
-	border-radius: 2px;
-	background: #f0f0f1;
-	color: #50575e;
+.wp-ulike-setup__hint:empty {
+	min-height: 0;
+	margin: 0;
 }
 
 .wp-ulike-setup__error {
@@ -245,34 +543,54 @@
 	color: #d63638;
 }
 
-.wp-ulike-setup__recap {
-	margin: 16px 0 0;
-	padding: 10px 12px;
-	font-size: 12px;
-	line-height: 1.5;
-	color: #1d2327;
-	background: #f6f7f7;
-	border-radius: 2px;
-}
-
+/* Finish */
 .wp-ulike-setup__success {
-	margin-top: 8px;
+	padding: 20px 0 8px;
+	text-align: center;
 }
 
+.wp-ulike-setup__tick {
+	display: grid;
+	place-items: center;
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 14px;
+	font-size: 22px;
+	color: #fff;
+	background: #00a32a;
+	border-radius: 50%;
+	animation: wp-ulike-setup-pop 0.3s ease;
+}
+
+.wp-ulike-setup__success-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin-top: 18px;
+}
+
+/* Footer */
 .wp-ulike-setup__footer {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	justify-content: space-between;
 	gap: 12px;
-	margin-top: 22px;
-	padding-top: 16px;
-	border-top: 1px solid #dcdcde;
+	margin-top: 26px;
+	padding-top: 18px;
+	border-top: 1px solid #eee;
 }
 
 .wp-ulike-setup__skip {
 	padding: 0;
-	color: #646970;
+	color: var(--wpu-muted);
+	text-decoration: none;
+}
+
+.wp-ulike-setup__skip:hover {
+	color: var(--wpu-ink);
+	text-decoration: underline;
 }
 
 .wp-ulike-setup__nav {
@@ -292,16 +610,17 @@ body.wp-ulike-setup-open {
 
 @media (max-width: 600px) {
 	.wp-ulike-setup__card {
-		padding: 22px 18px 16px;
+		padding: 24px 18px 18px;
 	}
 
-	.wp-ulike-setup__choices--grid {
-		grid-template-columns: 1fr;
+	.wp-ulike-setup__place {
+		width: calc(50% - 5px);
 	}
 
 	.wp-ulike-setup__footer {
 		flex-direction: column-reverse;
 		align-items: stretch;
+		text-align: center;
 	}
 
 	.wp-ulike-setup__nav .button {
@@ -310,8 +629,9 @@ body.wp-ulike-setup-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	.wp-ulike-setup,
-	.wp-ulike-setup * {
+	.wp-ulike-setup *,
+	.wp-ulike-setup *::before {
+		animation: none !important;
 		transition: none !important;
 	}
 }

@@ -153,9 +153,24 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 		 * @return array<string, mixed>|null
 		 */
 		public static function pick( $dismissed, $live ) {
-			$items = self::items();
+			$picked = self::pick_many( $dismissed, $live, 1 );
+
+			return $picked ? $picked[0] : null;
+		}
+
+		/**
+		 * Up to $limit messages for this site and user, most important first.
+		 *
+		 * @param array<string, int>   $dismissed Dismissed IDs and when.
+		 * @param array<string, mixed> $live      Live numbers from WP_Ulike_Hub_Insights::live().
+		 * @param int                  $limit     Most messages to return.
+		 * @return array<int, array<string, mixed>>
+		 */
+		public static function pick_many( $dismissed, $live, $limit = 3 ) {
+			$items  = self::items();
+			$picked = array();
 			if ( ! $items ) {
-				return null;
+				return $picked;
 			}
 
 			$build   = defined( 'WP_ULIKE_PRO_VERSION' ) ? 'pro' : 'free';
@@ -201,16 +216,20 @@ if ( ! class_exists( 'WP_Ulike_Hub_News' ) ) {
 
 				$site_name = WP_Ulike_Hub::plain_text( get_bloginfo( 'name' ) );
 
-				return array(
+				$picked[] = array(
 					'id'     => $id,
 					'title'  => str_replace( '{{site_name}}', $site_name, $item['title'] ),
 					'text'   => str_replace( '{{site_name}}', $site_name, $item['text'] ),
 					'action' => $item['button'],
 					'time'   => (int) $item['modified'],
 				);
+
+				if ( count( $picked ) >= max( 1, (int) $limit ) ) {
+					break;
+				}
 			}
 
-			return null;
+			return $picked;
 		}
 
 		/* ------------------------------------------------------------------

@@ -42,8 +42,8 @@
 			width: 24px;
 			height: 16px;
 			background-color: currentColor;
-			-webkit-mask: url("../../../assets/img/menu-icon.svg") center / 24px 24px no-repeat;
-			mask: url("../../../assets/img/menu-icon.svg") center / 24px 24px no-repeat;
+			-webkit-mask: url("../../../assets/img/menu-icon.svg?v=2") center / 24px 24px no-repeat;
+			mask: url("../../../assets/img/menu-icon.svg?v=2") center / 24px 24px no-repeat;
 		}
 	}
 
@@ -270,8 +270,8 @@
 			position: absolute;
 			inset: 7px;
 			background-color: var(--hub-red);
-			-webkit-mask: url("../../../assets/img/menu-icon.svg") center / contain no-repeat;
-			mask: url("../../../assets/img/menu-icon.svg") center / contain no-repeat;
+			-webkit-mask: url("../../../assets/img/menu-icon.svg?v=2") center / contain no-repeat;
+			mask: url("../../../assets/img/menu-icon.svg?v=2") center / contain no-repeat;
 		}
 	}
 
@@ -695,8 +695,8 @@
 		height: 30px;
 		background-color: var(--hub-red);
 		opacity: 0.85;
-		-webkit-mask: url("../../../assets/img/menu-icon.svg") center / contain no-repeat;
-		mask: url("../../../assets/img/menu-icon.svg") center / contain no-repeat;
+		-webkit-mask: url("../../../assets/img/menu-icon.svg?v=2") center / contain no-repeat;
+		mask: url("../../../assets/img/menu-icon.svg?v=2") center / contain no-repeat;
 	}
 
 	// Footer -------------------------------------------------------------

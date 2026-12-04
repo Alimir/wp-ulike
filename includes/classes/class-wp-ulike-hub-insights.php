@@ -371,6 +371,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 			$hints[] = self::trend_hint( $live, $trend );
 
 			if ( $is_admin ) {
+				$hints[] = self::summary_hint();
 				$hints[] = self::review_hint( $live );
 			}
 
@@ -468,6 +469,29 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 			}
 
 			return $hints;
+		}
+
+		/**
+		 * Tell administrators about the weekly email once. Off by default, so the
+		 * Hub is where people learn it exists. Dismissing it is permanent.
+		 *
+		 * @return array<string, mixed>|null
+		 */
+		protected static function summary_hint() {
+			if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) || WP_Ulike_Weekly_Summary::is_enabled() ) {
+				return null;
+			}
+
+			return array(
+				'id'       => 'feature_weekly_summary',
+				'priority' => 55,
+				'icon'     => 'tip',
+				'text'     => __( 'New: get your likes and most liked posts in one short email every Monday.', 'wp-ulike' ),
+				'action'   => array(
+					'label' => __( 'Turn on', 'wp-ulike' ),
+					'url'   => admin_url( 'admin.php?page=wp-ulike-settings&settings-page=general' ),
+				),
+			);
 		}
 
 		/**

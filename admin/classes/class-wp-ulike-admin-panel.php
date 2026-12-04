@@ -188,6 +188,34 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                         'dependency' => array( 'enable_hub', '==', 'true' ),
                     ),
                     array(
+                        'id'      => 'weekly_summary',
+                        'type'    => 'switcher',
+                        'title'   => esc_html__( 'Weekly Email Summary', 'wp-ulike' ),
+                        'desc'    => esc_html__( 'Get one short email every Monday with last week\'s likes and your most liked posts. Nothing is sent until you turn this on.', 'wp-ulike' ),
+                        'default' => false,
+                    ),
+                    array(
+                        'id'          => 'weekly_summary_to',
+                        'type'        => 'text',
+                        'title'       => esc_html__( 'Send Summary To', 'wp-ulike' ),
+                        'desc'        => sprintf(
+                            /* translators: %s: link text */
+                            '%1$s <a href="%2$s">%3$s</a>',
+                            esc_html__( 'Separate addresses with commas. Leave empty to use the site admin email.', 'wp-ulike' ),
+                            esc_url( WP_Ulike_Weekly_Summary::test_url() ),
+                            esc_html__( 'Send a test now', 'wp-ulike' )
+                        ),
+                        'dependency'  => array( 'weekly_summary', '==', 'true' ),
+                    ),
+                    array(
+                        'id'         => 'weekly_summary_ai',
+                        'type'       => 'switcher',
+                        'title'      => esc_html__( 'Write It With AI', 'wp-ulike' ),
+                        'desc'       => esc_html__( 'Lets the AI provider you connected in WordPress write the opening sentence. Only last week\'s totals and the titles of your public posts are sent to it, never visitor details. Off by default.', 'wp-ulike' ),
+                        'default'    => false,
+                        'dependency' => array( 'weekly_summary', '==', 'true' ),
+                    ),
+                    array(
                         'id'          => 'enable_admin_posts_columns',
                         'type'        => 'select',
                         'title'       => esc_html__( 'Show Admin Columns','wp-ulike' ),
@@ -752,6 +780,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                         'search'   => esc_html__( 'Search Results', 'wp-ulike' ),
                         'tag'      => esc_html__( 'Tags', 'wp-ulike' ),
                         'author'   => esc_html__( 'Author Page', 'wp-ulike' ),
+                        'wc_grid'  => esc_html__( 'WooCommerce Shop Grids', 'wp-ulike' ),
                     ),
                     'dependency' => array( 'enable_auto_display', '==', 'true' ),
                 ),
@@ -1093,6 +1122,11 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
         protected function sort_content_type_fields( $fields ) {
             if ( ! is_array( $fields ) ) {
                 return $fields;
+            }
+
+            // The WooCommerce choice only exists for shops.
+            if ( ! class_exists( 'WooCommerce' ) && isset( $fields['auto_display_filter']['options']['wc_grid'] ) ) {
+                unset( $fields['auto_display_filter']['options']['wc_grid'] );
             }
 
             $indexed = array();

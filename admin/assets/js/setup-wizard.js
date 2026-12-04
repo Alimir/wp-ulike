@@ -11,9 +11,11 @@
 
 	var dialog = null;
 	var current = 1;
-	var total = 3;
+	var total = 4;
 	var lastFocus = null;
 	var saving = false;
+	var saved = false;
+	var template = null;
 
 	function qs( selector, context ) {
 		return ( context || document ).querySelector( selector );
@@ -57,11 +59,16 @@
 			places = [ i18n.places.post ];
 		}
 
-		return i18n.recap
-			.replace( '%1$s', places.join( i18n.listJoin ) )
+		var text = i18n.recap
+			.replace( '%1$s', places.length > 1 && i18n.listAnd ? places.slice( 0, -1 ).join( i18n.listJoin ) + ' ' + i18n.listAnd + ' ' + places[ places.length - 1 ] : places.join( i18n.listJoin ) )
 			.replace( '%2$s', selectedValue( 'who_can_vote' ) === 'logged_in' ? i18n.whoLoggedIn : i18n.whoEveryone )
 			.replace( '%3$s', i18n.after[ selectedValue( 'unlike_rule' ) ] || i18n.after.allow )
 			.replace( '%4$s', selectedValue( 'show_likers' ) === 'yes' ? i18n.likersOn : i18n.likersOff );
+
+		// Each clause after a full stop starts a sentence.
+		return text.replace( /(\. )([a-z])/g, function ( m, dot, letter ) {
+			return dot + letter.toUpperCase();
+		} );
 	}
 
 	function updateRecap() {
@@ -69,6 +76,75 @@
 		if ( recap ) {
 			recap.textContent = recapText();
 		}
+	}
+
+	// Pre-fill from what the site already is. No extra screen: the person just
+	// sees sensible ticks and can change any of them.
+	function applyInitial() {
+		var initial = cfg.initial && cfg.initial.surfaces ? cfg.initial : null;
+		if ( ! initial ) {
+			return;
+		}
+
+		qsa( 'input[name="surfaces[]"]', dialog ).forEach( function ( input ) {
+			input.checked = initial.surfaces.indexOf( input.value ) !== -1;
+		} );
+
+		[ [ 'who_can_vote', initial.who_can_vote ], [ 'unlike_rule', initial.unlike_rule ], [ 'show_likers', initial.show_likers ], [ 'template', initial.template ] ].forEach( function ( pair ) {
+			var input = pair[ 1 ] ? qs( 'input[name="' + pair[ 0 ] + '"][value="' + pair[ 1 ] + '"]', dialog ) : null;
+			if ( input ) {
+				input.checked = true;
+			}
+		} );
+
+		updateRecap();
+	}
+
+	var lastSurface = null;
+
+	// One-line hint under each question: the answer in focus explains itself.
+	function updateHints() {
+		qsa( '[data-setup-hint]', dialog ).forEach( function ( el ) {
+			var name = el.getAttribute( 'data-setup-hint' );
+			var input;
+			if ( name === 'surfaces[]' ) {
+				input = lastSurface && lastSurface.checked ? lastSurface : qs( 'input[name="surfaces[]"]:checked', dialog );
+			} else {
+				input = qs( 'input[name="' + name + '"]:checked', dialog );
+			}
+			el.textContent = input ? input.getAttribute( 'data-hint' ) || '' : '';
+		} );
+	}
+
+	// The stage shows the answers: a mini card per chosen place, and the
+	// states of the button for who can like and what happens after.
+	function updateStage() {
+		dialog.setAttribute( 'data-who', selectedValue( 'who_can_vote' ) || 'everyone' );
+		dialog.setAttribute( 'data-likers', selectedValue( 'show_likers' ) || 'no' );
+		dialog.setAttribute( 'data-unlike', selectedValue( 'unlike_rule' ) || 'allow' );
+
+		var stage = qs( '[data-setup-places]', dialog );
+		if ( ! stage ) {
+			return;
+		}
+		while ( stage.firstChild ) {
+			stage.removeChild( stage.firstChild );
+		}
+		qsa( 'input[name="surfaces[]"]:checked', dialog ).forEach( function ( input ) {
+			var card = document.createElement( 'span' );
+			card.className = 'wp-ulike-setup__place';
+			var line = document.createElement( 'i' );
+			var line2 = document.createElement( 'i' );
+			var label = document.createElement( 'b' );
+			var dot = document.createElement( 'em' );
+			dot.textContent = '\u2665';
+			label.textContent = input.nextElementSibling ? input.nextElementSibling.textContent : input.value;
+			card.appendChild( label );
+			card.appendChild( line );
+			card.appendChild( line2 );
+			card.appendChild( dot );
+			stage.appendChild( card );
+		} );
 	}
 
 	function setStep( step ) {
@@ -99,6 +175,8 @@
 
 		showError( '' );
 		updateRecap();
+		updateHints();
+		updateStage();
 	}
 
 	function focusFirst() {
@@ -140,21 +218,20 @@
 		body.set( 'who_can_vote', selectedValue( 'who_can_vote' ) || 'everyone' );
 		body.set( 'unlike_rule', selectedValue( 'unlike_rule' ) || 'allow' );
 		body.set( 'show_likers', selectedValue( 'show_likers' ) || 'no' );
+		body.set( 'template', selectedValue( 'template' ) );
 		getSurfaces().forEach( function ( value ) {
 			body.append( 'surfaces[]', value );
 		} );
 		return body;
 	}
 
-	// What the close control and Escape do. The control is labelled "save these
-	// choices and close", so with something ticked it saves — that is the
-	// intent. With nothing ticked there is nothing to save, and "unchecked
-	// places stay off" is a legitimate answer, so it just closes. Refusing to
-	// close in that case left an admin trapped in a modal that also locks page
-	// scroll, on the plugin's own screens.
+	// The close control and Escape only close. Nothing is saved until the person
+	// finishes the last step, so leaving never changes their settings. A fresh
+	// install is already seeded with working defaults, and a re-run keeps what it has.
 	function closeWizard() {
-		if ( getSurfaces().length ) {
-			persist( false );
+		// After the last step the answers are already saved, so the close control only closes.
+		if ( saved ) {
+			close();
 			return;
 		}
 
@@ -222,6 +299,9 @@
 					return;
 				}
 
+				saved = true;
+				saving = false;
+
 				var success = qs( '[data-setup-success]', dialog );
 				var successText = qs( '[data-setup-success-text]', dialog );
 				var form = qs( '.wp-ulike-setup__form', dialog );
@@ -248,13 +328,29 @@
 					success.hidden = false;
 				}
 
-				window.setTimeout( function () {
-					if ( window.location.href.indexOf( 'page=wp-ulike-settings' ) !== -1 ) {
-						window.location.reload();
-						return;
+				qsa( '.wp-ulike-setup__title, .wp-ulike-setup__lead, .wp-ulike-setup__detected, .wp-ulike-setup__kicker', dialog ).forEach( function ( el ) {
+					el.hidden = true;
+				} );
+
+				var actions = qs( '[data-setup-success-actions]', dialog );
+				var settingsLink = qs( '[data-setup-open-settings]', dialog );
+				var viewLink = qs( '[data-setup-view-site]', dialog );
+				if ( settingsLink ) {
+					settingsLink.setAttribute( 'href', cfg.afterUrl );
+				}
+				if ( viewLink ) {
+					if ( cfg.previewUrl ) {
+						viewLink.setAttribute( 'href', cfg.previewUrl );
+					} else {
+						viewLink.hidden = true;
 					}
-					window.location.href = cfg.afterUrl;
-				}, 900 );
+				}
+				if ( actions ) {
+					actions.hidden = false;
+				}
+				if ( settingsLink ) {
+					settingsLink.focus();
+				}
 			} )
 			.catch( function () {
 				saving = false;
@@ -305,6 +401,14 @@
 			} );
 		} );
 
+		// "Use these choices" is an explicit save of the answers as they stand.
+		qsa( '[data-setup-save]', dialog ).forEach( function ( button ) {
+			button.addEventListener( 'click', function ( event ) {
+				event.preventDefault();
+				persist( true );
+			} );
+		} );
+
 		qsa( '[data-setup-step-label]', dialog ).forEach( function ( item ) {
 			item.setAttribute( 'role', 'button' );
 			item.setAttribute( 'tabindex', '0' );
@@ -322,6 +426,16 @@
 				}
 			} );
 		} );
+
+		var more = qs( '[data-setup-more-styles]', dialog );
+		if ( more ) {
+			more.addEventListener( 'click', function () {
+				qsa( '[data-style-extra]', dialog ).forEach( function ( item ) {
+					item.hidden = false;
+				} );
+				more.hidden = true;
+			} );
+		}
 
 		var back = qs( '[data-setup-back]', dialog );
 		var next = qs( '[data-setup-next]', dialog );
@@ -351,6 +465,18 @@
 
 		qsa( 'input', dialog ).forEach( function ( input ) {
 			input.addEventListener( 'change', function () {
+				if ( input.name === 'surfaces[]' ) {
+					lastSurface = input;
+				}
+				updateHints();
+				updateStage();
+				if ( input.name === 'template' ) {
+					qsa( '[data-setup-stage-img]', dialog ).forEach( function ( img ) {
+						if ( input.getAttribute( 'data-symbol' ) ) {
+							img.setAttribute( 'src', input.getAttribute( 'data-symbol' ) );
+						}
+					} );
+				}
 				if ( current === 1 ) {
 					showError( getSurfaces().length ? '' : cfg.i18n.needOne );
 				}
@@ -360,17 +486,29 @@
 	}
 
 	function open() {
-		var source = qs( '#wp-ulike-setup-wizard-root .wp-ulike-setup' );
+		var source = template || qs( '#wp-ulike-setup-wizard-root .wp-ulike-setup' );
 		if ( ! source ) {
 			return;
 		}
 
 		lastFocus = document.activeElement;
-		dialog = source.cloneNode( true );
+		// Keep one pristine copy and take the original out of the page, so ids stay unique.
+		if ( ! template ) {
+			template = source.cloneNode( true );
+			source.parentNode.removeChild( source );
+		}
+		dialog = template.cloneNode( true );
 		document.body.appendChild( dialog );
 		document.body.classList.add( 'wp-ulike-setup-open' );
 
 		bind();
+		applyInitial();
+		var chosenStyle = qs( 'input[name="template"]:checked', dialog );
+		if ( chosenStyle && chosenStyle.getAttribute( 'data-symbol' ) ) {
+			qsa( '[data-setup-stage-img]', dialog ).forEach( function ( img ) {
+				img.setAttribute( 'src', chosenStyle.getAttribute( 'data-symbol' ) );
+			} );
+		}
 		setStep( 1 );
 		document.addEventListener( 'keydown', onKeydown );
 		focusFirst();
