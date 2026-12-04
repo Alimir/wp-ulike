@@ -629,8 +629,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			if ( class_exists( 'WP_Ulike_Hub_News' ) && class_exists( 'WP_Ulike_Hub_Insights' ) && WP_Ulike_Hub_News::is_enabled() ) {
 				$announcements = WP_Ulike_Hub_News::pick_many( $dismissed_cards, WP_Ulike_Hub_Insights::live(), 3 );
 			}
-			// After "Not now" the Pro card rests for two weeks and leaves just a quiet link.
-			$pro_resting = isset( $dismissed_cards['ov_pro_pitch'] ) && ( time() - (int) $dismissed_cards['ov_pro_pitch'] ) < 2 * WEEK_IN_SECONDS;
+			// After the card is dismissed it rests for three days, then returns with a fresh pitch.
+			$pro_resting = isset( $dismissed_cards['ov_pro_pitch'] ) && ( time() - (int) $dismissed_cards['ov_pro_pitch'] ) < 3 * DAY_IN_SECONDS;
 			$upsell = ! $is_pro && ! $announcements && ! $pro_resting && ! empty( $data['show_pro_upsell'] ) && ! empty( $data['pro_upsell'] ) ? $data['pro_upsell'] : null;
 			?>
 			<?php if ( $announcements ) : ?>
@@ -655,7 +655,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					// A different angle on each visit, so the card keeps saying something new.
 					$visits = (int) get_user_meta( get_current_user_id(), 'wp_ulike_ov_pro_visits', true );
 					update_user_meta( get_current_user_id(), 'wp_ulike_ov_pro_visits', $visits + 1 );
-					$pitch = $pitches[ $visits % count( $pitches ) ];
+					// An add-on may filter every pitch away; the card then falls back to the plain intro.
+					$pitch = $pitches ? $pitches[ $visits % count( $pitches ) ] : array();
 					$pro_features = ! empty( $upsell['features'] ) && is_array( $upsell['features'] ) ? array_values( $upsell['features'] ) : array();
 					$spotlight    = ! empty( $pitch['title'] ) ? array( 'icon' => $pitch['icon'] ?? 'star-filled', 'title' => $pitch['title'], 'description' => $pitch['text'] ?? '' ) : null;
 					// The checklist skips the spotlighted benefit.
@@ -678,7 +679,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				<div class="wp-ulike-about-card wp-ulike-ov-pro" role="region" aria-label="<?php esc_attr_e( 'WP ULike Pro', 'wp-ulike' ); ?>">
 					<div class="wp-ulike-ov-pro__stage">
 						<span class="wp-ulike-ov__eyebrow"><?php echo esc_html( $upsell['headline'] ?? 'WP ULike Pro' ); ?></span>
-						<button type="button" class="wp-ulike-ov-pro__close" data-dismiss="ov_pro_pitch" title="<?php esc_attr_e( 'Hide for two weeks', 'wp-ulike' ); ?>" aria-label="<?php esc_attr_e( 'Hide for two weeks', 'wp-ulike' ); ?>">&times;</button>
+						<button type="button" class="wp-ulike-ov-pro__close" data-dismiss="ov_pro_pitch" title="<?php esc_attr_e( 'Hide for a few days', 'wp-ulike' ); ?>" aria-label="<?php esc_attr_e( 'Hide for a few days', 'wp-ulike' ); ?>">&times;</button>
 						<p class="wp-ulike-ov-pro__intro"><?php echo esc_html( $pitch_headline ); ?></p>
 					</div>
 					<?php if ( $spotlight ) : ?>

@@ -53,6 +53,7 @@ Included with free:
 * **Statistics dashboard** with Overview, growth tips, engagement reports, publish-timing insights, vote logs, dark mode, and focus mode
 * **Button customizer** with real-time preview, four button styles, colors, icons, and RTL support
 * **Auto-display settings** for posts, comments, BuddyPress, bbPress, and WooCommerce
+* **Weekly email summary** and **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
 * **Settings backup** (JSON export/import) and **Site Health** table check
 * **Privacy tools** for user-linked vote data and optional IP anonymization
 
@@ -183,13 +184,13 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 **Support chat (HelpWich).** WP ULike's admin pages show a chat button. Nothing loads until you click it; after that, the HelpWich chat widget loads on WP ULike admin pages for your account and receives only what you type or send in the chat. It never loads on the front end or for visitors. [Terms of service](https://helpwich.com/terms) | [Privacy policy](https://helpwich.com/privacy)
 
-**AI provider you connect in WordPress (optional).** Only if you turn on both the weekly email summary and "Write It With AI", WP ULike sends last week's like totals and the titles of your public posts to the AI provider you connected under Settings > Connectors, to write the opening sentence of the email. No visitor details are sent, and nothing is sent while the option is off.
+**AI provider you connect in WordPress (optional).** Only if you turn on both the weekly email summary and "Write It With AI", WP ULike sends last week's like totals and the titles of your public posts to the AI provider you connected under Settings > Connectors, to write the opening sentence and one short idea for the week. No visitor details are sent, and nothing is sent while the option is off.
 
 == Changelog ==
 
 = 5.2.8 =
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.
-* Added: Optional weekly email summary of likes and top posts, with an optional AI-written opening line. Off by default.
+* Added: Optional weekly email summary of likes and top posts, with an optional AI-written opening line and weekly idea. Off by default.
 * Improved: A simpler Overview that opens first, with quick actions and an optional Ask AI box (needs an AI provider connected in WordPress).
 * Improved: The deactivation survey and storage notice are cleaner.
 
