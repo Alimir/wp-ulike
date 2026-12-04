@@ -20,6 +20,7 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 
 		public static function init() {
 			add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'handle' ) );
+			add_action( 'wp_ajax_' . self::ACTION . '_model', array( __CLASS__, 'save_model' ) );
 		}
 
 		/**
@@ -92,6 +93,29 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 			return (array) apply_filters( 'wp_ulike_assistant_facts', $lines, $data );
 		}
 
+		/**
+		 * Saves the model to ask for ('' goes back to WordPress's own choice).
+		 *
+		 * @return void
+		 */
+		public static function save_model() {
+			check_ajax_referer( self::ACTION, 'nonce' );
+
+			if ( ! self::available() ) {
+				wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'wp-ulike' ) ), 403 );
+			}
+
+			$model    = isset( $_POST['model'] ) ? preg_replace( '/[^A-Za-z0-9._:\/-]/', '', sanitize_text_field( wp_unslash( $_POST['model'] ) ) ) : '';
+			$settings = get_option( 'wp_ulike_settings', array() );
+			$settings = is_array( $settings ) ? $settings : array();
+
+			$settings['ai_model'] = substr( (string) $model, 0, 100 );
+			update_option( 'wp_ulike_settings', $settings, 'no' );
+			do_action( 'wp_ulike_settings_saved', $settings );
+
+			wp_send_json_success();
+		}
+
 		public static function handle() {
 			check_ajax_referer( self::ACTION, 'nonce' );
 
@@ -137,7 +161,14 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 				$reason = function_exists( 'mb_substr' ) ? mb_substr( $reason, 0, 200 ) : substr( $reason, 0, 200 );
 				/* translators: %s: reason reported by the AI provider. */
 				$detail = '' !== $reason ? ' ' . sprintf( __( 'Reason: %s', 'wp-ulike' ), $reason ) : '';
-				wp_send_json_error( array( 'message' => __( 'The AI provider could not answer right now. Please try again later.', 'wp-ulike' ) . $detail ) );
+				wp_send_json_error(
+					array(
+						'message'    => __( 'The AI provider could not answer right now. Please try again later.', 'wp-ulike' ) . $detail,
+						// A model that is gone or unsupported is fixed by picking another one, right here.
+						'model_help' => (bool) preg_match( '/\bmodel\b/i', $reason ),
+						'model'      => (string) wp_ulike_get_option( 'ai_model', '' ),
+					)
+				);
 			}
 
 			$text = trim( wp_strip_all_tags( (string) $text ) );

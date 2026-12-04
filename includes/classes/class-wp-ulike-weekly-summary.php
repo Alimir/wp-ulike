@@ -54,7 +54,7 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				array_filter(
 					$fields,
 					static function ( $field ) {
-						return ! ( is_array( $field ) && isset( $field['id'] ) && in_array( $field['id'], array( 'weekly_summary_ai', 'ai_model' ), true ) );
+						return ! ( is_array( $field ) && isset( $field['id'] ) && 'weekly_summary_ai' === $field['id'] );
 					}
 				)
 			);

@@ -1221,6 +1221,22 @@ hr.wp-ulike-about-card__body + hr,
 		min-width: 200px;
 	}
 
+	.wp-ulike-about-ask__model[hidden] {
+		display: none;
+	}
+
+	.wp-ulike-about-ask__model {
+		margin-top: 10px;
+		align-items: center;
+		flex-wrap: wrap;
+
+		label {
+			width: 100%;
+			font-size: 12px;
+			color: #646970;
+		}
+	}
+
 	&.is-busy .wp-ulike-about-ask__answer {
 		opacity: 0.6;
 	}
