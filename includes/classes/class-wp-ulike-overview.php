@@ -129,6 +129,120 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 		}
 
 		/**
+		 * Pro pitches for this site, best fit first. Only real numbers of this site are used.
+		 *
+		 * Each: headline, icon (dashicon), title, text. Add-ons can add or reorder them.
+		 *
+		 * @param array<string, mixed> $health Health report.
+		 * @param array<string, mixed> $digest Last week digest (likes, previous, top).
+		 * @return array<int, array<string, string>>
+		 */
+		public static function get_pro_pitches( $health, $digest ) {
+			$total_likes = (int) ( $health['log_count'] ?? 0 );
+			$post_count  = (int) ( wp_count_posts( 'post' )->publish ?? 0 );
+			$community   = function_exists( 'is_buddypress' ) || function_exists( 'is_bbpress' ) || class_exists( 'UM' ) || class_exists( 'MemberPress' );
+			$pitches = array();
+			$digest_top = ! empty( $digest['top'][0] ) ? $digest['top'][0] : null;
+			if ( $digest_top && (int) $digest_top['likes'] > 0 ) {
+				// A locked detail about their own best post: real numbers, hidden specifics.
+				$top_title = wp_html_excerpt( (string) $digest_top['title'], 48, '…' );
+				$pitches[] = array(
+					/* translators: 1: post title, 2: number of likes. */
+					'headline' => sprintf( _n( '"%1$s" got %2$s like last week. Who liked it?', '"%1$s" got %2$s likes last week. Who liked it?', (int) $digest_top['likes'], 'wp-ulike' ), $top_title, number_format_i18n( (int) $digest_top['likes'] ) ),
+					'icon'     => 'visibility',
+					'title'    => __( 'Deeper statistics', 'wp-ulike' ),
+					'text'     => __( 'See who liked each post and from which countries, with engagement rates and CSV export.', 'wp-ulike' ),
+				);
+			}
+			if ( class_exists( 'WooCommerce' ) ) {
+				$pitches[] = array(
+					'headline' => __( 'Show likes on every product, automatically', 'wp-ulike' ),
+					'icon'     => 'cart',
+					'title'    => __( 'Display Automation', 'wp-ulike' ),
+					'text'     => __( 'Place the button on products, shop pages and any theme hook with ready-made presets. No code, no shortcodes.', 'wp-ulike' ),
+				);
+			}
+			if ( $community ) {
+				$pitches[] = array(
+					'headline' => __( 'Give your members a profile full of what they love', 'wp-ulike' ),
+					'icon'     => 'admin-users',
+					'title'    => __( 'User Profiles', 'wp-ulike' ),
+					'text'     => __( 'Public profile pages with each member\'s likes, plus login, signup and social sign-in.', 'wp-ulike' ),
+				);
+			}
+			if ( $total_likes >= 50 ) {
+				$pitches[] = array(
+					/* translators: %s: number of likes. */
+					'headline' => sprintf( __( 'You have %s likes. See who is behind them.', 'wp-ulike' ), number_format_i18n( $total_likes ) ),
+					'icon'     => 'chart-area',
+					'title'    => __( 'Deeper statistics', 'wp-ulike' ),
+					'text'     => __( 'Who liked each post, top countries and engagement rates, plus CSV export.', 'wp-ulike' ),
+				);
+			}
+			if ( $post_count >= 30 ) {
+				$pitches[] = array(
+					'headline' => __( 'Turn your likes into stars in Google', 'wp-ulike' ),
+					'icon'     => 'star-filled',
+					'title'    => __( 'Schema star ratings', 'wp-ulike' ),
+					'text'     => __( 'Rating stars in search results make your posts stand out and earn more clicks.', 'wp-ulike' ),
+				);
+			}
+			$pitches[] = array(
+				'headline' => __( 'Put the like button exactly where it works', 'wp-ulike' ),
+				'icon'     => 'layout',
+				'title'    => __( 'Display Automation', 'wp-ulike' ),
+				'text'     => __( 'Start from a preset, then place buttons on posts, pages and custom spots with simple rules.', 'wp-ulike' ),
+			);
+
+			/**
+			 * The Overview Pro pitches: each headline, icon (dashicon), title, text.
+			 *
+			 * @param array<int, array<string, string>> $pitches Pitches.
+			 * @param array<string, mixed>              $health  Health report.
+			 */
+			return array_values( (array) apply_filters( 'wp_ulike_overview_pro_pitches', $pitches, $health ) );
+		}
+
+		/**
+		 * Tips worth showing on Overview: only what needs action, from the Hub's own tips.
+		 *
+		 * A button that would not show, or a license problem. Milestones, trends and reviews
+		 * stay in the Hub. Placement tips are the quick switches, which fix it in place.
+		 *
+		 * @param int $limit Most tips to return.
+		 * @return array<int, array<string, mixed>>
+		 */
+		public static function get_tips( $limit = 2 ) {
+			if ( ! current_user_can( 'manage_options' ) || ! class_exists( 'WP_Ulike_Hub_Insights' ) || ! class_exists( 'WP_Ulike_Hub' ) ) {
+				return array();
+			}
+
+			$seen = get_user_option( WP_Ulike_Hub::HINTS_META_KEY );
+			$seen = is_array( $seen ) ? $seen : array();
+			$tips = array();
+
+			foreach ( (array) apply_filters( 'wp_ulike_hub_hints', WP_Ulike_Hub_Insights::hints() ) as $hint ) {
+				$id = ! empty( $hint['id'] ) ? sanitize_key( $hint['id'] ) : '';
+				if ( '' === $id || empty( $hint['text'] ) || ! empty( $hint['promo'] ) || isset( $seen[ $id ] ) ) {
+					continue;
+				}
+				if ( 0 !== strpos( $id, 'license_' ) && 'setup_no_votes' !== $id ) {
+					continue;
+				}
+				$tips[] = $hint;
+			}
+
+			usort(
+				$tips,
+				static function ( $a, $b ) {
+					return ( $a['priority'] ?? 50 ) - ( $b['priority'] ?? 50 );
+				}
+			);
+
+			return array_slice( $tips, 0, max( 1, (int) $limit ) );
+		}
+
+		/**
 		 * View-model for the About admin template (free + Pro via filters).
 		 *
 		 * @return array
@@ -1185,27 +1299,7 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 		 * @return array<int, array<string, string>>
 		 */
 		public static function get_default_sidebar_meta( $health ) {
-			$meta = array(
-				array(
-					'label' => esc_html__( 'PHP', 'wp-ulike' ),
-					'value' => PHP_VERSION,
-				),
-			);
-
-			$integrations = self::get_detected_integrations();
-			if ( ! empty( $integrations ) ) {
-				$meta[] = array(
-					'label' => esc_html__( 'Detected on site', 'wp-ulike' ),
-					'value' => implode( ', ', $integrations ),
-				);
-			}
-
-			if ( empty( $health['is_pro'] ) && ! empty( $health['active_theme'] ) ) {
-				$meta[] = array(
-					'label' => esc_html__( 'Active theme', 'wp-ulike' ),
-					'value' => $health['active_theme'],
-				);
-			}
+			$meta = array();
 
 			if ( ! empty( $health['cache_enabled'] ) ) {
 				$meta[] = array(

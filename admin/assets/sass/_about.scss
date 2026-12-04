@@ -1835,3 +1835,191 @@ hr.wp-ulike-about-card__body + hr,
 		color: #1d2327;
 	}
 }
+
+// Announcements and Go Pro feel different from the working cards: a filled accent surface.
+.wp-ulike-ov-news {
+	display: block;
+	padding: 16px 20px 4px;
+	color: #fff;
+	background: linear-gradient(135deg, var(--wpu-accent) 0%, var(--wp-admin-theme-color-darker-20, #135e96) 100%);
+	border-radius: 2px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+
+	&__eyebrow {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		margin-bottom: 4px;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: rgba(255, 255, 255, 0.85);
+
+		.dashicons {
+			width: 16px;
+			height: 16px;
+			font-size: 16px;
+		}
+	}
+
+	&__item {
+		padding: 12px 0 14px;
+		border-top: 1px solid rgba(255, 255, 255, 0.22);
+
+		&:first-of-type {
+			border-top: 0;
+			padding-top: 6px;
+		}
+	}
+
+	&__title {
+		display: block;
+		font-size: 14px;
+		line-height: 1.4;
+		color: #fff;
+	}
+
+	&__text {
+		margin: 4px 0 8px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: rgba(255, 255, 255, 0.92);
+	}
+
+	&__link {
+		font-size: 13px;
+		font-weight: 600;
+		color: #fff;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+
+		&:hover,
+		&:focus {
+			color: #fff;
+			text-decoration-thickness: 2px;
+		}
+	}
+}
+
+.wp-ulike-ov-pro__stage {
+	color: #fff;
+	background: linear-gradient(135deg, var(--wpu-accent) 0%, var(--wp-admin-theme-color-darker-20, #135e96) 100%);
+	border-bottom: 0;
+
+	.wp-ulike-ov__eyebrow {
+		color: rgba(255, 255, 255, 0.85);
+	}
+
+	.wp-ulike-ov-pro__intro {
+		color: #fff;
+	}
+}
+
+// Go Pro: a headline with a number, one spotlighted benefit, the rest as a short checklist.
+.wp-ulike-ov-pro {
+	&__stage {
+		padding: 22px 20px 20px;
+	}
+
+	&__intro {
+		margin: 8px 0 0;
+		font-size: 16px;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	&__spot {
+		display: flex;
+		gap: 12px;
+		margin: 16px 20px 0;
+		padding: 12px;
+		background: rgba(var(--wpu-accent-rgb), 0.07);
+		border-radius: 2px;
+
+		> .dashicons {
+			flex-shrink: 0;
+			width: 28px;
+			height: 28px;
+			font-size: 28px;
+			color: var(--wpu-accent);
+		}
+
+		strong {
+			display: block;
+			font-size: 14px;
+			color: #1d2327;
+		}
+	}
+
+	&__spot-text {
+		display: block;
+		margin-top: 2px;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #50575e;
+	}
+
+	&__cta {
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+		padding: 14px 20px 20px;
+	}
+
+	&__compare {
+		font-size: 12px;
+		text-align: center;
+	}
+}
+
+.wp-ulike-ov-health {
+	&__rows:not(.is-expanded) &__row.is-extra {
+		display: none;
+	}
+
+	&__row--plain::before {
+		display: none;
+	}
+
+	&__more {
+		margin-top: 8px;
+		font-size: 12px;
+	}
+}
+
+// Dismiss buttons on the announcement and Go Pro surfaces.
+.wp-ulike-ov-news__item {
+	position: relative;
+	padding-inline-end: 20px;
+}
+
+.wp-ulike-ov-news__close,
+.wp-ulike-ov-pro__close {
+	position: absolute;
+	top: 8px;
+	inset-inline-end: 0;
+	width: 24px;
+	height: 24px;
+	padding: 0;
+	font-size: 18px;
+	line-height: 1;
+	color: rgba(255, 255, 255, 0.8);
+	cursor: pointer;
+	background: none;
+	border: 0;
+
+	&:hover {
+		color: #fff;
+	}
+}
+
+.wp-ulike-ov-pro__stage {
+	position: relative;
+}
+
+.wp-ulike-ov-pro__close {
+	top: 10px;
+	inset-inline-end: 10px;
+}

@@ -80,6 +80,25 @@ if ( ! class_exists( 'WP_Ulike_Quick_Settings' ) ) {
 			}
 
 			$key = isset( $_POST['key'] ) ? sanitize_key( wp_unslash( $_POST['key'] ) ) : '';
+
+			// Hide an announcement or the Pro card for this user. Shares the Hub's list, so a team
+			// message dismissed here stays dismissed there too.
+			if ( 'dismiss' === $key ) {
+				$id = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
+				if ( ! preg_match( '/^(news_\d+|ov_pro_pitch)$/', $id ) || ! class_exists( 'WP_Ulike_Hub' ) ) {
+					wp_send_json_error( array( 'message' => __( 'Unknown setting.', 'wp-ulike' ) ) );
+				}
+				$dismissed = get_user_option( WP_Ulike_Hub::HINTS_META_KEY );
+				$dismissed = is_array( $dismissed ) ? $dismissed : array();
+				$dismissed[ $id ] = time();
+				if ( count( $dismissed ) > 50 ) {
+					asort( $dismissed );
+					$dismissed = array_slice( $dismissed, -50, null, true );
+				}
+				update_user_option( get_current_user_id(), WP_Ulike_Hub::HINTS_META_KEY, $dismissed );
+				wp_send_json_success();
+			}
+
 			$on  = isset( $_POST['on'] ) && in_array( sanitize_key( wp_unslash( $_POST['on'] ) ), array( '1', 'true', 'on' ), true );
 
 			$settings = get_option( 'wp_ulike_settings', array() );
