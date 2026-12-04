@@ -24,7 +24,7 @@ $group_labels   = $data['status_groups'] ?? array();
 $group_order    = array( 'engagement', 'setup', 'pro' );
 ?>
 
-<div class="wrap wp-ulike-about">
+<div class="wrap wp-ulike-about wp-ulike-about--overview">
 
 	<h1 class="wp-ulike-about__title">
 		<?php esc_html_e( 'Overview', 'wp-ulike' ); ?>
@@ -35,35 +35,31 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 		<?php endif; ?>
 	</h1>
 
-	<p class="wp-ulike-about__lead">
-		<?php esc_html_e( 'Like buttons and a Statistics dashboard for your WordPress site. Open Statistics for charts and growth tips, or use the shortcuts below to configure display and check status.', 'wp-ulike' ); ?>
-	</p>
-
 	<?php if ( 'success' === $import_flash ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Settings imported and saved successfully!', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Settings imported and saved successfully!', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'error_upload' === $import_flash ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'No settings file was uploaded. Choose a JSON file and try again.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-error is-dismissible"><p><?php esc_html_e( 'No settings file was uploaded. Choose a JSON file and try again.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'error_json' === $import_flash ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Invalid JSON format. Please check your JSON syntax.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-error is-dismissible"><p><?php esc_html_e( 'Invalid JSON format. Please check your JSON syntax.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'error_payload' === $import_flash ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'This file does not look like a WP ULike settings export. Use a file exported from Settings backup in the Overview sidebar.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-error is-dismissible"><p><?php esc_html_e( 'This file does not look like a WP ULike settings export. Use a file exported from Settings backup in the Overview sidebar.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'error' === $import_flash ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Settings import failed. Please try again.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-error is-dismissible"><p><?php esc_html_e( 'Settings import failed. Please try again.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( 'success' === $repair_flash ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Database tables repaired successfully.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Database tables repaired successfully.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'failed' === $repair_flash ) : ?>
-		<div class="notice notice-error is-dismissible"><p><?php esc_html_e( 'Some database tables could not be created. See the database status section below (or Tools → Site Health) for the MySQL error details.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-error is-dismissible"><p><?php esc_html_e( 'Some database tables could not be created. See the database status section below (or Tools → Site Health) for the MySQL error details.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( 'flushed' === $stats_flash ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Statistics cache refreshed. Totals and charts will rebuild on the next view.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Statistics cache refreshed. Totals and charts will rebuild on the next view.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( in_array( $cleanup_flash, array( 'cleaned', 'scheduled' ), true ) ) : ?>
 		<?php $removed = (int) get_transient( 'wp_ulike_guest_cleanup_result' ); ?>
-		<div class="notice notice-success is-dismissible">
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible">
 			<p>
 				<?php
 				echo esc_html(
@@ -80,21 +76,182 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			</p>
 		</div>
 	<?php elseif ( 'dismissed' === $cleanup_flash ) : ?>
-		<div class="notice notice-info is-dismissible"><p><?php esc_html_e( 'Left as it is. Nothing was removed and you will not be asked again.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-info is-dismissible"><p><?php esc_html_e( 'Left as it is. Nothing was removed and you will not be asked again.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'stopped' === $cleanup_flash ) : ?>
-		<div class="notice notice-info is-dismissible"><p><?php esc_html_e( 'Daily cleanup is off. Nothing else changed.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-info is-dismissible"><p><?php esc_html_e( 'Daily cleanup is off. Nothing else changed.', 'wp-ulike' ); ?></p></div>
 	<?php elseif ( 'resumed' === $cleanup_flash ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Daily cleanup is on again.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Daily cleanup is on again.', 'wp-ulike' ); ?></p></div>
+	<?php endif; ?>
+
+	<?php if ( isset( $_GET['wp_ulike_summary_saved'] ) ) : // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Display only. ?>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Weekly summary settings saved.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
 	<?php if ( 'saved' === $features_flash ) : ?>
-		<div class="notice notice-success is-dismissible"><p><?php esc_html_e( 'Features updated. Your settings were kept, so switching a feature back on restores it exactly as it was.', 'wp-ulike' ); ?></p></div>
+		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Features updated. Your settings were kept, so switching a feature back on restores it exactly as it was.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
 	<div class="wp-ulike-about__layout">
 
 		<div class="wp-ulike-about__main">
 
+
+			<?php
+			$health_rows = array();
+			foreach ( $status_groups as $group_key => $rows ) {
+				// Votes live in the Last week card and on Statistics.
+				if ( 'engagement' === $group_key ) {
+					continue;
+				}
+				foreach ( $rows as $status_row ) {
+					$health_rows[] = $status_row;
+				}
+			}
+			$needs_attention = empty( $health['tables_ok'] );
+			foreach ( $health_rows as $status_row ) {
+				if ( ! in_array( $status_row['state'] ?? 'neutral', array( 'good', 'neutral', 'enabled' ), true ) ) {
+					$needs_attention = true;
+				}
+			}
+			?>
+			<?php $troubleshooting = (array) ( $data['troubleshooting'] ?? array() ); ?>
+			<?php if ( empty( $health['tables_ok'] ) ) : ?>
+				<div class="wp-ulike-ov-alert" role="alert">
+					<span class="dashicons dashicons-warning" aria-hidden="true"></span>
+					<span class="wp-ulike-ov-alert__text">
+						<strong><?php esc_html_e( 'Database tables need repair', 'wp-ulike' ); ?></strong>
+						<?php if ( ! empty( $health['missing_tables'] ) ) : ?>
+							<?php echo esc_html( sprintf( /* translators: %s: comma-separated table labels */ __( 'Missing tables: %s.', 'wp-ulike' ), implode( ', ', (array) $health['missing_tables'] ) ) ); ?>
+						<?php else : ?>
+							<?php esc_html_e( 'One or more WP ULike tables are missing.', 'wp-ulike' ); ?>
+						<?php endif; ?>
+					</span>
+					<?php if ( ! empty( $data['repair_tables_url'] ) ) : ?>
+						<a class="button button-primary" href="<?php echo esc_url( $data['repair_tables_url'] ); ?>"><?php esc_html_e( 'Repair database tables', 'wp-ulike' ); ?></a>
+					<?php endif; ?>
+				</div>
+			<?php endif; ?>
+
+			<?php
+			// Hero: last week in one glance, then ask the AI. A digest, not a dashboard.
+			$digest       = array();
+			if ( class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
+				// Counting two weeks of likes is cheap but not free on big sites: keep it for a few minutes.
+				$digest = get_transient( 'wp_ulike_overview_digest' );
+				if ( ! is_array( $digest ) ) {
+					$digest = WP_Ulike_Weekly_Summary::collect();
+					set_transient( 'wp_ulike_overview_digest', $digest, 10 * MINUTE_IN_SECONDS );
+				}
+			}
+			$can_ask      = class_exists( 'WP_Ulike_Assistant' ) && WP_Ulike_Assistant::available();
+			$assistant_ready = $can_ask && WP_Ulike_Weekly_Summary::connector_ready();
+			$delta        = null;
+			if ( ! empty( $digest ) && (int) $digest['previous'] > 0 ) {
+				$delta = (int) round( ( ( (int) $digest['likes'] - (int) $digest['previous'] ) / (int) $digest['previous'] ) * 100 );
+			}
+			?>
+			<?php if ( ! empty( $digest ) ) : ?>
+				<div class="wp-ulike-about-card wp-ulike-ov" id="wp-ulike-ask" role="region" aria-label="<?php esc_attr_e( 'Last week', 'wp-ulike' ); ?>" <?php echo $can_ask ? 'data-nonce="' . esc_attr( wp_create_nonce( WP_Ulike_Assistant::ACTION ) ) . '"' : ''; ?>>
+					<div class="wp-ulike-ov__stage">
+						<span class="wp-ulike-ov__eyebrow"><?php esc_html_e( 'Last week', 'wp-ulike' ); ?></span>
+						<div class="wp-ulike-ov__figure">
+							<span class="wp-ulike-ov__number"><?php echo esc_html( number_format_i18n( (int) $digest['likes'] ) ); ?></span>
+							<span class="wp-ulike-ov__unit"><?php echo esc_html( _n( 'like', 'likes', (int) $digest['likes'], 'wp-ulike' ) ); ?></span>
+							<?php if ( null !== $delta ) : ?>
+								<span class="wp-ulike-ov__delta wp-ulike-ov__delta--<?php echo $delta >= 0 ? 'up' : 'down'; ?>"><?php echo esc_html( ( $delta >= 0 ? '+' : '' ) . number_format_i18n( $delta ) . '%' ); ?></span>
+							<?php endif; ?>
+						</div>
+						<?php if ( ! empty( $digest['top'] ) ) : ?>
+							<ol class="wp-ulike-ov__top">
+								<?php foreach ( array_slice( $digest['top'], 0, 3 ) as $top_item ) : ?>
+									<li><a href="<?php echo esc_url( $top_item['url'] ); ?>"><?php echo esc_html( $top_item['title'] ); ?></a> <span><?php echo esc_html( number_format_i18n( (int) $top_item['likes'] ) ); ?></span></li>
+								<?php endforeach; ?>
+							</ol>
+						<?php else : ?>
+							<p class="wp-ulike-ov__empty"><?php echo esc_html( WP_Ulike_Weekly_Summary::plain_sentence( $digest ) ); ?></p>
+						<?php endif; ?>
+					</div>
+					<?php if ( $can_ask ) : ?>
+						<?php if ( $assistant_ready ) : ?>
+							<div class="wp-ulike-ov__ask">
+								<span class="wp-ulike-ov__label"><?php esc_html_e( 'Ask AI', 'wp-ulike' ); ?></span>
+								<div class="wp-ulike-ov__pills">
+									<?php foreach ( WP_Ulike_Assistant::topics() as $topic_key => $topic ) : ?>
+										<button type="button" class="wp-ulike-ov__pill" data-topic="<?php echo esc_attr( $topic_key ); ?>"><?php echo esc_html( $topic['label'] ); ?></button>
+									<?php endforeach; ?>
+								</div>
+								<form class="wp-ulike-about-ask__form">
+									<label class="screen-reader-text" for="wp-ulike-ask-q"><?php esc_html_e( 'Your question', 'wp-ulike' ); ?></label>
+									<input type="text" id="wp-ulike-ask-q" maxlength="200" placeholder="<?php esc_attr_e( 'Or ask your own question…', 'wp-ulike' ); ?>" />
+									<button type="submit" class="button button-primary"><?php esc_html_e( 'Ask', 'wp-ulike' ); ?></button>
+								</form>
+								<div class="wp-ulike-about-ask__answer" aria-live="polite" hidden></div>
+								<p class="wp-ulike-ov__hint"><?php esc_html_e( 'Only totals, public post titles and your setup choices are shared with your AI provider.', 'wp-ulike' ); ?></p>
+							</div>
+						<?php else : ?>
+							<div class="wp-ulike-ov__ask">
+								<span class="wp-ulike-ov__label"><?php esc_html_e( 'Ask AI', 'wp-ulike' ); ?></span>
+								<p class="wp-ulike-ov__hint"><?php esc_html_e( 'Get a quick, practical answer about your likes and setup. Only totals, public post titles and your setup choices are shared with the AI provider you connected in WordPress.', 'wp-ulike' ); ?></p>
+								<a class="button button-secondary" href="<?php echo esc_url( WP_Ulike_Weekly_Summary::connectors_url() ); ?>"><?php esc_html_e( 'Connect an AI provider', 'wp-ulike' ); ?></a>
+							</div>
+						<?php endif; ?>
+					<?php endif; ?>
+				</div>
+								<?php if ( $assistant_ready ) : ?>
+				<script>
+				( function () {
+					var box = document.getElementById( 'wp-ulike-ask' );
+					if ( ! box ) { return; }
+					var out = box.querySelector( '.wp-ulike-about-ask__answer' ),
+						input = box.querySelector( 'input[type="text"]' ),
+						busy = false;
+					function ask( topic, question ) {
+						if ( busy ) { return; }
+						busy = true;
+						box.classList.add( 'is-busy' );
+						out.hidden = false;
+						out.textContent = <?php echo wp_json_encode( __( 'Thinking…', 'wp-ulike' ) ); ?>;
+						var body = new URLSearchParams( { action: <?php echo wp_json_encode( WP_Ulike_Assistant::ACTION ); ?>, nonce: box.dataset.nonce, topic: topic || '', question: question || '' } );
+						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: body } )
+							.then( function ( r ) { return r.json(); } )
+							.then( function ( r ) { out.textContent = r && r.data ? ( r.data.answer || r.data.message || '' ) : ''; } )
+							.catch( function () { out.textContent = <?php echo wp_json_encode( __( 'Something went wrong. Please try again.', 'wp-ulike' ) ); ?>; } )
+							.then( function () { busy = false; box.classList.remove( 'is-busy' ); } );
+					}
+					box.addEventListener( 'click', function ( e ) {
+						var b = e.target.closest( '[data-topic]' );
+						if ( b ) { input.value = ''; ask( b.dataset.topic, '' ); }
+					} );
+					box.querySelector( 'form' ).addEventListener( 'submit', function ( e ) {
+						e.preventDefault();
+						if ( input.value.trim() ) { ask( '', input.value.trim() ); }
+					} );
+				} )();
+				</script>
+				<?php endif; ?>
+			<?php endif; ?>
+
+			<?php
+			// For you: the Hub's tips, so the page has something new to say on every visit.
+			$for_you = array();
+			if ( current_user_can( 'manage_options' ) && class_exists( 'WP_Ulike_Hub_Insights' ) ) {
+				$seen = get_user_option( WP_Ulike_Hub::HINTS_META_KEY );
+				$seen = is_array( $seen ) ? $seen : array();
+				foreach ( (array) apply_filters( 'wp_ulike_hub_hints', WP_Ulike_Hub_Insights::hints() ) as $hint ) {
+					if ( empty( $hint['id'] ) || empty( $hint['text'] ) || ! empty( $hint['promo'] ) || 'feature_weekly_summary' === $hint['id'] || isset( $seen[ sanitize_key( $hint['id'] ) ] ) ) {
+						continue;
+					}
+					$for_you[] = $hint;
+				}
+				usort(
+					$for_you,
+					static function ( $a, $b ) {
+						return ( $a['priority'] ?? 50 ) - ( $b['priority'] ?? 50 );
+					}
+				);
+				$for_you = array_slice( $for_you, 0, 2 );
+			}
+			?>
 			<?php $storage_upgrade = $data['storage_upgrade'] ?? null; ?>
 			<?php if ( ! empty( $storage_upgrade ) ) : ?>
 				<?php
@@ -158,97 +315,208 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				</div>
 			<?php endif; ?>
 
-			<!-- Status -->
-			<div class="wp-ulike-about-card">
+			<!-- Quick actions: everything you might want to change, in one place -->
+			<?php
+			$quick_rows    = class_exists( 'WP_Ulike_Quick_Settings' ) ? WP_Ulike_Quick_Settings::rows() : array();
+			$can_setup     = class_exists( 'WP_Ulike_Setup_Wizard' ) && current_user_can( 'manage_options' );
+			$has_summary   = class_exists( 'WP_Ulike_Weekly_Summary' ) && current_user_can( 'manage_options' );
+			$summary_on    = $has_summary && WP_Ulike_Weekly_Summary::is_enabled();
+			$ai_in_core    = $has_summary && WP_Ulike_Weekly_Summary::ai_supported_by_core();
+			$ai_connected  = $ai_in_core && WP_Ulike_Weekly_Summary::connector_ready();
+			$ai_on         = $ai_in_core && WP_Ulike_Weekly_Summary::ai_requested();
+			$for_you       = array();
+			if ( current_user_can( 'manage_options' ) && class_exists( 'WP_Ulike_Hub_Insights' ) && class_exists( 'WP_Ulike_Hub' ) ) {
+				$seen = get_user_option( WP_Ulike_Hub::HINTS_META_KEY );
+				$seen = is_array( $seen ) ? $seen : array();
+				foreach ( (array) apply_filters( 'wp_ulike_hub_hints', WP_Ulike_Hub_Insights::hints() ) as $hint ) {
+					$hint_id = ! empty( $hint['id'] ) ? sanitize_key( $hint['id'] ) : '';
+					if ( '' === $hint_id || empty( $hint['text'] ) || ! empty( $hint['promo'] ) || isset( $seen[ $hint_id ] ) ) {
+						continue;
+					}
+					// Only what needs action: a button that would not show, or a license problem.
+					// Milestones, trends and reviews stay in the Hub. The posts/lists tips are
+					// the switches above, which fix the problem in place.
+					if ( 0 !== strpos( $hint_id, 'license_' ) && 'setup_no_votes' !== $hint_id ) {
+						continue;
+					}
+					$for_you[] = $hint;
+				}
+				usort(
+					$for_you,
+					static function ( $a, $b ) {
+						return ( $a['priority'] ?? 50 ) - ( $b['priority'] ?? 50 );
+					}
+				);
+				$for_you = array_slice( $for_you, 0, 2 );
+			}
+			$quick_action  = class_exists( 'WP_Ulike_Quick_Settings' ) ? WP_Ulike_Quick_Settings::ACTION : '';
+			/**
+			 * Extra Quick actions rows. Each: title, desc, label, url.
+			 *
+			 * @param array<int, array<string, string>> $extra_actions Rows.
+			 */
+			$extra_actions = (array) apply_filters( 'wp_ulike_overview_actions', array() );
+			?>
+			<div class="wp-ulike-about-card wp-ulike-ov-quick" id="wp-ulike-quick" role="region" aria-label="<?php esc_attr_e( 'Quick actions', 'wp-ulike' ); ?>" data-nonce="<?php echo esc_attr( $quick_action ? wp_create_nonce( $quick_action ) : '' ); ?>">
 				<div class="wp-ulike-about-card__header">
-					<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'At a glance', 'wp-ulike' ); ?></h2>
-					<span class="wp-ulike-about-card__links">
-						<?php if ( ! empty( $health['preview_url'] ) ) : ?>
-							<a class="wp-ulike-about-card__link" href="<?php echo esc_url( $health['preview_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View on site', 'wp-ulike' ); ?></a>
-						<?php endif; ?>
-						<?php if ( class_exists( 'WP_Ulike_Health' ) ) : ?>
-							<a class="wp-ulike-about-card__link" href="<?php echo esc_url( WP_Ulike_Health::get_site_health_url() ); ?>"><?php echo esc_html( 'Site Health' ); ?></a>
-						<?php endif; ?>
-					</span>
+					<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Quick actions', 'wp-ulike' ); ?></h2>
+					<span class="wp-ulike-ov-quick__status" aria-live="polite"></span>
 				</div>
-				<?php if ( ! empty( $data['summary'] ) ) : ?>
-					<p class="wp-ulike-about-summary"><?php echo wp_kses_post( $data['summary'] ); ?></p>
-				<?php endif; ?>
-				<?php foreach ( $group_order as $group_key ) : ?>
-					<?php if ( empty( $status_groups[ $group_key ] ) ) : ?>
-						<?php continue; ?>
-					<?php endif; ?>
-					<div class="wp-ulike-about-status-group">
-						<?php if ( ! empty( $group_labels[ $group_key ] ) ) : ?>
-							<h3 class="wp-ulike-about-status-group__title"><?php echo esc_html( $group_labels[ $group_key ] ); ?></h3>
-						<?php endif; ?>
-						<div class="wp-ulike-about-status" role="list">
-							<?php foreach ( $status_groups[ $group_key ] as $row ) : ?>
-								<?php $state = isset( $row['state'] ) ? $row['state'] : 'neutral'; ?>
-								<div class="wp-ulike-about-status__item wp-ulike-about-status__item--<?php echo esc_attr( $state ); ?>" role="listitem">
-									<span class="wp-ulike-about-status__label"><?php echo esc_html( $row['label'] ?? '' ); ?></span>
-									<span class="wp-ulike-about-status__value"><?php echo esc_html( $row['value'] ?? '' ); ?></span>
-									<?php if ( ! empty( $row['hint'] ) ) : ?>
-										<span class="wp-ulike-about-status__hint"><?php echo esc_html( $row['hint'] ); ?></span>
+				<ul class="wp-ulike-about-tasks">
+					<?php foreach ( $quick_rows as $quick ) : ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<label class="wp-ulike-about-tasks__title" for="wp-ulike-quick-<?php echo esc_attr( $quick['key'] ); ?>">
+									<?php echo esc_html( $quick['label'] ); ?>
+									<?php if ( ! empty( $quick['hint'] ) ) : ?>
+										<span class="wp-ulike-about-tasks__status wp-ulike-ov-quick__tag"><?php esc_html_e( 'Suggested', 'wp-ulike' ); ?></span>
 									<?php endif; ?>
-								</div>
-							<?php endforeach; ?>
-						</div>
-					</div>
-				<?php endforeach; ?>
-				<?php if ( empty( $health['tables_ok'] ) ) : ?>
-					<div class="wp-ulike-about-card__hint wp-ulike-about-card__hint--warn" role="alert">
-						<p>
-							<strong><?php esc_html_e( 'Database tables need repair', 'wp-ulike' ); ?></strong>
-							<?php if ( ! empty( $health['missing_tables'] ) ) : ?>
-								<?php
-								echo esc_html(
-									sprintf(
-										/* translators: %s: comma-separated table labels */
-										__( 'Missing tables: %s.', 'wp-ulike' ),
-										implode( ', ', (array) $health['missing_tables'] )
-									)
-								);
-								?>
-							<?php else : ?>
-								<?php esc_html_e( 'One or more WP ULike tables are missing.', 'wp-ulike' ); ?>
+								</label>
+								<span class="wp-ulike-about-tasks__desc"><?php echo esc_html( ! empty( $quick['hint'] ) ? $quick['hint'] : ( $quick['desc'] ?? '' ) ); ?></span>
+							</span>
+							<span class="wp-ulike-features__switch">
+								<input type="checkbox" id="wp-ulike-quick-<?php echo esc_attr( $quick['key'] ); ?>" data-key="<?php echo esc_attr( $quick['key'] ); ?>" <?php checked( ! empty( $quick['on'] ) ); ?> />
+								<span aria-hidden="true"></span>
+							</span>
+						</li>
+					<?php endforeach; ?>
+					<?php if ( $has_summary ) : ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<label class="wp-ulike-about-tasks__title" for="wp-ulike-summary-on"><?php esc_html_e( 'Weekly Email Summary', 'wp-ulike' ); ?></label>
+								<span class="wp-ulike-about-tasks__desc"><?php esc_html_e( 'One short email every Monday with last week\'s likes and your top posts.', 'wp-ulike' ); ?></span>
+							</span>
+							<form class="wp-ulike-about-tasks__form" id="wp-ulike-summary-form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+								<input type="hidden" name="action" value="<?php echo esc_attr( WP_Ulike_Weekly_Summary::SAVE_ACTION ); ?>" />
+								<?php wp_nonce_field( WP_Ulike_Weekly_Summary::SAVE_ACTION ); ?>
+								<span class="wp-ulike-features__switch">
+									<input type="checkbox" id="wp-ulike-summary-on" name="weekly_summary" value="1" <?php checked( $summary_on ); ?> />
+									<span aria-hidden="true"></span>
+								</span>
+							</form>
+						</li>
+						<?php if ( $ai_in_core && $summary_on ) : ?>
+							<li class="wp-ulike-about-tasks__item wp-ulike-about-tasks__item--sub">
+								<span class="wp-ulike-about-tasks__body">
+									<label class="wp-ulike-about-tasks__title" for="wp-ulike-summary-ai"><?php esc_html_e( 'Write it with AI', 'wp-ulike' ); ?></label>
+									<span class="wp-ulike-about-tasks__desc">
+										<?php if ( $ai_connected ) : ?>
+											<?php esc_html_e( 'Your connected AI provider writes the opening line. Only totals and public titles are sent.', 'wp-ulike' ); ?>
+										<?php else : ?>
+											<a href="<?php echo esc_url( WP_Ulike_Weekly_Summary::connectors_url() ); ?>"><?php esc_html_e( 'Connect an AI provider', 'wp-ulike' ); ?></a>
+										<?php endif; ?>
+									</span>
+								</span>
+								<span class="wp-ulike-features__switch">
+									<input type="checkbox" id="wp-ulike-summary-ai" name="weekly_summary_ai" value="1" form="wp-ulike-summary-form" <?php checked( $ai_on ); ?> />
+									<span aria-hidden="true"></span>
+								</span>
+							</li>
+						<?php endif; ?>
+					<?php endif; ?>
+					<?php if ( $can_setup ) : ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__title"><?php esc_html_e( 'Setup wizard', 'wp-ulike' ); ?></span>
+								<span class="wp-ulike-about-tasks__desc"><?php esc_html_e( 'Where buttons show, their style, and who can like.', 'wp-ulike' ); ?></span>
+							</span>
+							<a class="button button-secondary" href="<?php echo esc_url( WP_Ulike_Setup_Wizard::launch_url() ); ?>"><?php esc_html_e( 'Run again', 'wp-ulike' ); ?></a>
+						</li>
+					<?php endif; ?>
+					<?php if ( current_user_can( 'manage_options' ) && function_exists( 'wp_ulike_is_feature_enabled' ) && wp_ulike_is_feature_enabled( 'customize' ) ) : ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__title"><?php esc_html_e( 'Button style', 'wp-ulike' ); ?></span>
+								<span class="wp-ulike-about-tasks__desc"><?php esc_html_e( 'Pick colors and a template, and see it live.', 'wp-ulike' ); ?></span>
+							</span>
+							<a class="button button-secondary" href="<?php echo esc_url( admin_url( 'admin.php?page=wp-ulike-customize' ) ); ?>"><?php esc_html_e( 'Customize', 'wp-ulike' ); ?></a>
+						</li>
+					<?php endif; ?>
+					<?php if ( current_user_can( 'manage_options' ) ) : ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__title"><?php esc_html_e( 'Settings backup', 'wp-ulike' ); ?></span>
+								<span class="wp-ulike-about-tasks__desc"><?php esc_html_e( 'Export your settings, or restore them from a file.', 'wp-ulike' ); ?></span>
+							</span>
+							<button type="button" class="button button-secondary" data-open-dialog="wp-ulike-backup-dialog"><?php esc_html_e( 'Back up', 'wp-ulike' ); ?></button>
+						</li>
+					<?php endif; ?>
+					<?php foreach ( $extra_actions as $action_row ) : ?>
+						<?php if ( empty( $action_row['title'] ) || empty( $action_row['url'] ) ) : ?>
+							<?php continue; ?>
+						<?php endif; ?>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__title"><?php echo esc_html( $action_row['title'] ); ?></span>
+								<?php if ( ! empty( $action_row['desc'] ) ) : ?>
+									<span class="wp-ulike-about-tasks__desc"><?php echo esc_html( $action_row['desc'] ); ?></span>
+								<?php endif; ?>
+							</span>
+							<a class="button button-secondary" href="<?php echo esc_url( $action_row['url'] ); ?>"><?php echo esc_html( $action_row['label'] ?? __( 'Open', 'wp-ulike' ) ); ?></a>
+						</li>
+					<?php endforeach; ?>
+					<?php foreach ( $for_you as $hint ) : ?>
+						<li class="wp-ulike-about-tasks__item wp-ulike-about-tasks__item--tip">
+							<span class="dashicons dashicons-lightbulb" aria-hidden="true"></span>
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__desc"><?php echo esc_html( wp_strip_all_tags( $hint['text'] ) ); ?></span>
+							</span>
+							<?php if ( ! empty( $hint['action']['url'] ) && ! empty( $hint['action']['label'] ) ) : ?>
+								<a class="button button-secondary" href="<?php echo esc_url( $hint['action']['url'] ); ?>"><?php echo esc_html( $hint['action']['label'] ); ?></a>
 							<?php endif; ?>
-						</p>
-						<?php if ( ! empty( $health['install_errors'] ) && is_array( $health['install_errors'] ) ) : ?>
-							<ul>
-								<?php foreach ( $health['install_errors'] as $table_label => $db_error ) : ?>
-									<li>
-										<code><?php echo esc_html( (string) $table_label ); ?></code>:
-										<?php echo esc_html( (string) $db_error ); ?>
-									</li>
-								<?php endforeach; ?>
-							</ul>
-						<?php endif; ?>
-						<?php if ( ! empty( $data['repair_tables_url'] ) ) : ?>
-							<p>
-								<a class="button button-secondary" href="<?php echo esc_url( $data['repair_tables_url'] ); ?>">
-									<?php esc_html_e( 'Repair database tables', 'wp-ulike' ); ?>
-								</a>
-							</p>
-						<?php endif; ?>
-					</div>
-				<?php endif; ?>
-				<?php if ( ! empty( $data['flush_stats_cache_url'] ) ) : ?>
-					<p>
-						<a class="button button-secondary" href="<?php echo esc_url( $data['flush_stats_cache_url'] ); ?>">
-							<?php esc_html_e( 'Refresh statistics cache', 'wp-ulike' ); ?>
-						</a>
-					</p>
-				<?php endif; ?>
+						</li>
+					<?php endforeach; ?>
+				</ul>
 			</div>
+			<script>
+			( function () {
+				var box = document.getElementById( 'wp-ulike-quick' );
+				if ( ! box ) { return; }
+				var status = box.querySelector( '.wp-ulike-ov-quick__status' );
+				box.addEventListener( 'change', function ( e ) {
+					var input = e.target, form = document.getElementById( 'wp-ulike-summary-form' );
+					if ( input.name === 'weekly_summary' || input.name === 'weekly_summary_ai' ) {
+						/* Switching the email off also clears the AI choice; the form posts normally. */
+						var ai = document.getElementById( 'wp-ulike-summary-ai' );
+						if ( ai && input.name === 'weekly_summary' && ! input.checked ) { ai.checked = false; }
+						form.classList.add( 'is-saving' );
+						form.submit();
+						return;
+					}
+					if ( ! input.dataset.key ) { return; }
+					input.disabled = true;
+					status.textContent = <?php echo wp_json_encode( __( 'Saving…', 'wp-ulike' ) ); ?>;
+					fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: <?php echo wp_json_encode( $quick_action ); ?>, nonce: box.dataset.nonce, key: input.dataset.key, on: input.checked ? '1' : '0' } ) } )
+						.then( function ( r ) { return r.json(); } )
+						.then( function ( r ) {
+							if ( ! r.success ) { throw new Error(); }
+							status.textContent = <?php echo wp_json_encode( __( 'Saved', 'wp-ulike' ) ); ?>;
+							var tag = input.closest( 'li' ).querySelector( '.wp-ulike-ov-quick__tag' );
+							if ( tag ) { tag.remove(); }
+						} )
+						.catch( function () {
+							input.checked = ! input.checked;
+							status.textContent = <?php echo wp_json_encode( __( 'Could not save. Please try again.', 'wp-ulike' ) ); ?>;
+						} )
+						.then( function () { input.disabled = false; setTimeout( function () { status.textContent = ''; }, 2500 ); } );
+				} );
+				document.addEventListener( 'click', function ( e ) {
+					var btn = e.target.closest( '[data-open-dialog]' );
+					var dlg = btn && document.getElementById( btn.dataset.openDialog );
+					if ( dlg ) { if ( dlg.showModal ) { dlg.showModal(); } else { dlg.setAttribute( 'open', '' ); } }
+					if ( e.target.matches( '[data-close-dialog]' ) || e.target.classList.contains( 'wp-ulike-ov-dialog' ) ) { e.target.closest( 'dialog' ).close(); }
+				} );
+			} )();
+			</script>
 
 			<!-- Features -->
 			<?php $features = isset( $data['features'] ) && is_array( $data['features'] ) ? $data['features'] : array(); ?>
 			<?php if ( ! empty( $features ) ) : ?>
-				<div class="wp-ulike-about-card wp-ulike-features" role="region" aria-label="<?php esc_attr_e( 'Features', 'wp-ulike' ); ?>">
-					<div class="wp-ulike-about-card__header">
-						<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Features', 'wp-ulike' ); ?></h2>
-					</div>
+				<details class="wp-ulike-about-card wp-ulike-features wp-ulike-ov-fold" open>
+					<summary class="wp-ulike-ov-fold__summary">
+						<span class="wp-ulike-about-card__title"><?php esc_html_e( 'Features', 'wp-ulike' ); ?></span>
+						<span class="wp-ulike-ov-fold__state"><?php echo esc_html( number_format_i18n( count( array_filter( wp_list_pluck( $features, 'enabled' ) ) ) ) . ' / ' . number_format_i18n( count( $features ) ) ); ?></span>
+					</summary>
 					<p class="wp-ulike-features__intro"><?php esc_html_e( 'Switch off what you do not use — its settings and menu items disappear from WP ULike. Nothing is deleted, so switching a feature back on restores it exactly as you had it.', 'wp-ulike' ); ?></p>
 					<form id="wp-ulike-features-form" method="post" action="<?php echo esc_url( isset( $data['features_url'] ) ? $data['features_url'] : admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="wp_ulike_save_features" />
@@ -294,7 +562,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 							</p>
 						</noscript>
 					</form>
-				</div>
+				</details>
 				<script>
 				/* Switching a feature adds or removes admin menu items and settings
 				   tabs, so the page has to reload for the change to be visible.
@@ -330,106 +598,135 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				</script>
 			<?php endif; ?>
 
-			<?php if ( ! empty( $data['show_pro_upsell'] ) && ! empty( $data['pro_upsell'] ) ) : ?>
-				<?php $upsell = $data['pro_upsell']; ?>
-				<div class="wp-ulike-about-card wp-ulike-about-card--upsell">
-					<div class="wp-ulike-about-upsell__header">
-						<h2 class="wp-ulike-about-card__title"><?php echo esc_html( $upsell['headline'] ?? '' ); ?></h2>
-						<?php if ( ! empty( $upsell['intro'] ) ) : ?>
-							<p class="wp-ulike-about-upsell__intro"><?php echo esc_html( $upsell['intro'] ); ?></p>
-						<?php endif; ?>
-					</div>
-					<?php if ( ! empty( $upsell['features'] ) && is_array( $upsell['features'] ) ) : ?>
-						<ul class="wp-ulike-about-upsell__features">
-							<?php foreach ( $upsell['features'] as $feature ) : ?>
-								<li class="wp-ulike-about-upsell__feature<?php echo ! empty( $feature['highlight'] ) ? ' wp-ulike-about-upsell__feature--highlight' : ''; ?>">
-									<span class="dashicons dashicons-<?php echo esc_attr( $feature['icon'] ?? 'yes-alt' ); ?>" aria-hidden="true"></span>
-									<span class="wp-ulike-about-upsell__feature-body">
-										<strong class="wp-ulike-about-upsell__feature-title"><?php echo esc_html( $feature['title'] ?? '' ); ?></strong>
-										<span class="wp-ulike-about-upsell__feature-desc"><?php echo esc_html( $feature['description'] ?? '' ); ?></span>
-									</span>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					<?php endif; ?>
-					<?php if ( ! empty( $upsell['footnote'] ) ) : ?>
-						<p class="wp-ulike-about-upsell__footnote"><?php echo esc_html( $upsell['footnote'] ); ?></p>
-					<?php endif; ?>
-					<p class="wp-ulike-about-upsell__actions">
-						<a class="button button-primary" href="<?php echo esc_url( $data['upgrade_url'] ?? add_query_arg( array( 'utm_source' => 'about-page', 'utm_campaign' => 'gopro', 'utm_medium' => 'wp-dash' ), WP_ULIKE_PLUGIN_URI . 'upgrade/' ) ); ?>" target="_blank" rel="noopener noreferrer">
-							<?php echo esc_html( $upsell['cta_label'] ?? __( 'Get Pro', 'wp-ulike' ) ); ?>
-						</a>
-					</p>
-				</div>
-			<?php endif; ?>
-
-			<!-- Advanced (collapsed) -->
-			<?php $troubleshooting = (array) ( $data['troubleshooting'] ?? array() ); ?>
-			<details class="wp-ulike-about-card wp-ulike-about-card--details">
-				<summary class="wp-ulike-about-card__title"><?php esc_html_e( 'Troubleshooting tips', 'wp-ulike' ); ?></summary>
-				<div class="wp-ulike-about-card__body">
-					<?php if ( ! empty( $troubleshooting ) ) : ?>
-						<ul class="wp-ulike-about-troubleshoot__list">
-							<?php foreach ( $troubleshooting as $item ) : ?>
-								<li>
-									<?php echo esc_html( $item['text'] ?? '' ); ?>
-									<?php if ( ! empty( $item['url'] ) && ! empty( $item['link'] ) ) : ?>
-										<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['link'] ); ?></a>
-									<?php endif; ?>
-								</li>
-							<?php endforeach; ?>
-						</ul>
-					<?php else : ?>
-						<p><?php esc_html_e( 'No extra tips right now. Your setup looks good.', 'wp-ulike' ); ?></p>
-					<?php endif; ?>
-				</div>
-			</details>
 
 		</div>
 
-		<aside class="wp-ulike-about__aside" aria-label="<?php echo esc_attr( 'Plugin details and settings tools' ); ?>">
-			<div class="wp-ulike-about-card">
-				<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Plugin info', 'wp-ulike' ); ?></h2>
-				<dl class="wp-ulike-about-meta">
-					<div>
-						<dt><?php esc_html_e( 'Edition', 'wp-ulike' ); ?></dt>
-						<dd><?php echo $is_pro ? esc_html__( 'Pro', 'wp-ulike' ) : esc_html__( 'Free', 'wp-ulike' ); ?></dd>
-					</div>
-					<div>
-						<dt><?php esc_html_e( 'WP ULike', 'wp-ulike' ); ?></dt>
-						<dd><?php echo esc_html( WP_ULIKE_VERSION ); ?></dd>
-					</div>
-					<?php if ( $is_pro && ! empty( $data['pro_version'] ) ) : ?>
-						<div>
-							<dt><?php esc_html_e( 'Pro package', 'wp-ulike' ); ?></dt>
-							<dd><?php echo esc_html( $data['pro_version'] ); ?></dd>
-						</div>
+		<aside class="wp-ulike-about__aside" aria-label="<?php esc_attr_e( 'Plan, status and help', 'wp-ulike' ); ?>">
+
+			<?php
+			// Plan: a team message, the Pro pitch (free) or the license (Pro). One of them, never a stack.
+			$team_news = null;
+			if ( class_exists( 'WP_Ulike_Hub_News' ) && class_exists( 'WP_Ulike_Hub_Insights' ) && WP_Ulike_Hub_News::is_enabled() ) {
+				$team_news = WP_Ulike_Hub_News::pick( array(), WP_Ulike_Hub_Insights::live() );
+			}
+			$upsell = ! $is_pro && ! empty( $data['show_pro_upsell'] ) && ! empty( $data['pro_upsell'] ) ? $data['pro_upsell'] : null;
+			?>
+			<?php if ( $team_news ) : ?>
+				<div class="wp-ulike-about-card wp-ulike-ov-news" role="region" aria-label="<?php esc_attr_e( 'From the WP ULike team', 'wp-ulike' ); ?>">
+					<span class="wp-ulike-ov__eyebrow"><?php esc_html_e( 'From the WP ULike team', 'wp-ulike' ); ?></span>
+					<strong class="wp-ulike-ov-news__title"><?php echo esc_html( $team_news['title'] ); ?></strong>
+					<p class="wp-ulike-ov-news__text"><?php echo esc_html( $team_news['text'] ); ?></p>
+					<?php if ( ! empty( $team_news['action']['url'] ) ) : ?>
+						<a class="button button-secondary" href="<?php echo esc_url( $team_news['action']['url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $team_news['action']['label'] ); ?></a>
 					<?php endif; ?>
-					<div>
-						<dt><?php esc_html_e( 'WordPress', 'wp-ulike' ); ?></dt>
-						<dd><?php echo esc_html( $data['wp_version'] ?? '' ); ?></dd>
+				</div>
+			<?php elseif ( $upsell ) : ?>
+				<div class="wp-ulike-about-card wp-ulike-ov-pro" role="region" aria-label="<?php esc_attr_e( 'WP ULike Pro', 'wp-ulike' ); ?>">
+					<div class="wp-ulike-ov-pro__stage">
+						<span class="wp-ulike-ov__eyebrow"><?php echo esc_html( $upsell['headline'] ?? 'WP ULike Pro' ); ?></span>
+						<?php if ( ! empty( $upsell['intro'] ) ) : ?>
+							<p class="wp-ulike-ov-pro__intro"><?php echo esc_html( $upsell['intro'] ); ?></p>
+						<?php endif; ?>
 					</div>
-					<div>
-						<dt><?php esc_html_e( 'Database schema', 'wp-ulike' ); ?></dt>
-						<dd><?php echo esc_html( $health['db_version'] ?? WP_ULIKE_DB_VERSION ); ?></dd>
+					<?php if ( ! empty( $upsell['features'] ) && is_array( $upsell['features'] ) ) : ?>
+						<ul class="wp-ulike-ov-pro__list">
+							<?php foreach ( array_slice( $upsell['features'], 0, 3 ) as $feature ) : ?>
+								<li><span class="dashicons dashicons-<?php echo esc_attr( $feature['icon'] ?? 'yes-alt' ); ?>" aria-hidden="true"></span><?php echo esc_html( $feature['title'] ?? '' ); ?></li>
+							<?php endforeach; ?>
+						</ul>
+					<?php endif; ?>
+					<div class="wp-ulike-ov-pro__cta">
+						<a class="button button-primary" href="<?php echo esc_url( $data['upgrade_url'] ?? add_query_arg( array( 'utm_source' => 'about-page', 'utm_campaign' => 'gopro', 'utm_medium' => 'wp-dash' ), WP_ULIKE_PLUGIN_URI . 'upgrade/' ) ); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html( $upsell['cta_label'] ?? __( 'Get Pro', 'wp-ulike' ) ); ?></a>
 					</div>
-					<?php foreach ( (array) ( $data['sidebar_meta'] ?? array() ) as $meta ) : ?>
-						<div>
-							<dt><?php echo esc_html( $meta['label'] ?? '' ); ?></dt>
-							<dd>
-								<?php if ( ! empty( $meta['url'] ) ) : ?>
-									<a href="<?php echo esc_url( $meta['url'] ); ?>"><?php echo esc_html( $meta['value'] ?? '' ); ?></a>
-								<?php else : ?>
-									<?php echo esc_html( $meta['value'] ?? '' ); ?>
-								<?php endif; ?>
-							</dd>
-						</div>
+				</div>
+			<?php elseif ( $is_pro ) : ?>
+				<div class="wp-ulike-about-card wp-ulike-ov-plan" role="region" aria-label="<?php esc_attr_e( 'Your plan', 'wp-ulike' ); ?>">
+					<h2 class="wp-ulike-about-card__title"><?php echo esc_html( 'WP ULike Pro' ); ?></h2>
+					<dl class="wp-ulike-ov-list">
+						<?php if ( ! empty( $data['pro_version'] ) ) : ?>
+							<div><dt><?php esc_html_e( 'Version', 'wp-ulike' ); ?></dt><dd><?php echo esc_html( $data['pro_version'] ); ?></dd></div>
+						<?php endif; ?>
+						<?php foreach ( (array) ( $data['sidebar_meta'] ?? array() ) as $meta ) : ?>
+							<div>
+								<dt><?php echo esc_html( $meta['label'] ?? '' ); ?></dt>
+								<dd>
+									<?php if ( ! empty( $meta['url'] ) ) : ?>
+										<a href="<?php echo esc_url( $meta['url'] ); ?>"><?php echo esc_html( $meta['value'] ?? '' ); ?></a>
+									<?php else : ?>
+										<?php echo esc_html( $meta['value'] ?? '' ); ?>
+									<?php endif; ?>
+								</dd>
+							</div>
+						<?php endforeach; ?>
+					</dl>
+				</div>
+			<?php endif; ?>
+
+			<div class="wp-ulike-about-card wp-ulike-ov-status" role="region" aria-label="<?php esc_attr_e( 'Status', 'wp-ulike' ); ?>">
+				<div class="wp-ulike-about-card__header">
+					<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Status', 'wp-ulike' ); ?></h2>
+					<span class="wp-ulike-ov-fold__state wp-ulike-ov-fold__state--<?php echo $needs_attention ? 'warn' : 'ok'; ?>"><?php echo $needs_attention ? esc_html__( 'Needs attention', 'wp-ulike' ) : esc_html__( 'All good', 'wp-ulike' ); ?></span>
+				</div>
+				<ul class="wp-ulike-ov-health__rows">
+					<?php foreach ( $health_rows as $row ) : ?>
+						<?php $state = isset( $row['state'] ) ? $row['state'] : 'neutral'; ?>
+						<li class="wp-ulike-ov-health__row wp-ulike-ov-health__row--<?php echo esc_attr( $state ); ?>">
+							<span class="wp-ulike-ov-health__label"><?php echo esc_html( $row['label'] ?? '' ); ?></span>
+							<span class="wp-ulike-ov-health__value"><?php echo esc_html( $row['value'] ?? '' ); ?></span>
+							<?php if ( ! empty( $row['hint'] ) && ! in_array( $state, array( 'good', 'neutral', 'enabled' ), true ) ) : ?>
+								<span class="wp-ulike-ov-health__hint"><?php echo esc_html( $row['hint'] ); ?></span>
+							<?php endif; ?>
+						</li>
 					<?php endforeach; ?>
-				</dl>
+				</ul>
+				<?php if ( ! empty( $troubleshooting ) ) : ?>
+					<details class="wp-ulike-ov-tips">
+					<summary><?php echo esc_html( sprintf( /* translators: %s: number of tips */ _n( 'Troubleshooting tip (%s)', 'Troubleshooting tips (%s)', count( $troubleshooting ), 'wp-ulike' ), number_format_i18n( count( $troubleshooting ) ) ) ); ?></summary>
+						<div class="wp-ulike-ov-tips__list">
+							<?php foreach ( $troubleshooting as $item ) : ?>
+								<?php
+								// "Question? Answer." reads best as a title and a body.
+								$tip_text = trim( (string) ( $item['text'] ?? '' ) );
+								$tip_head = $tip_text;
+								$tip_body = '';
+								if ( preg_match( '/^(.+?[?.])\s+(.+)$/su', $tip_text, $tip_match ) ) {
+									$tip_head = rtrim( $tip_match[1], '.' );
+									$tip_body = $tip_match[2];
+								}
+								?>
+								<?php if ( '' === $tip_body && ( empty( $item['url'] ) || empty( $item['link'] ) ) ) : ?>
+									<div class="wp-ulike-ov-tip wp-ulike-ov-tip--plain"><?php echo esc_html( $tip_head ); ?></div>
+									<?php continue; ?>
+								<?php endif; ?>
+								<details class="wp-ulike-ov-tip">
+									<summary><?php echo esc_html( $tip_head ); ?></summary>
+									<div class="wp-ulike-ov-tip__body">
+										<?php if ( '' !== $tip_body ) : ?>
+											<p><?php echo esc_html( $tip_body ); ?></p>
+										<?php endif; ?>
+										<?php if ( ! empty( $item['url'] ) && ! empty( $item['link'] ) ) : ?>
+											<a href="<?php echo esc_url( $item['url'] ); ?>"><?php echo esc_html( $item['link'] ); ?> &rarr;</a>
+										<?php endif; ?>
+									</div>
+								</details>
+							<?php endforeach; ?>
+						</div>
+					</details>
+				<?php endif; ?>
+				<p class="wp-ulike-ov-links">
+					<?php if ( ! empty( $health['preview_url'] ) ) : ?>
+						<a href="<?php echo esc_url( $health['preview_url'] ); ?>" target="_blank" rel="noopener noreferrer"><?php esc_html_e( 'View on site', 'wp-ulike' ); ?></a>
+					<?php endif; ?>
+					<?php if ( class_exists( 'WP_Ulike_Health' ) ) : ?>
+						<a href="<?php echo esc_url( WP_Ulike_Health::get_site_health_url() ); ?>"><?php echo esc_html( 'Site Health' ); ?></a>
+					<?php endif; ?>
+					<?php if ( ! empty( $data['flush_stats_cache_url'] ) ) : ?>
+						<a href="<?php echo esc_url( $data['flush_stats_cache_url'] ); ?>"><?php esc_html_e( 'Refresh statistics cache', 'wp-ulike' ); ?></a>
+					<?php endif; ?>
+				</p>
 			</div>
 
-			<!-- Help -->
-			<div class="wp-ulike-about-card">
+			<div class="wp-ulike-about-card wp-ulike-ov-help" role="region" aria-label="<?php esc_attr_e( 'Help & resources', 'wp-ulike' ); ?>">
 				<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Help & resources', 'wp-ulike' ); ?></h2>
 				<ul class="wp-ulike-about-help">
 					<?php foreach ( (array) ( $data['help_links'] ?? array() ) as $link ) : ?>
@@ -448,8 +745,15 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				</ul>
 			</div>
 
-			<div class="wp-ulike-about-card wp-ulike-about-card--muted wp-ulike-about-backup" id="wp-ulike-settings-backup">
-				<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Settings backup', 'wp-ulike' ); ?></h2>
+			<p class="wp-ulike-ov-meta">
+				<?php echo esc_html( sprintf( 'WP ULike %s · WordPress %s · PHP %s', WP_ULIKE_VERSION, $data['wp_version'] ?? '', PHP_VERSION ) ); ?>
+			</p>
+		</aside>
+
+			<dialog class="wp-ulike-ov-dialog" id="wp-ulike-backup-dialog"<?php echo $import_open ? ' data-open="1"' : ''; ?>>
+				<div class="wp-ulike-ov-dialog__card" id="wp-ulike-settings-backup">
+					<button type="button" class="wp-ulike-ov-dialog__close" data-close-dialog aria-label="<?php esc_attr_e( 'Close', 'wp-ulike' ); ?>">&times;</button>
+					<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Settings backup', 'wp-ulike' ); ?></h2>
 				<div class="wp-ulike-about-backup__actions">
 					<p class="wp-ulike-about-backup__intro"><?php echo esc_html( $data['backup_intro'] ?? '' ); ?></p>
 					<a class="button button-secondary" href="<?php echo esc_url( $data['export_url'] ?? '#' ); ?>"><?php esc_html_e( 'Export', 'wp-ulike' ); ?></a>
@@ -464,8 +768,12 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						</form>
 					</details>
 				</div>
-			</div>
-		</aside>
+			
+				</div>
+			</dialog>
+			<?php if ( $import_open ) : ?>
+				<script>document.getElementById( 'wp-ulike-backup-dialog' ).showModal();</script>
+			<?php endif; ?>
 
 	</div>
 </div>

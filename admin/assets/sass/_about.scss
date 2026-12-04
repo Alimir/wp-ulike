@@ -308,7 +308,7 @@
 			width: 20px;
 			height: 20px;
 			font-size: 20px;
-			color: #2271b1;
+			color: var(--wp-admin-theme-color, #2271b1);
 			margin-top: 1px;
 		}
 
@@ -367,7 +367,7 @@
 	line-height: 1.6;
 	color: #1d2327;
 	background: #f6f7f7;
-	border-inline-start: 3px solid #2271b1;
+	border-inline-start: 3px solid var(--wp-admin-theme-color, #2271b1);
 }
 
 .wp-ulike-about-status-group {
@@ -502,7 +502,7 @@
 
 		> .dashicons {
 			margin-top: 2px;
-			color: #2271b1;
+			color: var(--wp-admin-theme-color, #2271b1);
 		}
 
 		.button {
@@ -551,13 +551,13 @@
 		gap: 10px;
 		padding: 12px 0;
 		text-decoration: none;
-		color: #2271b1;
+		color: var(--wp-admin-theme-color, #2271b1);
 
 		&:hover {
-			color: #135e96;
+			color: var(--wp-admin-theme-color-darker-10, #135e96);
 
 			strong {
-				color: #135e96;
+				color: var(--wp-admin-theme-color-darker-10, #135e96);
 			}
 		}
 
@@ -667,7 +667,7 @@
 			cursor: pointer;
 			font-size: 13px;
 			font-weight: 600;
-			color: #2271b1;
+			color: var(--wp-admin-theme-color, #2271b1);
 			list-style: none;
 
 			&::-webkit-details-marker {
@@ -811,7 +811,7 @@ hr.wp-ulike-about-card__body + hr,
 		> .dashicons {
 			flex-shrink: 0;
 			margin-top: 1px;
-			color: #2271b1;
+			color: var(--wp-admin-theme-color, #2271b1);
 		}
 
 		&--off {
@@ -893,7 +893,7 @@ hr.wp-ulike-about-card__body + hr,
 		}
 
 		input:checked + span {
-			background: #2271b1;
+			background: var(--wp-admin-theme-color, #2271b1);
 
 			&::before {
 				transform: translateX(16px);
@@ -901,7 +901,7 @@ hr.wp-ulike-about-card__body + hr,
 		}
 
 		input:focus + span {
-			box-shadow: 0 0 0 2px #fff, 0 0 0 4px #2271b1;
+			box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #2271b1);
 		}
 	}
 
@@ -929,4 +929,909 @@ hr.wp-ulike-about-card__body + hr,
 [dir='rtl'] .wp-ulike-about-backup__import[open] summary::before,
 .rtl .wp-ulike-about-backup__import[open] summary::before {
 	transform: rotate(90deg);
+}
+
+
+// Overview: quick actions (setup wizard, weekly summary, AI). Same switch as Features.
+.wp-ulike-about-tasks {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	&__item {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		margin: 0;
+		padding: 12px 0;
+		border-top: 1px solid #f0f0f1;
+
+		&:first-child {
+			padding-top: 0;
+			border-top: 0;
+		}
+
+		&:last-child {
+			padding-bottom: 0;
+		}
+
+		> .dashicons {
+			flex-shrink: 0;
+			color: var(--wp-admin-theme-color, #2271b1);
+		}
+	}
+
+	&__body {
+		flex: 1;
+		min-width: 0;
+	}
+
+	&__title {
+		display: block;
+		font-size: 13px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__desc {
+		display: block;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #646970;
+	}
+
+	&__status {
+		display: inline-block;
+		margin-inline-start: 6px;
+		padding: 0 6px;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 18px;
+		color: #1d2327;
+		background: #f0f0f1;
+		border-radius: 2px;
+
+		&--ok {
+			color: #00450c;
+			background: #edfaef;
+		}
+	}
+
+	form.is-saving {
+		pointer-events: none;
+		opacity: 0.6;
+	}
+}
+
+// Overview only: other plugins' notices WordPress moves under the title stay out of the way.
+.wp-ulike-about--overview > .notice:not(.wp-ulike-about-flash),
+.wp-ulike-about--overview > .updated:not(.wp-ulike-about-flash),
+.wp-ulike-about--overview > .error:not(.wp-ulike-about-flash) {
+	display: none !important;
+}
+
+// Setup details stay folded while everything is fine.
+.wp-ulike-about-card__more {
+	margin: 0 0 12px;
+
+	> summary {
+		cursor: pointer;
+		font-size: 13px;
+		color: var(--wp-admin-theme-color, #2271b1);
+	}
+}
+
+// Overview: Ask AI.
+.wp-ulike-about-ask {
+	&__chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		margin: 12px 0;
+	}
+
+	&__form {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+
+		input[type='text'] {
+			flex: 1;
+			min-width: 200px;
+		}
+	}
+
+	&__answer {
+		margin-top: 12px;
+		padding: 10px 12px;
+		font-size: 13px;
+		line-height: 1.6;
+		color: #1d2327;
+		white-space: pre-wrap;
+		background: #f6f7f7;
+		border: 1px solid #dcdcde;
+		border-inline-start: 3px solid var(--wp-admin-theme-color, #2271b1);
+		border-radius: 2px;
+	}
+
+	&.is-busy &__answer {
+		opacity: 0.6;
+	}
+}
+
+// Overview redesign: same language as the setup wizard (soft stage, pills, flat cards).
+.wp-ulike-about--overview {
+	--wpu-accent: var(--wp-admin-theme-color, #2271b1);
+	--wpu-accent-rgb: var(--wp-admin-theme-color--rgb, 34, 113, 177);
+	--wpu-soft: #f6f7f7;
+}
+
+.wp-ulike-ov {
+	padding: 0;
+	overflow: hidden;
+
+	&__stage {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		padding: 24px;
+		background: var(--wpu-soft);
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__eyebrow {
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		text-transform: uppercase;
+		color: #646970;
+	}
+
+	&__figure {
+		display: flex;
+		align-items: baseline;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	&__number {
+		font-size: 40px;
+		font-weight: 600;
+		line-height: 1.1;
+		color: #1d2327;
+	}
+
+	&__unit {
+		font-size: 14px;
+		color: #646970;
+	}
+
+	&__delta {
+		padding: 0 8px;
+		font-size: 12px;
+		font-weight: 500;
+		line-height: 20px;
+		border-radius: 2px;
+
+		&--up {
+			color: #00450c;
+			background: #edfaef;
+		}
+
+		&--down {
+			color: #8a2424;
+			background: #fcf0f1;
+		}
+	}
+
+	&__top {
+		margin: 10px 0 0;
+		padding: 0;
+		list-style: none;
+		counter-reset: top;
+
+		li {
+			display: flex;
+			justify-content: space-between;
+			gap: 12px;
+			margin: 0;
+			padding: 6px 0;
+			font-size: 13px;
+			border-top: 1px solid #e2e4e7;
+			counter-increment: top;
+
+			a {
+				flex: 1;
+				min-width: 0;
+				overflow: hidden;
+				text-overflow: ellipsis;
+				white-space: nowrap;
+				text-decoration: none;
+			}
+
+			a::before {
+				content: counter(top) '. ';
+				color: #646970;
+			}
+
+			span {
+				color: #646970;
+				font-variant-numeric: tabular-nums;
+			}
+		}
+	}
+
+	&__empty {
+		margin: 6px 0 0;
+		font-size: 13px;
+		color: #50575e;
+	}
+
+	&__ask {
+		padding: 18px 24px 22px;
+	}
+
+	&__label {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 13px;
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin-bottom: 10px;
+	}
+
+	&__pill {
+		min-height: 30px;
+		padding: 4px 10px;
+		font-size: 13px;
+		color: #646970;
+		cursor: pointer;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 2px;
+		transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+		&:hover {
+			color: #1d2327;
+			background: var(--wpu-soft);
+			border-color: #c3c4c7;
+		}
+
+		&:focus-visible {
+			outline: 0;
+			box-shadow: 0 0 0 1px #fff, 0 0 0 1.5px var(--wpu-accent);
+		}
+	}
+
+	&__hint {
+		margin: 10px 0 0;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #646970;
+	}
+
+	.wp-ulike-about-ask__form input[type='text'] {
+		flex: 1;
+		min-width: 200px;
+	}
+
+	&.is-busy .wp-ulike-about-ask__answer {
+		opacity: 0.6;
+	}
+}
+
+// Cards that fold: one calm line, a state pill, the chevron.
+.wp-ulike-ov-fold {
+	padding: 0;
+
+	&__summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 14px 20px;
+		cursor: pointer;
+		list-style: none;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		.wp-ulike-about-card__title {
+			margin: 0;
+		}
+	}
+
+	&__state {
+		margin-inline-start: auto;
+		padding: 0 8px;
+		font-size: 12px;
+		line-height: 20px;
+		color: #646970;
+		background: #f0f0f1;
+		border-radius: 2px;
+
+		&--ok {
+			color: #00450c;
+			background: #edfaef;
+		}
+
+		&--warn {
+			color: #614200;
+			background: #fcf9e8;
+		}
+	}
+
+	&[open] > &__summary {
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	> :not(summary) {
+		margin-inline: 20px;
+	}
+
+	> :last-child {
+		margin-bottom: 20px;
+	}
+
+	> .wp-ulike-about-card__header,
+	> .wp-ulike-features__intro {
+		margin-top: 16px;
+	}
+}
+
+.wp-ulike-ov-news {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 6px;
+
+	&__title {
+		font-size: 14px;
+		color: #1d2327;
+	}
+
+	&__text {
+		margin: 0 0 6px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: #50575e;
+	}
+}
+
+// Overview: health pills, tips, compact features.
+.wp-ulike-ov-health {
+	&__list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__item {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		margin: 0;
+		padding: 4px 10px;
+		font-size: 13px;
+		color: #50575e;
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 2px;
+
+		&::before {
+			content: '';
+			width: 8px;
+			height: 8px;
+			background: #a7aaad;
+			border-radius: 50%;
+		}
+
+		&--good::before {
+			background: #00a32a;
+		}
+
+		&--warn::before,
+		&--attention::before {
+			background: #dba617;
+		}
+
+		&--bad::before {
+			background: #d63638;
+		}
+	}
+
+	&__value {
+		font-weight: 600;
+		color: #1d2327;
+	}
+}
+
+.wp-ulike-ov-foryou {
+	&__list {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 12px;
+			margin: 0;
+			padding: 10px 0;
+			font-size: 13px;
+			line-height: 1.5;
+			border-top: 1px solid #f0f0f1;
+
+			&:first-child {
+				padding-top: 0;
+				border-top: 0;
+			}
+
+			&:last-child {
+				padding-bottom: 0;
+			}
+
+			.button {
+				flex-shrink: 0;
+			}
+		}
+	}
+}
+
+// Features: names and switches only. The Features card keeps one short line per item.
+.wp-ulike-ov-fold.wp-ulike-features {
+	.wp-ulike-features__intro,
+	.wp-ulike-features__desc,
+	.wp-ulike-features__link {
+		display: none;
+	}
+
+	.wp-ulike-features__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+		gap: 8px;
+		margin-top: 16px;
+	}
+
+	.wp-ulike-features__item {
+		align-items: center;
+		min-height: 0;
+		padding: 10px 12px;
+	}
+}
+
+// Features stay on one line each.
+.wp-ulike-ov-fold.wp-ulike-features {
+	.wp-ulike-features__grid {
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	}
+
+	.wp-ulike-features__body {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.wp-ulike-features__label {
+		display: flex;
+		align-items: center;
+		gap: 6px;
+		min-width: 0;
+		white-space: nowrap;
+	}
+
+	.wp-ulike-features__label .wp-ulike-about__badge {
+		flex-shrink: 0;
+		margin: 0;
+	}
+}
+
+.wp-ulike-ov-quick {
+	&__status {
+		font-size: 12px;
+		color: #646970;
+	}
+
+	&__tag {
+		color: #614200 !important;
+		background: #fcf9e8 !important;
+	}
+
+	.wp-ulike-about-tasks__item > .wp-ulike-features__switch {
+		margin-inline-start: auto;
+	}
+}
+
+// Overview, simplified: one column, one Quick actions card, details in popups and folds.
+.wp-ulike-about--overview {
+	.wp-ulike-about__layout {
+		display: block;
+		max-width: 760px;
+	}
+
+	.wp-ulike-about-tasks__item {
+		min-height: 44px;
+
+		&--sub {
+			padding-inline-start: 16px;
+			border-inline-start: 2px solid #dcdcde;
+		}
+	}
+
+	.wp-ulike-about-tasks__form {
+		margin: 0;
+		margin-inline-start: auto;
+	}
+}
+
+.wp-ulike-ov-fold__sub {
+	margin: 20px 0 8px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #1d2327;
+}
+
+.wp-ulike-ov-dialog {
+	width: min(32rem, calc(100vw - 32px));
+	padding: 0;
+	border: 1px solid #c3c4c7;
+	border-radius: 2px;
+	box-shadow: 0 3px 30px rgba(0, 0, 0, 0.2);
+
+	&::backdrop {
+		background: rgba(29, 35, 39, 0.5);
+	}
+
+	&__card {
+		position: relative;
+		padding: 28px 28px 24px;
+	}
+
+	&__close {
+		position: absolute;
+		top: 10px;
+		inset-inline-end: 12px;
+		width: 2rem;
+		height: 2rem;
+		font-size: 22px;
+		line-height: 1;
+		color: #646970;
+		cursor: pointer;
+		background: none;
+		border: 0;
+
+		&:hover {
+			color: #1d2327;
+		}
+	}
+}
+
+// Storage upgrade stays a short prompt: the reassurance list and an idle status tile are noise.
+.wp-ulike-about--overview {
+	.wp-ulike-about-task__reassurance,
+	.wp-ulike-about-task__status:has(.wp-ulike-about-status__item--neutral) {
+		display: none;
+	}
+}
+
+// Overview layout: main column plus a calm sidebar (plan, status, help).
+.wp-ulike-about--overview {
+	.wp-ulike-about__layout {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) 300px;
+		max-width: none;
+		gap: 20px;
+
+		@media (max-width: 960px) {
+			grid-template-columns: 1fr;
+		}
+	}
+}
+
+// Switches never show a focus ring or a native check mark.
+.wp-ulike-features__switch input,
+.wp-ulike-features__switch input:focus,
+.wp-ulike-features__switch input:focus-visible,
+.wp-ulike-features__switch input:checked,
+.wp-ulike-features__switch input:checked::before {
+	appearance: none;
+	-webkit-appearance: none;
+	outline: 0 !important;
+	box-shadow: none !important;
+	border: 0 !important;
+	background: transparent !important;
+	content: none !important;
+}
+
+.wp-ulike-features__switch input:focus + span {
+	box-shadow: none !important;
+}
+
+.wp-ulike-ov-alert {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 12px 16px;
+	font-size: 13px;
+	background: #fcf0f1;
+	border: 1px solid #f0c4c6;
+	border-inline-start: 3px solid #d63638;
+	border-radius: 2px;
+
+	> .dashicons {
+		color: #d63638;
+	}
+
+	&__text {
+		flex: 1;
+		min-width: 0;
+	}
+}
+
+.wp-ulike-ov-pro {
+	padding: 0;
+	overflow: hidden;
+
+	&__stage {
+		padding: 20px;
+		background: var(--wpu-soft);
+		border-bottom: 1px solid #dcdcde;
+	}
+
+	&__intro {
+		margin: 6px 0 0;
+		font-size: 14px;
+		font-weight: 500;
+		line-height: 1.5;
+		color: #1d2327;
+	}
+
+	&__list {
+		margin: 0;
+		padding: 14px 20px 0;
+		list-style: none;
+
+		li {
+			display: flex;
+			align-items: center;
+			gap: 8px;
+			margin: 0 0 8px;
+			font-size: 13px;
+			color: #1d2327;
+		}
+
+		.dashicons {
+			color: var(--wpu-accent);
+		}
+	}
+
+	&__cta {
+		padding: 8px 20px 20px;
+
+		.button {
+			width: 100%;
+			text-align: center;
+		}
+	}
+}
+
+.wp-ulike-ov-list {
+	margin: 12px 0 0;
+
+	div {
+		display: flex;
+		justify-content: space-between;
+		gap: 12px;
+		padding: 6px 0;
+		font-size: 13px;
+		border-top: 1px solid #f0f0f1;
+	}
+
+	dt {
+		color: #646970;
+	}
+
+	dd {
+		margin: 0;
+		font-weight: 500;
+		text-align: end;
+	}
+}
+
+.wp-ulike-ov-health {
+	&__rows {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	&__row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 2px 8px;
+		margin: 0;
+		padding: 7px 0;
+		font-size: 13px;
+		border-top: 1px solid #f0f0f1;
+
+		&:first-child {
+			border-top: 0;
+		}
+
+		&::before {
+			content: '';
+			flex: 0 0 8px;
+			height: 8px;
+			background: #a7aaad;
+			border-radius: 50%;
+		}
+
+		&--good::before {
+			background: #00a32a;
+		}
+
+		&--warn::before,
+		&--attention::before {
+			background: #dba617;
+		}
+
+		&--bad::before {
+			background: #d63638;
+		}
+	}
+
+	&__label {
+		flex: 1;
+		color: #50575e;
+	}
+
+	&__value {
+		font-weight: 600;
+		color: #1d2327;
+	}
+
+	&__hint {
+		flex-basis: 100%;
+		padding-inline-start: 16px;
+		font-size: 12px;
+		color: #646970;
+	}
+}
+
+.wp-ulike-ov-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 14px;
+	margin: 12px 0 0;
+	padding-top: 12px;
+	font-size: 12px;
+	border-top: 1px solid #f0f0f1;
+}
+
+.wp-ulike-ov-meta {
+	margin: 0;
+	font-size: 12px;
+	text-align: center;
+	color: #8c8f94;
+}
+
+.wp-ulike-ov-help .wp-ulike-about-help {
+	margin-top: 8px;
+}
+
+.wp-ulike-ov-tips {
+	margin-top: 12px;
+	padding-top: 12px;
+	font-size: 12px;
+	border-top: 1px solid #f0f0f1;
+
+	> summary {
+		cursor: pointer;
+		color: var(--wp-admin-theme-color, #2271b1);
+	}
+
+	ul {
+		margin: 8px 0 0;
+		padding-inline-start: 16px;
+		color: #50575e;
+		line-height: 1.5;
+	}
+
+	li {
+		margin-bottom: 8px;
+	}
+}
+
+// Troubleshooting tips: the question is the title, the answer opens below it.
+.wp-ulike-ov-tip {
+	margin: 0;
+	border-top: 1px solid #f0f0f1;
+
+	&:first-child {
+		border-top: 0;
+	}
+
+	> summary {
+		position: relative;
+		display: block;
+		padding: 9px 22px 9px 0;
+		font-size: 13px;
+		line-height: 1.4;
+		color: #1d2327;
+		list-style: none;
+		cursor: pointer;
+
+		&::-webkit-details-marker {
+			display: none;
+		}
+
+		&::after {
+			content: '';
+			position: absolute;
+			top: 14px;
+			inset-inline-end: 4px;
+			width: 6px;
+			height: 6px;
+			border: solid #8c8f94;
+			border-width: 0 1.5px 1.5px 0;
+			transform: rotate(45deg);
+			transition: transform 0.15s;
+		}
+	}
+
+	&[open] > summary::after {
+		top: 17px;
+		transform: rotate(-135deg);
+	}
+
+	&__body {
+		padding: 0 0 10px;
+		font-size: 12px;
+		line-height: 1.5;
+		color: #50575e;
+
+		p {
+			margin: 0 0 6px;
+		}
+	}
+}
+
+.wp-ulike-ov-tip--plain {
+	padding: 9px 0;
+	font-size: 13px;
+	line-height: 1.4;
+	color: #1d2327;
+}
+
+.wp-ulike-ov__ask .wp-ulike-ov__hint + .button {
+	margin-top: 12px;
+}
+
+// A tip is a callout, not a setting: tinted, with a bulb.
+.wp-ulike-about--overview .wp-ulike-about-tasks__item--tip {
+	margin-top: 8px;
+	padding: 10px 12px;
+	background: rgba(var(--wpu-accent-rgb), 0.06);
+	border: 0;
+	border-inline-start: 3px solid var(--wpu-accent);
+	border-radius: 2px;
+
+	> .dashicons {
+		color: var(--wpu-accent);
+	}
+
+	.wp-ulike-about-tasks__desc {
+		color: #1d2327;
+	}
 }

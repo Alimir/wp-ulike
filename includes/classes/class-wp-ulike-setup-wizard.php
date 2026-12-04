@@ -17,6 +17,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 		const USER_META_KEY      = 'wp_ulike_show_setup_wizard';
 		const AJAX_SAVE          = 'wp_ulike_setup_wizard_save';
 		const AJAX_DISMISS       = 'wp_ulike_setup_wizard_dismiss';
+		const LAUNCH_ACTION      = 'wp_ulike_setup_wizard_launch';
 		const SCRIPT_HANDLE      = 'wp-ulike-setup-wizard';
 		const STYLE_HANDLE       = 'wp-ulike-setup-wizard';
 
@@ -32,6 +33,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			add_action( 'admin_footer', array( __CLASS__, 'render_template' ) );
 			add_action( 'wp_ajax_' . self::AJAX_SAVE, array( __CLASS__, 'ajax_save' ) );
 			add_action( 'wp_ajax_' . self::AJAX_DISMISS, array( __CLASS__, 'ajax_dismiss' ) );
+			add_action( 'admin_post_' . self::LAUNCH_ACTION, array( __CLASS__, 'handle_launch' ) );
 		}
 
 		/**
@@ -46,6 +48,33 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			}
 
 			update_option( self::OPTION_KEY, 'pending', false );
+		}
+
+		/**
+		 * Link that opens the wizard again, for the Overview screen.
+		 *
+		 * @return string
+		 */
+		public static function launch_url() {
+			return wp_nonce_url( admin_url( 'admin-post.php?action=' . self::LAUNCH_ACTION ), self::LAUNCH_ACTION );
+		}
+
+		/**
+		 * Mark the wizard pending again and open it on the Overview.
+		 *
+		 * @return void
+		 */
+		public static function handle_launch() {
+			if ( ! self::user_can_setup() ) {
+				wp_die( esc_html__( 'Sorry, you are not allowed to do this.', 'wp-ulike' ), 403 );
+			}
+
+			check_admin_referer( self::LAUNCH_ACTION );
+
+			update_option( self::OPTION_KEY, 'pending', false );
+
+			wp_safe_redirect( admin_url( 'admin.php?page=wp-ulike-about' ) );
+			exit;
 		}
 
 		/**
@@ -174,6 +203,8 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 					'dismissAction' => self::AJAX_DISMISS,
 					'nonce'       => wp_create_nonce( self::AJAX_SAVE ),
 					'afterUrl'    => self::settings_url(),
+					'previewUrl'  => self::preview_url(),
+					'initial'     => self::initial_choices(),
 					'i18n'        => array(
 						'back'        => __( 'Back', 'wp-ulike' ),
 						'continue'    => __( 'Continue', 'wp-ulike' ),
@@ -182,16 +213,19 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 						'error'       => __( 'Could not save. Please try again.', 'wp-ulike' ),
 						'needOne'     => __( 'Pick at least one place so people can find the button.', 'wp-ulike' ),
 						'listJoin'    => __( ', ', 'wp-ulike' ),
+						'listAnd'     => __( 'and', 'wp-ulike' ),
 						'whoEveryone' => __( 'anyone can like', 'wp-ulike' ),
 						'whoLoggedIn' => __( 'members only', 'wp-ulike' ),
 						'likersOn'    => __( 'show who liked', 'wp-ulike' ),
 						'likersOff'   => __( 'names stay hidden', 'wp-ulike' ),
 						'tryNext'     => __( 'Open a matching page and try a like.', 'wp-ulike' ),
+						'styleLabel'  => __( '%s style', 'wp-ulike' ),
 						'recap'       => /* translators: 1: places, 2: who can like, 3: likers visibility, 4: next step. */ __( 'Likes on %1$s. %2$s. %3$s. %4$s.', 'wp-ulike' ),
 						'places'      => array(
 							'post'       => __( 'posts', 'wp-ulike' ),
 							'comment'    => __( 'comments', 'wp-ulike' ),
 							'home'       => __( 'the homepage', 'wp-ulike' ),
+							'archive'    => __( 'archives and categories', 'wp-ulike' ),
 							'page'       => __( 'pages', 'wp-ulike' ),
 							'product'    => __( 'products', 'wp-ulike' ),
 							'buddypress' => __( 'activity', 'wp-ulike' ),
@@ -205,6 +239,153 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 					),
 				)
 			);
+		}
+
+		/**
+		 * Starting answers by site type. They only pre-fill the steps (see
+		 * initial_choices()); the person can change every one.
+		 *
+		 * Style ids that are not installed are dropped.
+		 *
+		 * @return array[]
+		 */
+		public static function presets() {
+			$has_shop      = class_exists( 'WooCommerce' );
+			$has_community = function_exists( 'is_buddypress' ) || function_exists( 'is_bbpress' );
+
+			$community_surfaces = array( 'post', 'comment' );
+			if ( function_exists( 'is_buddypress' ) ) {
+				$community_surfaces[] = 'buddypress';
+			}
+			if ( function_exists( 'is_bbpress' ) ) {
+				$community_surfaces[] = 'bbpress';
+			}
+
+			$presets = array(
+				'blog'      => array(
+					'surfaces'         => array( 'post', 'comment' ),
+					'who_can_vote'     => 'everyone',
+					'unlike_rule'      => 'allow',
+					'show_likers'      => 'no',
+					'template'         => 'wpulike-heart',
+					'comment_template' => 'wpulike-default',
+				),
+				'magazine'  => array(
+					'surfaces'         => array( 'post', 'home', 'archive' ),
+					'who_can_vote'     => 'everyone',
+					'unlike_rule'      => 'allow',
+					'show_likers'      => 'no',
+					'template'         => 'wpulike-default',
+					'comment_template' => '',
+				),
+			);
+
+			if ( $has_shop ) {
+				$presets['shop'] = array(
+					'surfaces'         => array( 'product' ),
+					'who_can_vote'     => 'everyone',
+					'unlike_rule'      => 'allow',
+					'show_likers'      => 'no',
+					'template'         => 'wpulike-robeen',
+					'comment_template' => '',
+				);
+			}
+
+			$presets['community'] = array(
+				'surfaces'         => $community_surfaces,
+				'who_can_vote'     => 'logged_in',
+				'unlike_rule'      => 'allow',
+				'show_likers'      => 'yes',
+				'template'         => 'wpulike-animated-heart',
+				'comment_template' => 'wpulike-default',
+			);
+
+			// Comments closed everywhere means a comments like would never show.
+			if ( 'closed' === get_option( 'default_comment_status' ) ) {
+				foreach ( $presets as $key => $preset ) {
+					$presets[ $key ]['surfaces'] = array_values( array_diff( $preset['surfaces'], array( 'comment' ) ) );
+				}
+			}
+
+			$allowed = self::selectable_templates();
+
+			foreach ( $presets as $key => $preset ) {
+				foreach ( array( 'template', 'comment_template' ) as $field ) {
+					if ( '' !== $preset[ $field ] && ! in_array( $preset[ $field ], $allowed, true ) ) {
+						$presets[ $key ][ $field ] = '';
+					}
+				}
+			}
+
+			return $presets;
+		}
+
+		/**
+		 * Answers to pre-fill, from what the site already is. No UI: the person
+		 * just sees sensible ticks and can change any of them.
+		 *
+		 * @return array
+		 */
+		public static function initial_choices() {
+			$presets = self::presets();
+			$key     = self::default_preset();
+
+			return isset( $presets[ $key ] ) ? $presets[ $key ] : array();
+		}
+
+		/**
+		 * One line saying why the answers are pre-filled, when the site is not a plain blog.
+		 *
+		 * @return string
+		 */
+		public static function detected_note() {
+			$notes = array(
+				'shop'      => __( 'We pre-selected options for your WooCommerce shop.', 'wp-ulike' ),
+				'community' => __( 'We pre-selected options for your community site.', 'wp-ulike' ),
+				'magazine'  => __( 'We pre-selected options for a news site.', 'wp-ulike' ),
+			);
+			$key   = self::default_preset();
+
+			return isset( $notes[ $key ] ) ? $notes[ $key ] : '';
+		}
+
+		/**
+		 * Preset to select first, based on what is installed.
+		 *
+		 * @return string
+		 */
+		public static function default_preset() {
+			$presets = self::presets();
+
+			if ( isset( $presets['shop'] ) ) {
+				return 'shop';
+			}
+
+			$membership = array( 'MemberPress', 'PMPro_Membership_Level', 'UM', 'LearnDash_Settings_Section', 'BuddyBoss_Platform', 'PeepSo', 'RCP_Capabilities', 'WLM3_Plugin' );
+			$has_member = false;
+			foreach ( $membership as $class_name ) {
+				if ( class_exists( $class_name, false ) ) {
+					$has_member = true;
+					break;
+				}
+			}
+
+			if ( $has_member || function_exists( 'is_buddypress' ) || function_exists( 'is_bbpress' ) ) {
+				return 'community';
+			}
+
+			// A large, categorised archive reads as a news site; the button then
+			// belongs on lists too, not only on single posts.
+			$counts     = wp_count_posts( 'post' );
+			$published  = isset( $counts->publish ) ? (int) $counts->publish : 0;
+			$categories = wp_count_terms( array( 'taxonomy' => 'category', 'hide_empty' => true ) );
+			$categories = is_wp_error( $categories ) ? 0 : (int) $categories;
+
+			if ( $published >= 30 && $categories >= 5 ) {
+				return 'magazine';
+			}
+
+			return 'blog';
 		}
 
 		/**
@@ -252,7 +433,21 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			$show_likers = isset( $_POST['show_likers'] ) ? sanitize_key( wp_unslash( $_POST['show_likers'] ) ) : 'no';
 			$show_likers = 'yes' === $show_likers;
 
-			self::persist_choices( $surfaces, $who_can_vote, $unlike_rule, $show_likers );
+			$template = isset( $_POST['template'] ) ? sanitize_text_field( wp_unslash( $_POST['template'] ) ) : '';
+			if ( ! in_array( $template, self::selectable_templates(), true ) ) {
+				$template = '';
+			}
+
+			$template_overrides = array();
+			foreach ( array( 'comment' => 'comments_group', 'buddypress' => 'buddypress_group', 'bbpress' => 'bbpress_group' ) as $surface => $group_key ) {
+				$field = 'template_' . $surface;
+				$value = isset( $_POST[ $field ] ) ? sanitize_text_field( wp_unslash( $_POST[ $field ] ) ) : '';
+				if ( '' !== $value && in_array( $value, self::selectable_templates(), true ) && in_array( $surface, $surfaces, true ) ) {
+					$template_overrides[ $group_key ] = $value;
+				}
+			}
+
+			self::persist_choices( $surfaces, $who_can_vote, $unlike_rule, $show_likers, $template, $template_overrides );
 			self::clear_pending();
 
 			wp_send_json_success();
@@ -282,7 +477,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			wp_send_json_success();
 		}
 
-		protected static function persist_choices( $surfaces, $who_can_vote, $unlike_rule, $show_likers ) {
+		protected static function persist_choices( $surfaces, $who_can_vote, $unlike_rule, $show_likers, $template = '', $template_overrides = array() ) {
 			$settings = get_option( 'wp_ulike_settings', array() );
 
 			if ( ! is_array( $settings ) ) {
@@ -296,7 +491,8 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			$wants_comments = in_array( 'comment', $surfaces, true );
 			$wants_bp       = in_array( 'buddypress', $surfaces, true ) && function_exists( 'is_buddypress' );
 			$wants_bb       = in_array( 'bbpress', $surfaces, true ) && function_exists( 'is_bbpress' );
-			$wants_content  = $wants_posts || $wants_home || $wants_pages || $wants_product;
+			$wants_archive  = in_array( 'archive', $surfaces, true );
+			$wants_content  = $wants_posts || $wants_home || $wants_pages || $wants_product || $wants_archive;
 
 			$show_on = array();
 			if ( $wants_posts || $wants_pages || $wants_product ) {
@@ -305,9 +501,15 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			if ( $wants_home ) {
 				$show_on[] = 'home';
 			}
+			if ( $wants_archive ) {
+				$show_on = array_merge( $show_on, array( 'archive', 'category', 'tag', 'author' ) );
+			}
+			if ( $wants_product ) {
+				$show_on[] = 'wc_grid';
+			}
 
 			$post_types = array();
-			if ( $wants_posts || $wants_home ) {
+			if ( $wants_posts || $wants_home || $wants_archive ) {
 				$post_types[] = 'post';
 			}
 			if ( $wants_pages ) {
@@ -325,6 +527,11 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 					? wp_ulike_setting_repo::convertShowOnToHideFilters( $show_on )
 					: array();
 				$posts['auto_display_filter_post_types'] = $post_types;
+
+				// Lists are the top "it did not show up" complaint. Many themes
+				// print excerpts there, which skip the_content, so a list choice
+				// has to cover them too or the button silently never appears.
+				$posts['auto_display_on_excerpts'] = $wants_home || $wants_archive;
 			}
 
 			$settings['posts_group'] = self::apply_vote_rules( $posts, $who_can_vote, $unlike_rule, $show_likers && $wants_content );
@@ -351,12 +558,25 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				$settings['bbpress_group']      = self::apply_vote_rules( $bbpress, $who_can_vote, $unlike_rule, $show_likers && $wants_bb );
 			}
 
+			// A big animated heart under every comment makes a thread busy, so
+			// comments quietly get the light button unless the person chose one.
+			if ( empty( $template_overrides['comments_group'] ) && in_array( $template, array( 'wpulike-animated-heart', 'wpulike-robeen' ), true ) && in_array( 'wpulike-default', self::selectable_templates(), true ) ) {
+				$template_overrides['comments_group'] = 'wpulike-default';
+			}
+
+			foreach ( array( 'posts_group', 'comments_group', 'buddypress_group', 'bbpress_group' ) as $group_key ) {
+				$group_template = isset( $template_overrides[ $group_key ] ) ? $template_overrides[ $group_key ] : $template;
+				if ( '' !== $group_template && isset( $settings[ $group_key ] ) ) {
+					$settings[ $group_key ]['template'] = $group_template;
+				}
+			}
+
 			update_option( 'wp_ulike_settings', $settings, 'no' );
 			do_action( 'wp_ulike_settings_saved', $settings );
 		}
 
 		protected static function allowed_surfaces() {
-			$allowed = array( 'post', 'home', 'page', 'comment' );
+			$allowed = array( 'post', 'home', 'archive', 'page', 'comment' );
 
 			if ( function_exists( 'is_buddypress' ) ) {
 				$allowed[] = 'buddypress';
@@ -373,6 +593,34 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			return $allowed;
 		}
 
+		/**
+		 * Template ids the wizard may apply: everything the picker shows unlocked.
+		 *
+		 * @return string[]
+		 */
+		public static function selectable_templates() {
+			if ( ! function_exists( 'wp_ulike_generate_templates_list' ) ) {
+				return array();
+			}
+
+			// Only the free styles. A fresh install should not meet a wall of
+			// Pro previews, and Pro styles stay one click away in Settings.
+			$free = (array) apply_filters(
+				'wp_ulike_setup_wizard_templates',
+				array( 'wpulike-default', 'wpulike-heart', 'wpulike-robeen', 'wpulike-animated-heart' )
+			);
+
+			$list = (array) wp_ulike_generate_templates_list();
+			$ids  = array();
+			foreach ( $free as $id ) {
+				if ( isset( $list[ $id ] ) && empty( $list[ $id ]['is_locked'] ) ) {
+					$ids[] = (string) $id;
+				}
+			}
+
+			return $ids;
+		}
+
 		protected static function group( $settings, $key ) {
 			return isset( $settings[ $key ] ) && is_array( $settings[ $key ] ) ? $settings[ $key ] : array();
 		}
@@ -383,6 +631,26 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			$group['enable_likers_box']           = (bool) $show_likers;
 
 			return self::maybe_set_guest_display( $group, $who_can_vote );
+		}
+
+		/**
+		 * A real page to try the button on: the newest public post, else the homepage.
+		 *
+		 * @return string
+		 */
+		protected static function preview_url() {
+			$posts = get_posts(
+				array(
+					'numberposts'      => 1,
+					'post_type'        => 'post',
+					'post_status'      => 'publish',
+					'has_password'     => false,
+					'suppress_filters' => true,
+					'fields'           => 'ids',
+				)
+			);
+
+			return $posts ? (string) get_permalink( $posts[0] ) : home_url( '/' );
 		}
 
 		protected static function settings_url() {

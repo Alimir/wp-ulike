@@ -863,3 +863,89 @@ if ( ! function_exists( 'wp_ulike_declare_wc_feature_compatibility' ) ) {
 	}
 	add_action( 'before_woocommerce_init', 'wp_ulike_declare_wc_feature_compatibility' );
 }
+
+/**
+ * WooCommerce Shop Grids: "WooCommerce Shop Grids" in Settings > Content Types >
+ * Show Buttons On puts a like button under each product in shop, category and
+ * tag grids. A single product page keeps following Singular and Post Types.
+ */
+if ( ! function_exists( 'wp_ulike_wc_grid_button' ) ) {
+	/**
+	 * Button HTML for the product in the loop, or an empty string.
+	 *
+	 * @param int $product_id Product ID.
+	 * @return string
+	 */
+	function wp_ulike_wc_grid_button( $product_id ) {
+		static $placed = array();
+
+		$product_id = (int) $product_id;
+
+		if ( $product_id < 1 || ! class_exists( 'WooCommerce' ) || ! class_exists( 'WpUlikeInit' ) || ! WpUlikeInit::is_frontend() || is_feed() || is_embed() ) {
+			return '';
+		}
+
+		if ( 'product' !== get_post_type( $product_id ) ) {
+			return '';
+		}
+
+		// Pro Display Automation turns the free button off through this switch
+		// when one of its rules replaces it, so the two never show together.
+		if ( ! wp_ulike_setting_repo::isAutoDisplayOn( 'post' ) || ! wp_ulike_setting_repo::isAutoDisplayOnWooGrids() ) {
+			return '';
+		}
+
+		// Block grids render once per block, so a product in two grids gets a
+		// button in each. The classic hook can fire twice for one card.
+		if ( 'render_block' !== current_filter() ) {
+			$key = $product_id . '|' . current_filter();
+			if ( isset( $placed[ $key ] ) ) {
+				return '';
+			}
+			$placed[ $key ] = true;
+		}
+
+		return (string) wp_ulike( 'put', array( 'id' => $product_id ) );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_wc_grid_classic' ) ) {
+	/**
+	 * Classic themes: after each product card.
+	 *
+	 * @return void
+	 */
+	function wp_ulike_wc_grid_classic() {
+		echo wp_ulike_wc_grid_button( get_the_ID() ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Button markup is escaped by wp_ulike().
+	}
+	add_action( 'woocommerce_after_shop_loop_item', 'wp_ulike_wc_grid_classic', 15 );
+}
+
+if ( ! function_exists( 'wp_ulike_wc_grid_block' ) ) {
+	/**
+	 * Block themes: after the price block of each product in a grid.
+	 *
+	 * @param string $content Rendered block HTML.
+	 * @param array  $block   Parsed block.
+	 * @return string
+	 */
+	function wp_ulike_wc_grid_block( $content, $block ) {
+		if ( ! is_array( $block ) || empty( $block['blockName'] ) || 'woocommerce/product-price' !== $block['blockName'] ) {
+			return $content;
+		}
+
+		$product_id = (int) get_the_ID();
+
+		// The product's own page is handled by Singular, not here.
+		if ( function_exists( 'is_product' ) && is_product() && $product_id === (int) get_queried_object_id() ) {
+			return $content;
+		}
+
+		if ( wp_ulike_markup_has_non_gallery_button( $content ) ) {
+			return $content;
+		}
+
+		return $content . wp_ulike_wc_grid_button( $product_id );
+	}
+	add_filter( 'render_block', 'wp_ulike_wc_grid_block', 20, 2 );
+}

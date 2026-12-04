@@ -266,6 +266,12 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Admin' ) ) {
 			if ( ! self::should_show_notice() ) {
 				return;
 			}
+
+			// Only where it is useful: the Dashboard and other busy screens stay quiet.
+			$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+			if ( ! $screen || ( 'plugins' !== $screen->id && false === strpos( (string) $screen->id, 'wp-ulike' ) ) || false !== strpos( (string) $screen->id, 'wp-ulike-about' ) ) {
+				return;
+			}
 			?>
 			<div class="notice notice-info is-dismissible" data-wp-ulike-pulse-notice>
 				<p>

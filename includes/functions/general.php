@@ -536,6 +536,7 @@ if( ! function_exists( 'wp_ulike_get_scheduled_hooks' ) ){
 			'wp_ulike_refresh_cloudflare_ips',
 			'wp_ulike_hub_refresh_facts',
 			'wp_ulike_hub_refresh_news',
+			'wp_ulike_weekly_summary',
 		);
 	}
 }

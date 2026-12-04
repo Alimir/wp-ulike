@@ -6,7 +6,7 @@ Tags: like button, like, voting, engagement, popular posts
 Requires PHP: 7.3.0
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 5.2.7
+Stable tag: 5.2.8
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -183,7 +183,15 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 **Support chat (HelpWich).** WP ULike's admin pages show a chat button. Nothing loads until you click it; after that, the HelpWich chat widget loads on WP ULike admin pages for your account and receives only what you type or send in the chat. It never loads on the front end or for visitors. [Terms of service](https://helpwich.com/terms) | [Privacy policy](https://helpwich.com/privacy)
 
+**AI provider you connect in WordPress (optional).** Only if you turn on both the weekly email summary and "Write It With AI", WP ULike sends last week's like totals and the titles of your public posts to the AI provider you connected under Settings > Connectors, to write the opening sentence of the email. No visitor details are sent, and nothing is sent while the option is off.
+
 == Changelog ==
+
+= 5.2.8 =
+* Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.
+* Added: Optional weekly email summary of likes and top posts, with an optional AI-written opening line. Off by default.
+* Improved: A simpler Overview that opens first, with quick actions and an optional Ask AI box (needs an AI provider connected in WordPress).
+* Improved: The deactivation survey and storage notice are cleaner.
 
 = 5.2.7 =
 * Security: Hardened public lists, voting, and guest address detection. Thanks to Patchstack for the responsible report.

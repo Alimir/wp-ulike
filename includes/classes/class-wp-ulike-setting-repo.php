@@ -537,6 +537,20 @@ class wp_ulike_setting_repo {
 	}
 
 	/**
+	 * Marker inside the stored Show Buttons On list: product grids in WooCommerce.
+	 */
+	const WC_GRID_KEY = 'wc_grid';
+
+	/**
+	 * Whether shop, category and tag product grids get a button.
+	 *
+	 * @return bool
+	 */
+	public static function isAutoDisplayOnWooGrids(){
+		return in_array( self::WC_GRID_KEY, (array) self::getPostAutoDisplayFilters(), true );
+	}
+
+	/**
 	 * Context keys used by is_wp_ulike() / auto_display_filter.
 	 *
 	 * @return string[]
@@ -620,8 +634,16 @@ class wp_ulike_setting_repo {
 	 */
 	public static function convertShowOnToHideFilters( $show_on ){
 		$show_on = array_map( 'strval', (array) $show_on );
+		$hide    = array_values( array_diff( self::getAutoDisplayContextKeys(), $show_on ) );
 
-		return array_values( array_diff( self::getAutoDisplayContextKeys(), $show_on ) );
+		// WooCommerce grids are opt-in, so they are stored as a positive marker.
+		// Absent (every site saved before this existed) means off, and
+		// is_wp_ulike() ignores the marker because it is not a page context.
+		if ( in_array( self::WC_GRID_KEY, $show_on, true ) ) {
+			$hide[] = self::WC_GRID_KEY;
+		}
+
+		return $hide;
 	}
 
 	/**
@@ -631,9 +653,14 @@ class wp_ulike_setting_repo {
 	 * @return array
 	 */
 	public static function convertHideFiltersToShowOn( $hide ){
-		$hide = array_map( 'strval', (array) $hide );
+		$hide    = array_map( 'strval', (array) $hide );
+		$show_on = array_values( array_diff( self::getAutoDisplayContextKeys(), $hide ) );
 
-		return array_values( array_diff( self::getAutoDisplayContextKeys(), $hide ) );
+		if ( in_array( self::WC_GRID_KEY, $hide, true ) ) {
+			$show_on[] = self::WC_GRID_KEY;
+		}
+
+		return $show_on;
 	}
 
 	/**
