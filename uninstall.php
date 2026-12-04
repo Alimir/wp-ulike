@@ -173,6 +173,9 @@ class wp_ulike_uninstall {
 
 		delete_option( 'widget_wp_ulike' );
 
+		// The weekly email's scheduled event lives in the cron option, not under our prefix.
+		wp_clear_scheduled_hook( 'wp_ulike_weekly_summary' );
+
 		// Remove wp_ulike_* options (free, pulse, legacy, unknown), but keep Pro's
 		// license options intact -- consistent with delete_user_meta() below, so
 		// uninstalling Free doesn't silently de-license a co-installed Pro.
