@@ -113,6 +113,8 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 5. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
 
+6. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
+
 == Frequently Asked Questions ==
 
 = Do visitors need to register or login to like content? =
