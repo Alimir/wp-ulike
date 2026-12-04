@@ -201,6 +201,7 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.
 * Added: Optional weekly email summary of likes and top posts, with an optional AI-written opening line and weekly idea. Off by default.
 * Improved: A simpler Overview that opens first, with quick actions and an optional Ask AI chat that answers from your own numbers and setup (needs an AI provider connected in WordPress).
+* Fixed: Running the setup wizard again starts from your current settings, and closing it no longer saves anything.
 * Improved: The deactivation survey and storage notice are cleaner.
 
 = 5.2.7 =
