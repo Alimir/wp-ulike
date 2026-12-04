@@ -619,7 +619,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 
 		</div>
 
-		<aside class="wp-ulike-about__aside" aria-label="<?php esc_attr_e( 'Plan, status and help', 'wp-ulike' ); ?>">
+		<aside class="wp-ulike-about__aside">
 
 			<?php
 			// Announcements first; below them the Pro pitch (free, only when there are none) or the license (Pro).
