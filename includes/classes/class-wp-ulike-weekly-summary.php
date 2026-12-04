@@ -663,8 +663,9 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				$max  = max( 1, (int) $data['top'][0]['likes'] );
 				foreach ( array_values( $data['top'] ) as $i => $item ) {
 					$width = max( 6, (int) round( ( (int) $item['likes'] / $max ) * 100 ) );
+					// Rank, title and count are separate cells, so a long title wraps inside its own cell and the bar never outgrows the row.
 					$rows .= sprintf(
-						'<tr><td style="padding:10px 0;border-top:1px solid #dcdcde"><span style="color:#8c8f94;display:inline-block;width:22px">%4$d</span><a href="%1$s" style="color:#2271b1;text-decoration:none;font-weight:500">%2$s</a><div style="margin:6px 0 0 22px;height:4px;width:%5$d%%;background:#2271b1;border-radius:2px;opacity:.35"></div></td><td valign="top" style="padding:10px 0;border-top:1px solid #dcdcde;text-align:right;color:#1d2327;font-weight:600;white-space:nowrap">%3$s</td></tr>',
+						'<tr><td valign="top" width="28" style="padding:10px 0;border-top:1px solid #dcdcde;color:#8c8f94">%4$d</td><td valign="top" style="padding:10px 12px 10px 0;border-top:1px solid #dcdcde"><a href="%1$s" style="color:#2271b1;text-decoration:none;font-weight:500">%2$s</a><div style="margin:6px 0 0;height:4px;width:%5$d%%;background:#2271b1;border-radius:2px;opacity:.35"></div></td><td valign="top" style="padding:10px 0;border-top:1px solid #dcdcde;text-align:right;color:#1d2327;font-weight:600;white-space:nowrap">%3$s</td></tr>',
 						esc_url( $item['url'] ),
 						esc_html( $item['title'] ),
 						esc_html( number_format_i18n( $item['likes'] ) ),
