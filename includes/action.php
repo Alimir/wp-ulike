@@ -106,6 +106,9 @@ if ( ! class_exists( 'wp_ulike_register_action_hook' ) ) :
     private static function single_deactivate() {
       wp_ulike_deactivator::deactivate();
 
+      // The weekly email's event is created again on the next admin visit while it is on.
+      wp_clear_scheduled_hook( 'wp_ulike_weekly_summary' );
+
       // Fire action
       do_action( 'wp_ulike_deactivated' );
     }
