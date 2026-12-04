@@ -114,6 +114,7 @@ class wp_ulike_uninstall {
 			'wp_ulike_refresh_cloudflare_ips',
 			'wp_ulike_hub_refresh_facts',
 			'wp_ulike_hub_refresh_news',
+			'wp_ulike_weekly_summary',
 		);
 
 		foreach ( $hooks as $hook ) {

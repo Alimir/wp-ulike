@@ -877,7 +877,7 @@ if ( ! function_exists( 'wp_ulike_wc_grid_button' ) ) {
 	 * @return string
 	 */
 	function wp_ulike_wc_grid_button( $product_id ) {
-		static $placed = array();
+		static $last = '';
 
 		$product_id = (int) $product_id;
 
@@ -896,13 +896,15 @@ if ( ! function_exists( 'wp_ulike_wc_grid_button' ) ) {
 		}
 
 		// Block grids render once per block, so a product in two grids gets a
-		// button in each. The classic hook can fire twice for one card.
+		// button in each. The classic hook can fire twice in a row for one card:
+		// only that immediate repeat is skipped, so a product shown again in
+		// another loop (related, upsells) still gets its button.
 		if ( 'render_block' !== current_filter() ) {
 			$key = $product_id . '|' . current_filter();
-			if ( isset( $placed[ $key ] ) ) {
+			if ( $key === $last ) {
 				return '';
 			}
-			$placed[ $key ] = true;
+			$last = $key;
 		}
 
 		return (string) wp_ulike( 'put', array( 'id' => $product_id ) );
