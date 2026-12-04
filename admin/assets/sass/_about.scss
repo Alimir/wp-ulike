@@ -1329,8 +1329,44 @@ hr.wp-ulike-about-card__body + hr,
 		}
 	}
 
-	&.is-busy .wp-ulike-about-ask__answer {
-		opacity: 0.6;
+	// A conversation: the question on one side, the answer on the other, newest at the bottom.
+	.wp-ulike-about-ask__thread {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		max-height: 340px;
+		margin-bottom: 12px;
+		overflow-y: auto;
+		scroll-behavior: smooth;
+
+		.wp-ulike-about-ask__answer {
+			margin-top: 0;
+		}
+	}
+
+	.wp-ulike-about-ask__thread[hidden],
+	.wp-ulike-about-ask__tools[hidden] {
+		display: none;
+	}
+
+	.wp-ulike-about-ask__msg--user {
+		align-self: flex-end;
+		max-width: 80%;
+		padding: 7px 12px;
+		font-size: 13px;
+		line-height: 1.5;
+		color: #fff;
+		background: var(--wpu-accent);
+		border-radius: 12px 12px 2px;
+		overflow-wrap: anywhere;
+	}
+
+	.wp-ulike-about-ask__tools {
+		margin: 6px 0 0;
+
+		.button-link {
+			font-size: 12px;
+		}
 	}
 }
 
