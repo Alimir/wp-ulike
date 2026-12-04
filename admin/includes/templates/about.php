@@ -140,9 +140,11 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				$digest = get_transient( 'wp_ulike_overview_digest' );
 				// A kept copy is dropped when Pro was switched on or off since, so its extras never linger or go missing.
 				if ( ! is_array( $digest ) || ( ! empty( $digest['enriched'] ) ) !== (bool) has_filter( 'wp_ulike_weekly_summary_data' ) ) {
-					$digest = WP_Ulike_Weekly_Summary::collect();
+					$digest_started     = microtime( true );
+					$digest             = WP_Ulike_Weekly_Summary::collect();
 					$digest['enriched'] = (bool) has_filter( 'wp_ulike_weekly_summary_data' );
-					set_transient( 'wp_ulike_overview_digest', $digest, 30 * MINUTE_IN_SECONDS );
+					// A slow database is asked less often: keep the result for hours instead of minutes.
+					set_transient( 'wp_ulike_overview_digest', $digest, ( microtime( true ) - $digest_started ) > 2 ? 6 * HOUR_IN_SECONDS : 30 * MINUTE_IN_SECONDS );
 				}
 			}
 			$can_ask      = class_exists( 'WP_Ulike_Assistant' ) && WP_Ulike_Assistant::available();
@@ -221,7 +223,16 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 							</p>
 						<?php endif; ?>
 						<?php if ( $tiles ) : ?>
-							<div class="wp-ulike-ov__tiles">
+							<?php
+							// As many equal columns as there are small tiles, so a missing metric never leaves an empty gap.
+							$small_tiles = 0;
+							foreach ( $tiles as $tile_row ) {
+								if ( ! isset( $tile_row['pct'] ) ) {
+									++$small_tiles;
+								}
+							}
+							?>
+							<div class="wp-ulike-ov__tiles" style="--wpu-cols: <?php echo (int) max( 1, min( 4, $small_tiles ) ); ?>">
 								<?php foreach ( $tiles as $tile ) : ?>
 									<div class="wp-ulike-ov__tile<?php echo isset( $tile['pct'] ) ? ' wp-ulike-ov__tile--ring' : ''; ?>"<?php echo ! empty( $tile['hint'] ) ? ' title="' . esc_attr( $tile['hint'] ) . '"' : ''; ?>>
 										<?php if ( isset( $tile['pct'] ) ) : ?>

@@ -1264,9 +1264,13 @@ hr.wp-ulike-about-card__body + hr,
 
 	&__tiles {
 		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+		grid-template-columns: repeat(var(--wpu-cols, 3), minmax(0, 1fr));
 		gap: 8px;
 		margin-top: 14px;
+
+		@media (max-width: 600px) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	&__tile {

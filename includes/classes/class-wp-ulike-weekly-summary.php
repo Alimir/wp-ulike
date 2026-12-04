@@ -292,7 +292,20 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			$started = microtime( true );
 			// Likes people left and kept. The ledger also holds removed likes, dislikes, emoji and star ratings:
 			// counting every row would call all of those "likes" and disagree with the list of posts below.
-			$types      = array( 'post', 'comment', 'activity', 'topic' );
+			// Only the kinds this site can actually have: every extra kind is more queries on a big table.
+			$types = array( 'post', 'comment' );
+			if ( function_exists( 'bp_is_active' ) ) {
+				$types[] = 'activity';
+			}
+			if ( function_exists( 'bbpress' ) ) {
+				$types[] = 'topic';
+			}
+			/**
+			 * Kinds of content counted in the weekly summary.
+			 *
+			 * @param string[] $types Item types.
+			 */
+			$types      = (array) apply_filters( 'wp_ulike_weekly_summary_types', $types );
 			$count_type = static function ( $item_type, $period ) {
 				return class_exists( 'WP_Ulike_Pulse_Query' ) ? (int) WP_Ulike_Pulse_Query::count_status_for_type( $item_type, 'like', $period ) : 0;
 			};
@@ -322,51 +335,83 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				);
 			};
 
-			// Where the likes went: posts, comments, BuddyPress activities, bbPress topics.
-			$last_week = array(
-				'start' => $last_from->format( 'Y-m-d' ),
-				'end'   => $last_to->format( 'Y-m-d' ),
-			);
-			$by_type   = array();
-			foreach ( $types as $item_type ) {
-				$amount = $count_type( $item_type, $last_week );
-				if ( $amount > 0 ) {
-					$by_type[ $item_type ] = $amount;
-				}
-			}
-
-			$likes    = array_sum( $by_type );
-			$previous = $range( $prev_from, $prev_to );
-			$top      = array();
-			$busiest  = null;
-			$daily    = array();
-
-			// One small count per day for the chart and the busiest day: skipped when the week was empty or the database is already slow.
-			if ( $likes > 0 && ( microtime( true ) - $started ) < 1.0 ) {
-				for ( $i = 0; $i < 7; $i++ ) {
-					if ( ( microtime( true ) - $started ) > 2.0 ) {
-						$busiest = null;
-						$daily   = array();
+			// A finished week never changes, so it is worked out once and kept: later visits only count the week in progress.
+			$week_key = 'wp_ulike_week_' . $last_from->format( 'Ymd' ) . '_' . md5( implode( ',', $types ) );
+			$week     = get_transient( $week_key );
+			if ( is_array( $week ) && isset( $week['likes'], $week['previous'], $week['by_type'], $week['daily'], $week['top'] ) ) {
+				$likes    = (int) $week['likes'];
+				$previous = (int) $week['previous'];
+				$by_type  = (array) $week['by_type'];
+				$daily    = (array) $week['daily'];
+				$busiest  = isset( $week['busiest'] ) ? $week['busiest'] : null;
+				$top      = (array) $week['top'];
+			} else {
+				// Where the likes went: posts, comments, BuddyPress activities, bbPress topics.
+				$last_week = array(
+					'start' => $last_from->format( 'Y-m-d' ),
+					'end'   => $last_to->format( 'Y-m-d' ),
+				);
+				$by_type   = array();
+				foreach ( $types as $item_type ) {
+					// A database this slow gets no more questions than it must answer: what is counted so far is shown.
+					if ( ( microtime( true ) - $started ) > 4.0 ) {
 						break;
 					}
-					$day     = $last_from->modify( "+{$i} days" );
-					$total   = $range( $day, $day );
-					$daily[] = array(
-						'label' => wp_date( 'D', $day->getTimestamp() ),
-						'full'  => wp_date( 'l', $day->getTimestamp() ),
-						'likes' => $total,
-					);
-					if ( $likes >= 7 && $total > 0 && ( ! $busiest || $total > $busiest['likes'] ) ) {
-						$busiest = array(
-							'label' => wp_date( 'l', $day->getTimestamp() ),
-							'likes' => $total,
-						);
+					$amount = $count_type( $item_type, $last_week );
+					if ( $amount > 0 ) {
+						$by_type[ $item_type ] = $amount;
 					}
 				}
-			}
 
-			if ( $likes > 0 && function_exists( 'wp_ulike_get_most_liked_posts' ) ) {
-				$top = self::top_posts( 'last_week', 5 );
+				$likes    = array_sum( $by_type );
+				$previous = ( microtime( true ) - $started ) < 3.0 ? $range( $prev_from, $prev_to ) : 0;
+				$top      = array();
+				$busiest  = null;
+				$daily    = array();
+
+				// One small count per day for the chart and the busiest day: skipped when the week was empty or the database is already slow.
+				if ( $likes > 0 && ( microtime( true ) - $started ) < 1.5 ) {
+					for ( $i = 0; $i < 7; $i++ ) {
+						if ( ( microtime( true ) - $started ) > 3.0 ) {
+							$busiest = null;
+							$daily   = array();
+							break;
+						}
+						$day     = $last_from->modify( "+{$i} days" );
+						$total   = $range( $day, $day );
+						$daily[] = array(
+							'label' => wp_date( 'D', $day->getTimestamp() ),
+							'full'  => wp_date( 'l', $day->getTimestamp() ),
+							'likes' => $total,
+						);
+						if ( $likes >= 7 && $total > 0 && ( ! $busiest || $total > $busiest['likes'] ) ) {
+							$busiest = array(
+								'label' => wp_date( 'l', $day->getTimestamp() ),
+								'likes' => $total,
+							);
+						}
+					}
+				}
+
+				if ( $likes > 0 && ( microtime( true ) - $started ) < 4.0 && function_exists( 'wp_ulike_get_most_liked_posts' ) ) {
+					$top = self::top_posts( 'last_week', 5 );
+				}
+
+				// Keep it only when it is complete, so a hurried first look is never remembered.
+				if ( ( microtime( true ) - $started ) < 4.0 && ( 0 === $likes || 7 === count( $daily ) ) ) {
+					set_transient(
+						$week_key,
+						array(
+							'likes'    => $likes,
+							'previous' => $previous,
+							'by_type'  => $by_type,
+							'daily'    => $daily,
+							'busiest'  => $busiest,
+							'top'      => $top,
+						),
+						8 * DAY_IN_SECONDS
+					);
+				}
 			}
 
 			// The week in progress, judged fairly: only against the same days of last week, never against a whole one.
