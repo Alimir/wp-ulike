@@ -192,10 +192,10 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 									<input type="text" id="wp-ulike-ask-q" maxlength="200" placeholder="<?php esc_attr_e( 'Or ask your own question…', 'wp-ulike' ); ?>" />
 									<button type="submit" class="button button-primary"><?php esc_html_e( 'Ask', 'wp-ulike' ); ?></button>
 								</form>
-								<p class="wp-ulike-ov__hint wp-ulike-about-ask__tools" hidden><button type="button" class="button-link" data-clear><?php esc_html_e( 'Clear conversation', 'wp-ulike' ); ?></button></p>
+								<p class="wp-ulike-ov__hint wp-ulike-about-ask__tools" hidden><?php esc_html_e( 'Saved in this browser', 'wp-ulike' ); ?> &middot; <button type="button" class="button-link" data-clear><?php esc_html_e( 'Clear conversation', 'wp-ulike' ); ?></button></p>
 								<form class="wp-ulike-about-ask__form wp-ulike-about-ask__model" hidden>
 									<label for="wp-ulike-ask-model"><?php esc_html_e( 'Try another model', 'wp-ulike' ); ?></label>
-									<input type="text" id="wp-ulike-ask-model" maxlength="100" autocomplete="off" list="wp-ulike-ask-models" /><datalist id="wp-ulike-ask-models"></datalist>
+									<select id="wp-ulike-ask-model-pick" aria-label="<?php esc_attr_e( 'Try another model', 'wp-ulike' ); ?>" hidden></select><input type="text" id="wp-ulike-ask-model" maxlength="100" autocomplete="off" />
 									<button type="submit" class="button"><?php esc_html_e( 'Save and retry', 'wp-ulike' ); ?></button>
 								</form>
 								<p class="wp-ulike-ov__hint"><?php esc_html_e( 'Powered by the AI provider you connected in WordPress. Only totals, public post titles and your setup choices are shared.', 'wp-ulike' ); ?></p>
@@ -227,6 +227,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						tools = box.querySelector( '.wp-ulike-about-ask__tools' ),
 						input = box.querySelector( 'input[type="text"]' ),
 						modelForm = box.querySelector( '.wp-ulike-about-ask__model' ),
+						modelInput = modelForm.querySelector( 'input' ),
+						modelPick = modelForm.querySelector( 'select' ),
 						current = box.querySelector( '.wp-ulike-about-ask__current' ),
 						out = null,
 						last = [ '', '', '' ],
@@ -256,7 +258,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					function addBot( text ) { return addMessage( 'wp-ulike-about-ask__answer', text ); }
 
 					// An agent at work: real stages, one after the other, then the answer written out word by word.
-					var steps = <?php echo wp_json_encode( array( __( 'Reading your numbers…', 'wp-ulike' ), __( 'Asking your AI provider…', 'wp-ulike' ), __( 'Writing your answer…', 'wp-ulike' ) ) ); ?>,
+					var steps = <?php echo WP_Ulike_Overview::js( array( __( 'Reading your numbers…', 'wp-ulike' ), __( 'Asking your AI provider…', 'wp-ulike' ), __( 'Writing your answer…', 'wp-ulike' ) ) ); ?>,
 						calm = window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches,
 						timers = [];
 					function clearTimers() { timers.forEach( clearTimeout ); timers = []; }
@@ -265,7 +267,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						out.classList.add( 'is-thinking' );
 						out.textContent = '';
 						var line = document.createElement( 'span' ), dots = document.createElement( 'span' ), i = 0;
-						line.className = 'wp-ulike-about-ask__step';
+						// Only the dots are shown; the stage is announced to screen readers.
+						line.className = 'screen-reader-text';
 						dots.className = 'wp-ulike-about-ask__dots';
 						dots.setAttribute( 'aria-hidden', 'true' );
 						dots.innerHTML = '<i></i><i></i><i></i>';
@@ -302,25 +305,56 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						timers.push( setTimeout( toBottom, words.length * step + 400 ) );
 					}
 
-					var modelsLoaded = false;
-					// Suggestions come from the connected providers; asked once, only when the field shows.
+					var modelsLoaded = false, otherLabel = <?php echo WP_Ulike_Overview::js( __( 'Other…', 'wp-ulike' ) ); ?>;
+					// The chosen model: from the list when there is one, typed otherwise.
+					function modelValue() {
+						return ! modelPick.hidden && '__other' !== modelPick.value ? modelPick.value : modelInput.value.trim();
+					}
+					function syncPick() {
+						if ( modelPick.hidden ) { return; }
+						var known = Array.prototype.some.call( modelPick.options, function ( o ) { return o.value === modelInput.value; } );
+						modelPick.value = known ? modelInput.value : ( modelInput.value ? '__other' : '' );
+						modelInput.hidden = '__other' !== modelPick.value;
+					}
+					// The list comes from the connected providers; asked once. With no list, a text field stays.
 					function loadModels() {
-						if ( modelsLoaded ) { return; }
+						if ( modelsLoaded ) { syncPick(); return; }
 						modelsLoaded = true;
-						var q = new URLSearchParams( { action: <?php echo wp_json_encode( WP_Ulike_Assistant::ACTION . '_models' ); ?>, nonce: box.dataset.nonce } );
+						var q = new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( WP_Ulike_Assistant::ACTION . '_models' ); ?>, nonce: box.dataset.nonce } );
 						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: q } )
 							.then( function ( r ) { return r.json(); } )
 							.then( function ( r ) {
-								var list = document.getElementById( 'wp-ulike-ask-models' );
-								( r && r.data ? r.data : [] ).forEach( function ( m ) {
+								var models = r && r.data && r.data.length ? r.data : [];
+								if ( ! models.length ) { return; }
+								var groups = {}, first = document.createElement( 'option' );
+								first.value = '';
+								first.textContent = '—';
+								first.disabled = true;
+								modelPick.appendChild( first );
+								models.forEach( function ( m ) {
+									if ( ! groups[ m.provider ] ) {
+										groups[ m.provider ] = document.createElement( 'optgroup' );
+										groups[ m.provider ].label = m.provider;
+										modelPick.appendChild( groups[ m.provider ] );
+									}
 									var o = document.createElement( 'option' );
 									o.value = m.id;
-									o.label = m.provider;
-									list.appendChild( o );
+									o.textContent = m.id;
+									groups[ m.provider ].appendChild( o );
 								} );
+								var other = document.createElement( 'option' );
+								other.value = '__other';
+								other.textContent = otherLabel;
+								modelPick.appendChild( other );
+								modelPick.hidden = false;
+								syncPick();
 							} )
 							.catch( function () {} );
 					}
+					modelPick.addEventListener( 'change', function () {
+						modelInput.hidden = '__other' !== modelPick.value;
+						if ( ! modelInput.hidden ) { modelInput.focus(); }
+					} );
 
 					function ask( topic, question, label, retry ) {
 						if ( busy ) { return; }
@@ -336,7 +370,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						box.classList.add( 'is-busy' );
 						startThinking();
 						var body = new URLSearchParams( {
-							action: <?php echo wp_json_encode( WP_Ulike_Assistant::ACTION ); ?>,
+							action: <?php echo WP_Ulike_Overview::js( WP_Ulike_Assistant::ACTION ); ?>,
 							nonce: box.dataset.nonce,
 							topic: topic || '',
 							question: question || '',
@@ -355,12 +389,12 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 									toBottom();
 								}
 								if ( r && r.data && r.data.model_help ) {
-									modelForm.querySelector( 'input' ).value = r.data.model || '';
+									modelInput.value = r.data.model || '';
 									modelForm.hidden = false;
 									loadModels();
 								}
 							} )
-							.catch( function () { stopThinking(); out.textContent = <?php echo wp_json_encode( __( 'Something went wrong. Please try again.', 'wp-ulike' ) ); ?>; } )
+							.catch( function () { stopThinking(); out.textContent = <?php echo WP_Ulike_Overview::js( __( 'Something went wrong. Please try again.', 'wp-ulike' ) ); ?>; } )
 							.then( function () { busy = false; box.classList.remove( 'is-busy' ); } );
 					}
 
@@ -379,7 +413,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						}
 					} );
 					function saveModel( model, done ) {
-						var save = new URLSearchParams( { action: <?php echo wp_json_encode( WP_Ulike_Assistant::ACTION . '_model' ); ?>, nonce: box.dataset.nonce, model: model } );
+						var save = new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( WP_Ulike_Assistant::ACTION . '_model' ); ?>, nonce: box.dataset.nonce, model: model } );
 						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: save } )
 							.then( function ( r ) { return r.json(); } )
 							.then( function ( r ) {
@@ -392,14 +426,17 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					}
 					modelForm.addEventListener( 'submit', function ( e ) {
 						e.preventDefault();
-						saveModel( modelForm.querySelector( 'input' ).value.trim(), function () { ask( last[0], last[1], last[2], true ); } );
+						var model = modelValue();
+						if ( ! model && ! modelPick.hidden ) { return; }
+						saveModel( model, function () { ask( last[0], last[1], last[2], true ); } );
 					} );
 					current.addEventListener( 'click', function ( e ) {
 						if ( e.target.closest( '[data-model-edit]' ) ) {
-							modelForm.querySelector( 'input' ).value = current.querySelector( '.wp-ulike-about-ask__current-name' ).textContent;
+							modelInput.value = current.querySelector( '.wp-ulike-about-ask__current-name' ).textContent;
 							modelForm.hidden = false;
 							loadModels();
-							modelForm.querySelector( 'input' ).focus();
+							syncPick();
+							( modelPick.hidden ? modelInput : modelPick ).focus();
 						} else if ( e.target.closest( '[data-model-reset]' ) ) {
 							saveModel( '' );
 						}
@@ -665,18 +702,18 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					}
 					if ( ! input.dataset.key ) { return; }
 					input.disabled = true;
-					status.textContent = <?php echo wp_json_encode( __( 'Saving…', 'wp-ulike' ) ); ?>;
-					fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: <?php echo wp_json_encode( $quick_action ); ?>, nonce: box.dataset.nonce, key: input.dataset.key, on: input.checked ? '1' : '0' } ) } )
+					status.textContent = <?php echo WP_Ulike_Overview::js( __( 'Saving…', 'wp-ulike' ) ); ?>;
+					fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( $quick_action ); ?>, nonce: box.dataset.nonce, key: input.dataset.key, on: input.checked ? '1' : '0' } ) } )
 						.then( function ( r ) { return r.json(); } )
 						.then( function ( r ) {
 							if ( ! r.success ) { throw new Error(); }
-							status.textContent = <?php echo wp_json_encode( __( 'Saved', 'wp-ulike' ) ); ?>;
+							status.textContent = <?php echo WP_Ulike_Overview::js( __( 'Saved', 'wp-ulike' ) ); ?>;
 							var tag = input.closest( 'li' ).querySelector( '.wp-ulike-ov-quick__tag' );
 							if ( tag ) { tag.remove(); }
 						} )
 						.catch( function () {
 							input.checked = ! input.checked;
-							status.textContent = <?php echo wp_json_encode( __( 'Could not save. Please try again.', 'wp-ulike' ) ); ?>;
+							status.textContent = <?php echo WP_Ulike_Overview::js( __( 'Could not save. Please try again.', 'wp-ulike' ) ); ?>;
 						} )
 						.then( function () { input.disabled = false; setTimeout( function () { status.textContent = ''; }, 2500 ); } );
 				} );
@@ -689,7 +726,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					}
 					var gone = e.target.closest( '[data-dismiss]' );
 					if ( gone ) {
-						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: <?php echo wp_json_encode( $quick_action ); ?>, nonce: box.dataset.nonce, key: 'dismiss', id: gone.dataset.dismiss } ) } );
+						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( $quick_action ); ?>, nonce: box.dataset.nonce, key: 'dismiss', id: gone.dataset.dismiss } ) } );
 						var card = gone.closest( '.wp-ulike-ov-news__item, .wp-ulike-ov-pro' );
 						if ( card ) { card.remove(); }
 						var news = document.querySelector( '.wp-ulike-ov-news' );
@@ -1031,7 +1068,7 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					<a class="button button-secondary" href="<?php echo esc_url( $data['export_url'] ?? '#' ); ?>"><?php esc_html_e( 'Export', 'wp-ulike' ); ?></a>
 					<details class="wp-ulike-about-backup__import"<?php echo $import_open ? ' open' : ''; ?>>
 						<summary><?php esc_html_e( 'Import settings', 'wp-ulike' ); ?></summary>
-						<form class="wp-ulike-about-backup__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" onsubmit='return window.confirm(<?php echo wp_json_encode( $data['backup_import_confirm'] ?? __( 'Import will replace your current WP ULike settings and customizer values. Continue?', 'wp-ulike' ) ); ?>);'>
+						<form class="wp-ulike-about-backup__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" onsubmit='return window.confirm(<?php echo WP_Ulike_Overview::js( $data['backup_import_confirm'] ?? __( 'Import will replace your current WP ULike settings and customizer values. Continue?', 'wp-ulike' ) ); ?>);'>
 							<input type="hidden" name="action" value="wp_ulike_import_settings" />
 							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $data['import_nonce'] ?? '' ); ?>" />
 							<label class="wp-ulike-about-backup__label" for="wp-ulike-settings-file"><?php esc_html_e( 'JSON file', 'wp-ulike' ); ?></label>

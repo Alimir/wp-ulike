@@ -243,6 +243,16 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 		}
 
 		/**
+		 * JSON for an inline script. Tags and ampersands are escaped, so no text can close the script early.
+		 *
+		 * @param mixed $value Value.
+		 * @return string
+		 */
+		public static function js( $value ) {
+			return (string) wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP );
+		}
+
+		/**
 		 * View-model for the About admin template (free + Pro via filters).
 		 *
 		 * @return array
