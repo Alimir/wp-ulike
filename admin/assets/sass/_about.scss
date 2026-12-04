@@ -1173,7 +1173,7 @@ hr.wp-ulike-about-card__body + hr,
 		color: #1d2327;
 		background: #f0f3ff;
 		border-inline-start: 3px solid #3858e9;
-		border-radius: 3px;
+		border-radius: 2px;
 	}
 
 	&__hero {
@@ -1207,7 +1207,7 @@ hr.wp-ulike-about-card__body + hr,
 			color: #50575e;
 			background: #fff;
 			border: 1px solid #dcdcde;
-			border-radius: 999px;
+			border-radius: 2px;
 		}
 
 		strong {
@@ -1242,7 +1242,7 @@ hr.wp-ulike-about-card__body + hr,
 			height: calc((100% - 18px) * var(--wpu-h, 6) / 100);
 			min-height: 3px;
 			background: #c5cdf5;
-			border-radius: 3px 3px 1px 1px;
+			border-radius: 2px;
 		}
 
 		em {
@@ -1276,7 +1276,7 @@ hr.wp-ulike-about-card__body + hr,
 		padding: 10px 12px;
 		background: #fff;
 		border: 1px solid #e2e4e7;
-		border-radius: 6px;
+		border-radius: 2px;
 	}
 
 	&__tile--ring {
@@ -1363,7 +1363,7 @@ hr.wp-ulike-about-card__body + hr,
 			font-size: 13px;
 			background: #fff;
 			border: 1px solid #e2e4e7;
-			border-radius: 4px;
+			border-radius: 2px;
 			counter-increment: top;
 
 			// How much of the leader's count this post has: a quiet bar behind the row.

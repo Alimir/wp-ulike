@@ -371,7 +371,7 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 
 			// The week in progress, judged fairly: only against the same days of last week, never against a whole one.
 			$pace = null;
-			if ( count( $daily ) === 7 ) {
+			if ( count( $daily ) === 7 && ( microtime( true ) - $started ) < 2.5 ) {
 				$elapsed = $offset + 1;
 				$so_far  = $range( $this_mon, $today );
 				$base    = 0;

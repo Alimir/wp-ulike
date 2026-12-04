@@ -136,11 +136,13 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			// Hero: last week in one glance, then ask the AI. A digest, not a dashboard.
 			$digest       = array();
 			if ( class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
-				// Counting two weeks of likes is cheap but not free on big sites: keep it for a few minutes.
+				// Counting a few weeks of likes is not free on big sites: keep the result for half an hour, and only this page ever asks.
 				$digest = get_transient( 'wp_ulike_overview_digest' );
-				if ( ! is_array( $digest ) ) {
+				// A kept copy is dropped when Pro was switched on or off since, so its extras never linger or go missing.
+				if ( ! is_array( $digest ) || ( ! empty( $digest['enriched'] ) ) !== (bool) has_filter( 'wp_ulike_weekly_summary_data' ) ) {
 					$digest = WP_Ulike_Weekly_Summary::collect();
-					set_transient( 'wp_ulike_overview_digest', $digest, 10 * MINUTE_IN_SECONDS );
+					$digest['enriched'] = (bool) has_filter( 'wp_ulike_weekly_summary_data' );
+					set_transient( 'wp_ulike_overview_digest', $digest, 30 * MINUTE_IN_SECONDS );
 				}
 			}
 			$can_ask      = class_exists( 'WP_Ulike_Assistant' ) && WP_Ulike_Assistant::available();
