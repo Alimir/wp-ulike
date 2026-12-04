@@ -32,6 +32,10 @@ Pageviews tell you who showed up. Reactions tell you who cared. WP ULike ships a
 
 **Pro** (optional) adds who liked each post, deeper audience and content reports, and full WooCommerce store insights.
 
+= Ask AI about your own numbers =
+
+On WordPress 7.0 or newer, connect any AI provider under Settings > Connectors and Overview gains an **Ask AI** chat. Ask "How did last week go?", "What should I promote?" or "Where do I change this setting?" and get a short answer in your language, based on your real totals, top posts and setup. It keeps the conversation in your browser, lets you pick the model, and never changes anything on your site. With Pro, it also knows your views, countries, reactions and license. Everything is optional and off until you connect a provider.
+
 = Built for =
 
 **Bloggers & publishers:** See which content earns appreciation, not just traffic.
@@ -123,6 +127,9 @@ Yes. Compatible with major caching plugins (WP Rocket, W3 Total Cache, LiteSpeed
 = Will it slow down my site? =
 No. The like button loads minimal code on your pages, and vote responses are lightweight and optimized for speed. The frontend uses vanilla JavaScript with no jQuery. Statistics load in WordPress admin only and use smart caching as your site grows.
 
+= Does WP ULike use AI? =
+Only if you choose to. With an AI provider connected under Settings > Connectors in WordPress 7.0 or newer, Overview offers an Ask AI chat and the weekly email can have an AI-written opening line. Only totals, public post titles and setup choices are shared, never visitor details. Without a provider, nothing changes and nothing is sent.
+
 = Is WP ULike secure? =
 We follow WordPress security practices: nonces, hardened AJAX, optional IP anonymization. Found a security issue? Please report it privately through [wpulike.com/support](https://wpulike.com/support/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) rather than the public forum.
 
@@ -186,12 +193,14 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 **AI provider you connect in WordPress (optional).** Only if you turn on both the weekly email summary and "Write It With AI", WP ULike sends last week's like totals and the titles of your public posts to the AI provider you connected under Settings > Connectors, to write the opening sentence and one short idea for the week. No visitor details are sent, and nothing is sent while the option is off.
 
+**Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
+
 == Changelog ==
 
 = 5.2.8 =
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.
 * Added: Optional weekly email summary of likes and top posts, with an optional AI-written opening line and weekly idea. Off by default.
-* Improved: A simpler Overview that opens first, with quick actions and an optional Ask AI chat (needs an AI provider connected in WordPress).
+* Improved: A simpler Overview that opens first, with quick actions and an optional Ask AI chat that answers from your own numbers and setup (needs an AI provider connected in WordPress).
 * Improved: The deactivation survey and storage notice are cleaner.
 
 = 5.2.7 =
