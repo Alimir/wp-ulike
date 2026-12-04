@@ -18,6 +18,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 		const AJAX_SAVE          = 'wp_ulike_setup_wizard_save';
 		const AJAX_DISMISS       = 'wp_ulike_setup_wizard_dismiss';
 		const LAUNCH_ACTION      = 'wp_ulike_setup_wizard_launch';
+		const RERUN_KEY          = 'wp_ulike_setup_wizard_rerun';
 		const SCRIPT_HANDLE      = 'wp-ulike-setup-wizard';
 		const STYLE_HANDLE       = 'wp-ulike-setup-wizard';
 
@@ -72,6 +73,8 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			check_admin_referer( self::LAUNCH_ACTION );
 
 			update_option( self::OPTION_KEY, 'pending', false );
+			// Running it again starts from what the site uses now, not from the first-run defaults.
+			update_option( self::RERUN_KEY, '1', false );
 
 			wp_safe_redirect( admin_url( 'admin.php?page=wp-ulike-about' ) );
 			exit;
@@ -329,8 +332,75 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 		public static function initial_choices() {
 			$presets = self::presets();
 			$key     = self::default_preset();
+			$choices = isset( $presets[ $key ] ) ? $presets[ $key ] : array();
 
-			return isset( $presets[ $key ] ) ? $presets[ $key ] : array();
+			if ( self::is_rerun() ) {
+				$current = self::current_choices();
+				if ( ! empty( $current['surfaces'] ) ) {
+					$choices = array_merge( $choices, $current );
+				}
+			}
+
+			return $choices;
+		}
+
+		/**
+		 * Whether the wizard was opened again from Overview, on a site that already has settings.
+		 *
+		 * @return bool
+		 */
+		protected static function is_rerun() {
+			return '1' === (string) get_option( self::RERUN_KEY, '' );
+		}
+
+		/**
+		 * The answers that match the settings saved right now, so running the wizard again
+		 * and finishing it changes nothing unless the person changes an answer.
+		 *
+		 * @return array
+		 */
+		protected static function current_choices() {
+			$settings = get_option( 'wp_ulike_settings', array() );
+			$posts    = self::group( is_array( $settings ) ? $settings : array(), 'posts_group' );
+			$auto     = ! empty( $posts['enable_auto_display'] );
+			$show_on  = class_exists( 'wp_ulike_setting_repo' ) ? wp_ulike_setting_repo::convertHideFiltersToShowOn( isset( $posts['auto_display_filter'] ) ? $posts['auto_display_filter'] : array() ) : array( 'single' );
+			$types    = isset( $posts['auto_display_filter_post_types'] ) ? (array) $posts['auto_display_filter_post_types'] : array( 'post' );
+			$single   = in_array( 'single', $show_on, true );
+
+			$surfaces = array();
+			if ( $auto && $single && in_array( 'post', $types, true ) ) {
+				$surfaces[] = 'post';
+			}
+			if ( $auto && $single && in_array( 'page', $types, true ) ) {
+				$surfaces[] = 'page';
+			}
+			if ( $auto && $single && in_array( 'product', $types, true ) ) {
+				$surfaces[] = 'product';
+			}
+			if ( $auto && in_array( 'home', $show_on, true ) ) {
+				$surfaces[] = 'home';
+			}
+			if ( $auto && in_array( 'archive', $show_on, true ) ) {
+				$surfaces[] = 'archive';
+			}
+			foreach ( array( 'comment' => 'comments_group', 'buddypress' => 'buddypress_group', 'bbpress' => 'bbpress_group' ) as $surface => $group_key ) {
+				$group = self::group( is_array( $settings ) ? $settings : array(), $group_key );
+				if ( ! empty( $group['enable_auto_display'] ) ) {
+					$surfaces[] = $surface;
+				}
+			}
+
+			$who      = isset( $posts['enable_only_logged_in_users'] ) && 'logged_in' === $posts['enable_only_logged_in_users'] ? 'logged_in' : 'everyone';
+			$unlike   = isset( $posts['unlike_rule'] ) && in_array( $posts['unlike_rule'], array( 'allow', 'once', 'lock' ), true ) ? $posts['unlike_rule'] : 'allow';
+			$template = isset( $posts['template'] ) && in_array( $posts['template'], self::selectable_templates(), true ) ? $posts['template'] : '';
+
+			return array(
+				'surfaces'     => $surfaces,
+				'who_can_vote' => $who,
+				'unlike_rule'  => $unlike,
+				'show_likers'  => ! empty( $posts['enable_likers_box'] ) ? 'yes' : 'no',
+				'template'     => $template,
+			);
 		}
 
 		/**
@@ -345,6 +415,10 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				'magazine'  => __( 'We pre-selected options for a news site.', 'wp-ulike' ),
 			);
 			$key   = self::default_preset();
+
+			if ( self::is_rerun() ) {
+				return '';
+			}
 
 			return isset( $notes[ $key ] ) ? $notes[ $key ] : '';
 		}
@@ -687,6 +761,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 		 */
 		protected static function clear_pending() {
 			update_option( self::OPTION_KEY, 'done', false );
+			delete_option( self::RERUN_KEY );
 
 			$user_id = get_current_user_id();
 
