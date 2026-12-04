@@ -1221,6 +1221,98 @@ hr.wp-ulike-about-card__body + hr,
 		min-width: 200px;
 	}
 
+	// The agent at work: a spark that breathes, a light that travels along the top edge,
+	// a status line that shimmers, three dots, and an answer that appears word by word.
+	position: relative;
+
+	.wp-ulike-ov__spark {
+		margin-inline-end: 6px;
+		vertical-align: -2px;
+		color: var(--wpu-accent);
+	}
+
+	&.is-busy {
+		.wp-ulike-ov__spark {
+			animation: wpu-spark 1.4s ease-in-out infinite;
+		}
+
+		&::before {
+			content: '';
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline: 0;
+			height: 2px;
+			background: linear-gradient(90deg, transparent, var(--wpu-accent), transparent);
+			background-size: 40% 100%;
+			background-repeat: no-repeat;
+			animation: wpu-sweep 1.6s ease-in-out infinite;
+		}
+	}
+
+	.wp-ulike-about-ask__answer.is-thinking {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.wp-ulike-about-ask__step {
+		background: linear-gradient(90deg, #646970 30%, #1d2327 50%, #646970 70%);
+		background-size: 200% 100%;
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
+		animation: wpu-shimmer 1.8s linear infinite;
+	}
+
+	.wp-ulike-about-ask__dots {
+		display: inline-flex;
+		gap: 3px;
+
+		i {
+			width: 4px;
+			height: 4px;
+			border-radius: 50%;
+			background: var(--wpu-accent);
+			animation: wpu-dot 1.1s ease-in-out infinite;
+
+			&:nth-child(2) { animation-delay: 0.15s; }
+			&:nth-child(3) { animation-delay: 0.3s; }
+		}
+	}
+
+	.wp-ulike-about-ask__w {
+		opacity: 0;
+		animation: wpu-word 0.35s ease-out forwards;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.wp-ulike-ov__spark,
+		.wp-ulike-about-ask__step,
+		.wp-ulike-about-ask__dots i,
+		.wp-ulike-about-ask__w,
+		&.is-busy::before {
+			animation: none;
+		}
+
+		.wp-ulike-about-ask__step {
+			color: #646970;
+			background: none;
+		}
+
+		.wp-ulike-about-ask__w {
+			opacity: 1;
+		}
+	}
+
+	.wp-ulike-about-ask__current[hidden] {
+		display: none;
+	}
+
+	.wp-ulike-about-ask__current .button-link {
+		margin-inline-start: 8px;
+		font-size: 12px;
+	}
+
 	.wp-ulike-about-ask__model[hidden] {
 		display: none;
 	}
@@ -2038,4 +2130,29 @@ hr.wp-ulike-about-card__body + hr,
 .wp-ulike-ov-pro__close {
 	top: 10px;
 	inset-inline-end: 10px;
+}
+
+@keyframes wpu-spark {
+	0%, 100% { opacity: 0.45; transform: scale(0.85) rotate(0deg); }
+	50% { opacity: 1; transform: scale(1.15) rotate(45deg); }
+}
+
+@keyframes wpu-sweep {
+	0% { background-position: -60% 0; }
+	100% { background-position: 160% 0; }
+}
+
+@keyframes wpu-shimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+@keyframes wpu-dot {
+	0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+	40% { opacity: 1; transform: translateY(-3px); }
+}
+
+@keyframes wpu-word {
+	from { opacity: 0; transform: translateY(3px); }
+	to { opacity: 1; transform: none; }
 }

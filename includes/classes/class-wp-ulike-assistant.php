@@ -21,6 +21,7 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 		public static function init() {
 			add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'handle' ) );
 			add_action( 'wp_ajax_' . self::ACTION . '_model', array( __CLASS__, 'save_model' ) );
+			add_action( 'wp_ajax_' . self::ACTION . '_models', array( __CLASS__, 'list_models' ) );
 		}
 
 		/**
@@ -91,6 +92,47 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 			 * @param array<string, mixed> $data  Weekly data.
 			 */
 			return (array) apply_filters( 'wp_ulike_assistant_facts', $lines, $data );
+		}
+
+		/**
+		 * Text models of the connected providers, for the suggestions under "Try another model".
+		 *
+		 * Asked from WordPress's own provider registry, so any connector that lists its models works.
+		 *
+		 * @return void
+		 */
+		public static function list_models() {
+			check_ajax_referer( self::ACTION, 'nonce' );
+
+			if ( ! self::available() ) {
+				wp_send_json_error( array( 'message' => __( 'You are not allowed to do this.', 'wp-ulike' ) ), 403 );
+			}
+
+			$cache = get_transient( 'wp_ulike_ai_models' );
+			if ( is_array( $cache ) ) {
+				wp_send_json_success( $cache );
+			}
+
+			$models = array();
+			try {
+				if ( class_exists( '\\WordPress\\AiClient\\AiClient' ) ) {
+					$requirements = new \WordPress\AiClient\Providers\Models\DTO\ModelRequirements( array( \WordPress\AiClient\Providers\Models\Enums\CapabilityEnum::textGeneration() ), array() );
+					foreach ( \WordPress\AiClient\AiClient::defaultRegistry()->findModelsMetadataForSupport( $requirements ) as $group ) {
+						foreach ( $group->getModels() as $model ) {
+							$models[] = array(
+								'id'       => $model->getId(),
+								'provider' => $group->getProvider()->getName(),
+							);
+						}
+					}
+				}
+			} catch ( \Throwable $e ) {
+				$models = array();
+			}
+
+			// A short cache keeps the provider from being asked on every click.
+			set_transient( 'wp_ulike_ai_models', $models, HOUR_IN_SECONDS );
+			wp_send_json_success( $models );
 		}
 
 		/**
@@ -176,7 +218,14 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 				wp_send_json_error( array( 'message' => __( 'The AI answer was empty. Please try again.', 'wp-ulike' ) ) );
 			}
 
-			wp_send_json_success( array( 'answer' => mb_substr( $text, 0, 1200 ) ) );
+			$text = mb_substr( $text, 0, 1200 );
+
+			// A reply cut off by the provider reads badly: end it at the last full sentence.
+			if ( ! preg_match( '/[.!?。！？؟۔]["\')\]]?$/u', $text ) && preg_match( '/^(.*[.!?。！？؟۔]["\')\]]?)\s/us', $text . ' ', $match ) && mb_strlen( $match[1] ) >= 40 ) {
+				$text = $match[1];
+			}
+
+			wp_send_json_success( array( 'answer' => $text ) );
 		}
 	}
 }
