@@ -211,7 +211,8 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 			}
 
 			// A short cache keeps the provider from being asked on every click.
-			set_transient( 'wp_ulike_ai_models', $models, HOUR_IN_SECONDS );
+			// An empty answer is kept only briefly, so a provider connected a minute later shows up.
+			set_transient( 'wp_ulike_ai_models', $models, $models ? HOUR_IN_SECONDS : MINUTE_IN_SECONDS );
 			wp_send_json_success( $models );
 		}
 

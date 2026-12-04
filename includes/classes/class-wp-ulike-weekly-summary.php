@@ -199,6 +199,12 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				return;
 			}
 
+			// A cron hook that fires twice at once must still send one email.
+			if ( get_transient( 'wp_ulike_weekly_summary_lock' ) ) {
+				return;
+			}
+			set_transient( 'wp_ulike_weekly_summary_lock', 1, HOUR_IN_SECONDS );
+
 			self::send( false );
 		}
 
@@ -579,7 +585,13 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			add_filter( 'wp_mail_content_type', $set_html );
 			add_action( 'phpmailer_init', $set_alt );
 			$to   = self::recipients();
-			$sent = ! empty( $to ) && wp_mail( $to, $subject, $html );
+			// One email per address, so recipients never see each other.
+			$sent = false;
+			foreach ( (array) $to as $address ) {
+				if ( wp_mail( $address, $subject, $html ) ) {
+					$sent = true;
+				}
+			}
 			remove_filter( 'wp_mail_content_type', $set_html );
 			remove_action( 'phpmailer_init', $set_alt );
 
