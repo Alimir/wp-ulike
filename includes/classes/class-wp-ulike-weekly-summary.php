@@ -36,6 +36,7 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			add_action( 'admin_post_' . self::SAVE_ACTION, array( __CLASS__, 'handle_save' ) );
 			add_action( 'admin_notices', array( __CLASS__, 'test_notice' ) );
 			add_filter( 'wp_ulike_panel_general', array( __CLASS__, 'filter_settings_fields' ) );
+			add_filter( 'wp_ulike_weekly_summary_ai_request', array( __CLASS__, 'apply_model_preference' ), 5 );
 		}
 
 		/**
@@ -53,10 +54,25 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				array_filter(
 					$fields,
 					static function ( $field ) {
-						return ! ( is_array( $field ) && isset( $field['id'] ) && 'weekly_summary_ai' === $field['id'] );
+						return ! ( is_array( $field ) && isset( $field['id'] ) && in_array( $field['id'], array( 'weekly_summary_ai', 'ai_model' ), true ) );
 					}
 				)
 			);
+		}
+
+		/**
+		 * Uses the model chosen in Settings, when there is one. Runs first, so code can still override it.
+		 *
+		 * @param object $builder The prompt builder.
+		 * @return object
+		 */
+		public static function apply_model_preference( $builder ) {
+			$model = preg_replace( '/[^A-Za-z0-9._:\/-]/', '', (string) wp_ulike_get_option( 'ai_model', '' ) );
+			if ( '' !== $model && is_object( $builder ) ) {
+				$builder = $builder->using_model_preference( $model );
+			}
+
+			return $builder;
 		}
 
 		/**

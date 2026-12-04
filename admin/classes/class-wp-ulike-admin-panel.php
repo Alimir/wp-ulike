@@ -216,6 +216,13 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                         'dependency' => array( 'weekly_summary', '==', 'true' ),
                     ),
                     array(
+                        'id'          => 'ai_model',
+                        'type'        => 'text',
+                        'title'       => esc_html__( 'Preferred AI Model', 'wp-ulike' ),
+                        'desc'        => esc_html__( 'Optional. Leave empty to let WordPress choose. Enter a model name if your provider\'s default model is not available, for example gemini-flash-lite-latest.', 'wp-ulike' ),
+                        'placeholder' => esc_html__( 'Model name', 'wp-ulike' ),
+                    ),
+                    array(
                         'id'          => 'enable_admin_posts_columns',
                         'type'        => 'select',
                         'title'       => esc_html__( 'Show Admin Columns','wp-ulike' ),
