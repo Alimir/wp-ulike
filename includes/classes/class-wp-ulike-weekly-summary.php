@@ -292,14 +292,14 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			$started = microtime( true );
 			// Likes people left and kept. The ledger also holds removed likes, dislikes, emoji and star ratings:
 			// counting every row would call all of those "likes" and disagree with the list of posts below.
-			$count = static function ( $period ) {
-				if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
-					return 0;
-				}
-
+			$types      = array( 'post', 'comment', 'activity', 'topic' );
+			$count_type = static function ( $item_type, $period ) {
+				return class_exists( 'WP_Ulike_Pulse_Query' ) ? (int) WP_Ulike_Pulse_Query::count_status_for_type( $item_type, 'like', $period ) : 0;
+			};
+			$count      = static function ( $period ) use ( $types, $count_type ) {
 				$total = 0;
-				foreach ( array( 'post', 'comment', 'activity', 'topic' ) as $item_type ) {
-					$total += (int) WP_Ulike_Pulse_Query::count_status_for_type( $item_type, 'like', $period );
+				foreach ( $types as $item_type ) {
+					$total += $count_type( $item_type, $period );
 				}
 
 				return $total;
@@ -322,21 +322,41 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				);
 			};
 
-			$likes    = $range( $last_from, $last_to );
+			// Where the likes went: posts, comments, BuddyPress activities, bbPress topics.
+			$last_week = array(
+				'start' => $last_from->format( 'Y-m-d' ),
+				'end'   => $last_to->format( 'Y-m-d' ),
+			);
+			$by_type   = array();
+			foreach ( $types as $item_type ) {
+				$amount = $count_type( $item_type, $last_week );
+				if ( $amount > 0 ) {
+					$by_type[ $item_type ] = $amount;
+				}
+			}
+
+			$likes    = array_sum( $by_type );
 			$previous = $range( $prev_from, $prev_to );
 			$top      = array();
 			$busiest  = null;
+			$daily    = array();
 
-			// Busiest day: a few small counts, skipped when the database is already slow or the week was quiet.
-			if ( $likes >= 7 && ( microtime( true ) - $started ) < 1.0 ) {
+			// One small count per day for the chart and the busiest day: skipped when the week was empty or the database is already slow.
+			if ( $likes > 0 && ( microtime( true ) - $started ) < 1.0 ) {
 				for ( $i = 0; $i < 7; $i++ ) {
 					if ( ( microtime( true ) - $started ) > 2.0 ) {
 						$busiest = null;
+						$daily   = array();
 						break;
 					}
-					$day   = $last_from->modify( "+{$i} days" );
-					$total = $range( $day, $day );
-					if ( $total > 0 && ( ! $busiest || $total > $busiest['likes'] ) ) {
+					$day     = $last_from->modify( "+{$i} days" );
+					$total   = $range( $day, $day );
+					$daily[] = array(
+						'label' => wp_date( 'D', $day->getTimestamp() ),
+						'full'  => wp_date( 'l', $day->getTimestamp() ),
+						'likes' => $total,
+					);
+					if ( $likes >= 7 && $total > 0 && ( ! $busiest || $total > $busiest['likes'] ) ) {
 						$busiest = array(
 							'label' => wp_date( 'l', $day->getTimestamp() ),
 							'likes' => $total,
@@ -347,6 +367,31 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 
 			if ( $likes > 0 && function_exists( 'wp_ulike_get_most_liked_posts' ) ) {
 				$top = self::top_posts( 'last_week', 5 );
+			}
+
+			// The week in progress, judged fairly: only against the same days of last week, never against a whole one.
+			$pace = null;
+			if ( count( $daily ) === 7 ) {
+				$elapsed = $offset + 1;
+				$so_far  = $range( $this_mon, $today );
+				$base    = 0;
+				for ( $i = 0; $i < $elapsed; $i++ ) {
+					$base += (int) $daily[ $i ]['likes'];
+				}
+				$pace = array(
+					'likes' => $so_far,
+					'base'  => $base,
+					'days'  => $elapsed,
+					'to'    => wp_date( 'l', $today->getTimestamp() ),
+					'from'  => wp_date( 'l', $this_mon->getTimestamp() ),
+				);
+			}
+
+			// One plain next step. Pro swaps in a sharper one when it knows more.
+			$tip = '';
+			if ( ! empty( $busiest['label'] ) ) {
+				/* translators: %s: day name. */
+				$tip = sprintf( __( 'Your visitors like most on %s. Publish or share your next post that day.', 'wp-ulike' ), $busiest['label'] );
 			}
 
 			/**
@@ -363,6 +408,10 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 					'to'       => $last_to,
 					'top'      => $top,
 					'busiest'  => $busiest,
+					'daily'    => $daily,
+					'by_type'  => $by_type,
+					'pace'     => $pace,
+					'tip'      => $tip,
 				)
 			);
 		}

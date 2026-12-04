@@ -153,14 +153,94 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			<?php if ( ! empty( $digest ) ) : ?>
 				<div class="wp-ulike-about-card wp-ulike-ov" id="wp-ulike-ask" role="region" aria-label="<?php esc_attr_e( 'Last week', 'wp-ulike' ); ?>" <?php echo $can_ask ? 'data-nonce="' . esc_attr( wp_create_nonce( WP_Ulike_Assistant::ACTION ) ) . '"' : ''; ?>>
 					<div class="wp-ulike-ov__stage">
-						<span class="wp-ulike-ov__eyebrow"><?php esc_html_e( 'Last week', 'wp-ulike' ); ?></span>
-						<div class="wp-ulike-ov__figure">
-							<span class="wp-ulike-ov__number"><?php echo esc_html( number_format_i18n( (int) $digest['likes'] ) ); ?></span>
-							<span class="wp-ulike-ov__unit"><?php echo esc_html( _n( 'like', 'likes', (int) $digest['likes'], 'wp-ulike' ) ); ?></span>
-							<?php if ( null !== $delta ) : ?>
-								<span class="wp-ulike-ov__delta wp-ulike-ov__delta--<?php echo $delta >= 0 ? 'up' : 'down'; ?>"><?php echo esc_html( ( $delta >= 0 ? '+' : '' ) . number_format_i18n( $delta ) . '%' ); ?></span>
+						<span class="wp-ulike-ov__eyebrow"><?php esc_html_e( 'Last week', 'wp-ulike' ); ?><?php if ( ! empty( $digest['from'] ) && ! empty( $digest['to'] ) && $digest['from'] instanceof DateTimeInterface && $digest['to'] instanceof DateTimeInterface ) : ?> <span class="wp-ulike-ov__range"><?php echo esc_html( wp_date( 'M j', $digest['from']->getTimestamp() ) . ' – ' . wp_date( 'M j', $digest['to']->getTimestamp() ) ); ?></span><?php endif; ?></span>
+						<?php
+						$type_labels = array(
+							'post'     => __( 'Posts', 'wp-ulike' ),
+							'comment'  => __( 'Comments', 'wp-ulike' ),
+							'activity' => __( 'Activities', 'wp-ulike' ),
+							'topic'    => __( 'Topics', 'wp-ulike' ),
+						);
+						$by_type     = isset( $digest['by_type'] ) && is_array( $digest['by_type'] ) ? $digest['by_type'] : array();
+						$daily       = isset( $digest['daily'] ) && is_array( $digest['daily'] ) ? $digest['daily'] : array();
+						$day_max     = 0;
+						foreach ( $daily as $day_row ) {
+							$day_max = max( $day_max, (int) $day_row['likes'] );
+						}
+						$tiles       = isset( $digest['tiles'] ) && is_array( $digest['tiles'] ) ? $digest['tiles'] : array();
+						?>
+						<div class="wp-ulike-ov__hero">
+							<div class="wp-ulike-ov__headline">
+							<div class="wp-ulike-ov__figure">
+								<span class="wp-ulike-ov__number"><?php echo esc_html( number_format_i18n( (int) $digest['likes'] ) ); ?></span>
+								<span class="wp-ulike-ov__unit"><?php echo esc_html( _n( 'like', 'likes', (int) $digest['likes'], 'wp-ulike' ) ); ?></span>
+								<?php if ( null !== $delta ) : ?>
+									<span class="wp-ulike-ov__delta wp-ulike-ov__delta--<?php echo $delta >= 0 ? 'up' : 'down'; ?>"><?php echo esc_html( ( $delta >= 0 ? '+' : '' ) . number_format_i18n( $delta ) . '%' ); ?></span>
+								<span class="wp-ulike-ov__vs"><?php esc_html_e( 'vs the week before', 'wp-ulike' ); ?></span>
+								<?php endif; ?>
+							</div>
+								<?php if ( $by_type && ( count( $by_type ) > 1 || empty( $digest['top'] ) ) ) : ?>
+									<ul class="wp-ulike-ov__types" aria-label="<?php esc_attr_e( 'Likes by kind of content', 'wp-ulike' ); ?>">
+										<?php foreach ( $by_type as $type_key => $type_likes ) : ?>
+											<li><?php echo esc_html( isset( $type_labels[ $type_key ] ) ? $type_labels[ $type_key ] : $type_key ); ?> <strong><?php echo esc_html( number_format_i18n( (int) $type_likes ) ); ?></strong></li>
+										<?php endforeach; ?>
+									</ul>
+								<?php endif; ?>
+							</div>
+							<?php if ( $day_max > 0 ) : ?>
+								<div class="wp-ulike-ov__weekbox">
+									<span class="wp-ulike-ov__cap"><?php echo esc_html( ! empty( $digest['busiest'] ) ? sprintf( /* translators: %s: day name. */ __( 'Likes per day · busiest %s', 'wp-ulike' ), $digest['busiest']['label'] ) : __( 'Likes per day', 'wp-ulike' ) ); ?></span>
+								<div class="wp-ulike-ov__week" role="img" aria-label="<?php echo esc_attr( sprintf( /* translators: %s: busiest day name and its likes. */ __( 'Likes per day last week. Busiest: %s', 'wp-ulike' ), ! empty( $digest['busiest'] ) ? $digest['busiest']['label'] . ' ' . (int) $digest['busiest']['likes'] : '' ) ); ?>">
+									<?php foreach ( $daily as $day_row ) : ?>
+										<span class="wp-ulike-ov__day<?php echo (int) $day_row['likes'] === $day_max ? ' is-peak' : ''; ?>" style="--wpu-h: <?php echo esc_attr( max( 6, (int) round( ( (int) $day_row['likes'] / $day_max ) * 100 ) ) ); ?>" title="<?php echo esc_attr( $day_row['full'] . ': ' . number_format_i18n( (int) $day_row['likes'] ) ); ?>"><i></i><em><?php echo esc_html( $day_row['label'] ); ?></em></span>
+									<?php endforeach; ?>
+								</div>
+								</div>
 							<?php endif; ?>
 						</div>
+						<?php if ( ! empty( $digest['pace'] ) && is_array( $digest['pace'] ) ) : ?>
+							<?php
+							$pace      = $digest['pace'];
+							$pace_diff = (int) $pace['likes'] - (int) $pace['base'];
+							if ( (int) $pace['base'] > 0 && 0 !== $pace_diff ) {
+								$pace_text = $pace_diff > 0
+									/* translators: %s: number of likes. */
+									? sprintf( _n( '%s like ahead of last week', '%s likes ahead of last week', $pace_diff, 'wp-ulike' ), number_format_i18n( $pace_diff ) )
+									/* translators: %s: number of likes. */
+									: sprintf( _n( '%s like behind last week', '%s likes behind last week', -$pace_diff, 'wp-ulike' ), number_format_i18n( -$pace_diff ) );
+							} else {
+								$pace_text = __( 'level with last week', 'wp-ulike' );
+							}
+							?>
+							<p class="wp-ulike-ov__pace" title="<?php esc_attr_e( 'Compared with the same days of last week, because this week is not over yet.', 'wp-ulike' ); ?>">
+								<strong><?php esc_html_e( 'This week so far', 'wp-ulike' ); ?></strong>
+								<?php echo esc_html( sprintf( /* translators: 1: number of likes, 2: first day, 3: last day. */ _n( '%1$s like (%2$s – %3$s)', '%1$s likes (%2$s – %3$s)', (int) $pace['likes'], 'wp-ulike' ), number_format_i18n( (int) $pace['likes'] ), $pace['from'], $pace['to'] ) ); ?>
+								<span class="<?php echo $pace_diff < 0 ? 'is-down' : ( $pace_diff > 0 ? 'is-up' : '' ); ?>">· <?php echo esc_html( $pace_text ); ?></span>
+							</p>
+						<?php endif; ?>
+						<?php if ( $tiles ) : ?>
+							<div class="wp-ulike-ov__tiles">
+								<?php foreach ( $tiles as $tile ) : ?>
+									<div class="wp-ulike-ov__tile<?php echo isset( $tile['pct'] ) ? ' wp-ulike-ov__tile--ring' : ''; ?>"<?php echo ! empty( $tile['hint'] ) ? ' title="' . esc_attr( $tile['hint'] ) . '"' : ''; ?>>
+										<?php if ( isset( $tile['pct'] ) ) : ?>
+											<span class="wp-ulike-ov__ring" style="--wpu-pct: <?php echo esc_attr( (float) $tile['pct'] ); ?>"><b><?php echo esc_html( $tile['value'] ); ?></b></span>
+										<?php endif; ?>
+										<span class="wp-ulike-ov__tile-body">
+											<span class="wp-ulike-ov__tile-label"><?php echo esc_html( $tile['label'] ); ?></span>
+											<?php if ( ! isset( $tile['pct'] ) ) : ?>
+												<strong class="wp-ulike-ov__tile-value"><?php echo esc_html( $tile['value'] ); ?></strong>
+											<?php endif; ?>
+											<?php if ( ! empty( $tile['note'] ) ) : ?>
+												<small><?php echo esc_html( $tile['note'] ); ?></small>
+											<?php endif; ?>
+											<?php if ( ! empty( $tile['change'] ) ) : ?>
+												<small class="<?php echo ! empty( $tile['trend'] ) ? 'is-' . esc_attr( $tile['trend'] ) : ''; ?>"><?php echo esc_html( $tile['change'] ); ?></small>
+											<?php endif; ?>
+										</span>
+									</div>
+								<?php endforeach; ?>
+							</div>
+						<?php endif; ?>
 						<?php if ( ! empty( $digest['top'] ) ) : ?>
 							<?php $top_max = max( 1, (int) $digest['top'][0]['likes'] ); ?>
 							<ol class="wp-ulike-ov__top">
@@ -178,6 +258,9 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 							</ol>
 						<?php else : ?>
 							<p class="wp-ulike-ov__empty"><?php echo esc_html( WP_Ulike_Weekly_Summary::plain_sentence( $digest ) ); ?></p>
+						<?php endif; ?>
+						<?php if ( ! empty( $digest['tip'] ) ) : ?>
+							<p class="wp-ulike-ov__tip"><strong><?php esc_html_e( 'Try this', 'wp-ulike' ); ?></strong> <?php echo esc_html( $digest['tip'] ); ?></p>
 						<?php endif; ?>
 					</div>
 					<?php if ( ! $can_ask && current_user_can( 'manage_options' ) ) : ?>
