@@ -69,7 +69,12 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 		public static function apply_model_preference( $builder ) {
 			$model = preg_replace( '/[^A-Za-z0-9._:\/-]/', '', (string) wp_ulike_get_option( 'ai_model', '' ) );
 			if ( '' !== $model && is_object( $builder ) ) {
-				$builder = $builder->using_model_preference( $model );
+				try {
+					$builder = $builder->using_model_preference( $model );
+				} catch ( \Throwable $e ) {
+					// Keep the provider's own choice when the preference cannot be applied.
+					return $builder;
+				}
 			}
 
 			return $builder;
@@ -108,10 +113,14 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 				return $ready;
 			}
 
-			$builder = wp_ai_client_prompt( 'ping' );
+			try {
+				$builder = wp_ai_client_prompt( 'ping' );
 
-			// The builder answers through __call(), so method_exists() would say no.
-			$ready = is_object( $builder ) && true === $builder->is_supported_for_text_generation();
+				// The builder answers through __call(), so method_exists() would say no.
+				$ready = is_object( $builder ) && true === $builder->is_supported_for_text_generation();
+			} catch ( \Throwable $e ) {
+				$ready = false;
+			}
 
 			return $ready;
 		}
@@ -396,8 +405,13 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			 * @param object               $builder The prompt builder.
 			 * @param array<string, mixed> $data    Collected data.
 			 */
-			$builder = apply_filters( 'wp_ulike_weekly_summary_ai_request', $builder, $data );
-			$text    = $builder->generate_text();
+			// A provider or model that fails loudly must never stop the email: it goes out with the plain sentence.
+			try {
+				$builder = apply_filters( 'wp_ulike_weekly_summary_ai_request', $builder, $data );
+				$text    = $builder->generate_text();
+			} catch ( \Throwable $e ) {
+				$text = new WP_Error( 'wp_ulike_ai_exception', $e->getMessage() );
+			}
 
 			if ( is_wp_error( $text ) ) {
 				self::$ai_error = $text->get_error_message();

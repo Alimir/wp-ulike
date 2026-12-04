@@ -289,9 +289,13 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 				->using_max_tokens( 1500 );
 
 			/** This filter is documented in class-wp-ulike-weekly-summary.php. */
-			$builder = apply_filters( 'wp_ulike_weekly_summary_ai_request', $builder, array() );
 			// The full result tells whether the provider stopped because it ran out of room.
-			$result = $builder->generate_text_result();
+			try {
+				$builder = apply_filters( 'wp_ulike_weekly_summary_ai_request', $builder, array() );
+				$result  = $builder->generate_text_result();
+			} catch ( \Throwable $e ) {
+				$result = new WP_Error( 'wp_ulike_ai_exception', $e->getMessage() );
+			}
 			$text   = $result;
 			$cut    = false;
 			if ( ! is_wp_error( $result ) ) {
