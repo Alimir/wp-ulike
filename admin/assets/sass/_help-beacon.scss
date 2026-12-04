@@ -42,6 +42,11 @@
 		display: none;
 	}
 
+	// The setup wizard fills the screen on a first visit: keep the launcher out of its corner.
+	body.wp-ulike-setup-open & {
+		display: none;
+	}
+
 	@media (prefers-reduced-motion: reduce) {
 		transition: none;
 
