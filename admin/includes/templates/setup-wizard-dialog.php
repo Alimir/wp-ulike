@@ -43,7 +43,7 @@ $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_o
 	<div class="wp-ulike-setup" role="dialog" aria-modal="true" aria-labelledby="wp-ulike-setup-title" data-who="everyone" data-likers="no">
 		<div class="wp-ulike-setup__backdrop"></div>
 		<div class="wp-ulike-setup__card">
-			<button type="button" class="wp-ulike-setup__close" data-setup-dismiss aria-label="<?php esc_attr_e( 'Save these choices and close', 'wp-ulike' ); ?>">
+			<button type="button" class="wp-ulike-setup__close" data-setup-dismiss aria-label="<?php esc_attr_e( 'Close', 'wp-ulike' ); ?>">
 				<span aria-hidden="true">&times;</span>
 			</button>
 

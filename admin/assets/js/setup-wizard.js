@@ -223,18 +223,10 @@
 		return body;
 	}
 
-	// What the close control and Escape do. The control is labelled "save these
-	// choices and close", so with something ticked it saves — that is the
-	// intent. With nothing ticked there is nothing to save, and "unchecked
-	// places stay off" is a legitimate answer, so it just closes. Refusing to
-	// close in that case left an admin trapped in a modal that also locks page
-	// scroll, on the plugin's own screens.
+	// The close control and Escape only close. Nothing is saved until the person
+	// finishes the last step, so leaving never changes their settings. A fresh
+	// install is already seeded with working defaults, and a re-run keeps what it has.
 	function closeWizard() {
-		if ( getSurfaces().length ) {
-			persist( false );
-			return;
-		}
-
 		dismiss();
 	}
 
