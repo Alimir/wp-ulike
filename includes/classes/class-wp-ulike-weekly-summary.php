@@ -229,6 +229,59 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 		}
 
 		/**
+		 * A title as one plain, quote-free line, or a stand-in when the post has none.
+		 *
+		 * @param string $title Raw title.
+		 * @return string
+		 */
+		public static function plain_title( $title ) {
+			$title = str_replace( '"', "'", mb_substr( sanitize_text_field( html_entity_decode( (string) $title, ENT_QUOTES, 'UTF-8' ) ), 0, 120 ) );
+
+			return '' !== trim( $title ) ? $title : __( '(untitled)', 'wp-ulike' );
+		}
+
+		/**
+		 * The most liked public posts of a period, most liked first.
+		 *
+		 * @param string $period A period the counters know: all, week, last_week, month, last_month, year.
+		 * @param int    $limit  How many.
+		 * @return array<int, array{title:string,url:string,likes:int}>
+		 */
+		public static function top_posts( $period = 'all', $limit = 5 ) {
+			$top = array();
+
+			if ( ! function_exists( 'wp_ulike_get_most_liked_posts' ) ) {
+				return $top;
+			}
+
+			$posts = wp_ulike_get_most_liked_posts( max( 1, (int) $limit ), '', 'post', $period );
+			foreach ( is_array( $posts ) ? $posts : array() as $post ) {
+				// Only what a visitor could already see on the site.
+				if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status || post_password_required( $post ) ) {
+					continue;
+				}
+
+				$top[] = array(
+					// One plain line: a title is data for the AI and must never be able to look like an instruction or a new fact.
+					'title' => self::plain_title( get_the_title( $post ) ),
+					'url'   => get_permalink( $post ),
+					'likes' => (int) wp_ulike_get_counter_value( $post->ID, 'post', 'like', wp_ulike_setting_repo::isDistinct( 'post' ), $period ),
+					'id'    => (int) $post->ID,
+				);
+			}
+
+			// The counters and the ranking can differ a little: show the order a reader expects.
+			usort(
+				$top,
+				static function ( $a, $b ) {
+					return $b['likes'] <=> $a['likes'];
+				}
+			);
+
+			return $top;
+		}
+
+		/**
 		 * Last full week against the one before it, and the top public posts.
 		 *
 		 * @return array<string, mixed>
@@ -280,20 +333,7 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 			}
 
 			if ( $likes > 0 && function_exists( 'wp_ulike_get_most_liked_posts' ) ) {
-				$posts = wp_ulike_get_most_liked_posts( 5, '', 'post', 'last_week' );
-				foreach ( is_array( $posts ) ? $posts : array() as $post ) {
-					// Only what a visitor could already see on the site.
-					if ( ! $post instanceof WP_Post || 'publish' !== $post->post_status || post_password_required( $post ) ) {
-						continue;
-					}
-
-					$top[] = array(
-						// One plain line: a title is data for the AI and must never be able to look like an instruction or a new fact.
-						'title' => str_replace( '"', "'", mb_substr( sanitize_text_field( html_entity_decode( get_the_title( $post ), ENT_QUOTES, 'UTF-8' ) ), 0, 120 ) ),
-						'url'   => get_permalink( $post ),
-						'likes' => (int) wp_ulike_get_counter_value( $post->ID, 'post', 'like', wp_ulike_setting_repo::isDistinct( 'post' ), 'last_week' ),
-					);
-				}
+				$top = self::top_posts( 'last_week', 5 );
 			}
 
 			/**
