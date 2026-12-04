@@ -1131,33 +1131,78 @@ hr.wp-ulike-about-card__body + hr,
 		counter-reset: top;
 
 		li {
+			position: relative;
 			display: flex;
+			align-items: center;
 			justify-content: space-between;
 			gap: 12px;
-			margin: 0;
-			padding: 6px 0;
+			margin: 0 0 6px;
+			padding: 8px 12px;
+			padding-inline-start: 36px;
+			overflow: hidden;
 			font-size: 13px;
-			border-top: 1px solid #e2e4e7;
+			background: #fff;
+			border: 1px solid #e2e4e7;
+			border-radius: 4px;
 			counter-increment: top;
 
-			a {
-				flex: 1;
-				min-width: 0;
-				overflow: hidden;
-				text-overflow: ellipsis;
-				white-space: nowrap;
-				text-decoration: none;
+			// How much of the leader's count this post has: a quiet bar behind the row.
+			&::before {
+				content: '';
+				position: absolute;
+				inset-block: 0;
+				inset-inline-start: 0;
+				width: var(--wpu-share, 100%);
+				background: rgba(56, 88, 233, 0.07);
+				pointer-events: none;
 			}
 
-			a::before {
-				content: counter(top) '. ';
+			&::after {
+				content: counter(top);
+				position: absolute;
+				inset-inline-start: 12px;
+				font-weight: 600;
 				color: #646970;
 			}
+		}
+	}
 
-			span {
-				color: #646970;
-				font-variant-numeric: tabular-nums;
-			}
+	&__top-main {
+		position: relative;
+		display: flex;
+		flex: 1;
+		flex-direction: column;
+		min-width: 0;
+
+		a {
+			overflow: hidden;
+			font-weight: 500;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			text-decoration: none;
+		}
+
+		small {
+			overflow: hidden;
+			font-size: 12px;
+			color: #646970;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+		}
+	}
+
+	&__top-count {
+		position: relative;
+		font-size: 15px;
+		font-weight: 600;
+		color: #1d2327;
+		white-space: nowrap;
+		font-variant-numeric: tabular-nums;
+
+		span {
+			font-size: 12px;
+			font-weight: 400;
+			color: #646970;
 		}
 	}
 

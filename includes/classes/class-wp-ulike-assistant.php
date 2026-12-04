@@ -87,14 +87,14 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 		protected static function facts() {
 			$data  = WP_Ulike_Weekly_Summary::collect();
 			$lines = array(
-				'Likes last week: ' . (int) $data['likes'],
+				'Likes last week (kept likes only, not reactions or ratings): ' . (int) $data['likes'],
 				'Likes the week before: ' . (int) $data['previous'],
 			);
 
 			// Every list names its time range, so "top posts" is never answered from the wrong one.
 			$week_top = array();
 			foreach ( $data['top'] as $i => $item ) {
-				$week_top[] = sprintf( '%d. "%s" (%d likes)', $i + 1, $item['title'], $item['likes'] );
+				$week_top[] = sprintf( '%d. "%s" (%d likes%s)', $i + 1, $item['title'], $item['likes'], ! empty( $item['detail'] ) ? ', ' . $item['detail'] : '' );
 			}
 			$lines[] = $week_top ? 'Most liked posts LAST WEEK only: ' . implode( '; ', $week_top ) : 'Most liked posts last week: ' . ( (int) $data['likes'] > 0 ? 'none of the likes were on public posts' : 'none, there were no likes last week' );
 
@@ -117,7 +117,7 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 			// The big picture and the state of the setup, from the same report Overview shows.
 			$health = class_exists( 'WP_Ulike_Overview' ) ? WP_Ulike_Overview::get_health_report() : array();
 			if ( ! empty( $health ) ) {
-				$lines[] = 'Likes all time: ' . (int) ( $health['log_count'] ?? 0 ) . '; today: ' . (int) ( $health['today_votes'] ?? 0 );
+				$lines[] = 'Everything logged all time (every vote, removed like, reaction and rating): ' . (int) ( $health['log_count'] ?? 0 ) . '; votes today: ' . (int) ( $health['today_votes'] ?? 0 );
 				$lines[] = 'Database tables: ' . ( ! empty( $health['tables_ok'] ) ? 'ready' : 'need attention' . ( ! empty( $health['missing_tables'] ) ? ' (missing: ' . implode( ', ', (array) $health['missing_tables'] ) . ')' : '' ) );
 				if ( ! empty( $health['storage_bytes'] ) ) {
 					$lines[] = 'Storage used by likes: ' . size_format( (int) $health['storage_bytes'] );

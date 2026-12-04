@@ -267,6 +267,8 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 					'url'   => get_permalink( $post ),
 					'likes' => (int) wp_ulike_get_counter_value( $post->ID, 'post', 'like', wp_ulike_setting_repo::isDistinct( 'post' ), $period ),
 					'id'    => (int) $post->ID,
+					// Short extra facts about the post, such as reactions and ratings. Add-ons fill it in.
+					'detail' => '',
 				);
 			}
 
@@ -288,8 +290,19 @@ if ( ! class_exists( 'WP_Ulike_Weekly_Summary' ) ) {
 		 */
 		public static function collect() {
 			$started = microtime( true );
+			// Likes people left and kept. The ledger also holds removed likes, dislikes, emoji and star ratings:
+			// counting every row would call all of those "likes" and disagree with the list of posts below.
 			$count = static function ( $period ) {
-				return class_exists( 'WP_Ulike_Pulse_Query' ) ? (int) WP_Ulike_Pulse_Query::count_logs_for_mode( $period ) : 0;
+				if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
+					return 0;
+				}
+
+				$total = 0;
+				foreach ( array( 'post', 'comment', 'activity', 'topic' ) as $item_type ) {
+					$total += (int) WP_Ulike_Pulse_Query::count_status_for_type( $item_type, 'like', $period );
+				}
+
+				return $total;
 			};
 
 			$today     = new DateTimeImmutable( 'today', wp_timezone() );

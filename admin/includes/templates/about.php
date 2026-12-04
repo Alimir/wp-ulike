@@ -162,9 +162,18 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 							<?php endif; ?>
 						</div>
 						<?php if ( ! empty( $digest['top'] ) ) : ?>
+							<?php $top_max = max( 1, (int) $digest['top'][0]['likes'] ); ?>
 							<ol class="wp-ulike-ov__top">
 								<?php foreach ( array_slice( $digest['top'], 0, 3 ) as $top_item ) : ?>
-									<li><a href="<?php echo esc_url( $top_item['url'] ); ?>"><?php echo esc_html( $top_item['title'] ); ?></a> <span><?php echo esc_html( number_format_i18n( (int) $top_item['likes'] ) ); ?></span></li>
+									<li style="--wpu-share: <?php echo esc_attr( max( 4, (int) round( ( (int) $top_item['likes'] / $top_max ) * 100 ) ) ); ?>%">
+										<span class="wp-ulike-ov__top-main">
+											<a href="<?php echo esc_url( $top_item['url'] ); ?>"><?php echo esc_html( $top_item['title'] ); ?></a>
+											<?php if ( ! empty( $top_item['detail'] ) ) : ?>
+												<small><?php echo esc_html( $top_item['detail'] ); ?></small>
+											<?php endif; ?>
+										</span>
+										<strong class="wp-ulike-ov__top-count"><?php echo esc_html( number_format_i18n( (int) $top_item['likes'] ) ); ?> <span><?php echo esc_html( _n( 'like', 'likes', (int) $top_item['likes'], 'wp-ulike' ) ); ?></span></strong>
+									</li>
 								<?php endforeach; ?>
 							</ol>
 						<?php else : ?>
