@@ -107,7 +107,7 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 2. **Top List block:** show your most liked posts on any page with the block or the `[wp_ulike_top]` shortcode.
 
-3. **Statistics Overview:** totals, trends, top content, and the best time to publish, inside WordPress.
+3. **Overview:** last week's likes, the busiest day, top posts, a plain tip, and Ask AI for quick answers, inside WordPress.
 
 4. **Live customizer:** pick a button style and change colors, icons, and spacing with a real-time preview.
 
