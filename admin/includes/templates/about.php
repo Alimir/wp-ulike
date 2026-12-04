@@ -451,27 +451,6 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 				<?php endif; ?>
 			<?php endif; ?>
 
-			<?php
-			// For you: the Hub's tips, so the page has something new to say on every visit.
-			$for_you = array();
-			if ( current_user_can( 'manage_options' ) && class_exists( 'WP_Ulike_Hub_Insights' ) ) {
-				$seen = get_user_option( WP_Ulike_Hub::HINTS_META_KEY );
-				$seen = is_array( $seen ) ? $seen : array();
-				foreach ( (array) apply_filters( 'wp_ulike_hub_hints', WP_Ulike_Hub_Insights::hints() ) as $hint ) {
-					if ( empty( $hint['id'] ) || empty( $hint['text'] ) || ! empty( $hint['promo'] ) || 'feature_weekly_summary' === $hint['id'] || isset( $seen[ sanitize_key( $hint['id'] ) ] ) ) {
-						continue;
-					}
-					$for_you[] = $hint;
-				}
-				usort(
-					$for_you,
-					static function ( $a, $b ) {
-						return ( $a['priority'] ?? 50 ) - ( $b['priority'] ?? 50 );
-					}
-				);
-				$for_you = array_slice( $for_you, 0, 2 );
-			}
-			?>
 			<?php $storage_upgrade = $data['storage_upgrade'] ?? null; ?>
 			<?php if ( ! empty( $storage_upgrade ) ) : ?>
 				<?php
@@ -866,9 +845,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					<?php
 					// Pitch what this site would miss most, with its own numbers. First match wins.
 					$pitches = WP_Ulike_Overview::get_pro_pitches( $health, $digest );
-					// A different angle on each visit, so the card keeps saying something new.
-					$visits = (int) get_user_meta( get_current_user_id(), 'wp_ulike_ov_pro_visits', true );
-					update_user_meta( get_current_user_id(), 'wp_ulike_ov_pro_visits', $visits + 1 );
+					// A different angle each day, so the card keeps saying something new without a write per visit.
+					$visits = (int) floor( time() / DAY_IN_SECONDS );
 					// An add-on may filter every pitch away; the card then falls back to the plain intro.
 					$pitch = $pitches ? $pitches[ $visits % count( $pitches ) ] : array();
 					$pro_features = ! empty( $upsell['features'] ) && is_array( $upsell['features'] ) ? array_values( $upsell['features'] ) : array();

@@ -249,7 +249,7 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 		 * @return string
 		 */
 		public static function js( $value ) {
-			return (string) wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP );
+			return (string) wp_json_encode( $value, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT );
 		}
 
 		/**
