@@ -1064,7 +1064,10 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 			}
 
 			if( ! empty( $users_list ) ) {
-				return wp_ulike_put_template_between( $get_template, $users_list, "%START_WHILE%", "%END_WHILE%" );
+				// The template is sanitized before tokens such as %USER_NAME% are filled in,
+				// so a value like "javascript:..." could land inside an href/src. Run the
+				// final markup through kses again so URL schemes are checked on real values.
+				return wp_kses_post( wp_ulike_put_template_between( $get_template, $users_list, "%START_WHILE%", "%END_WHILE%" ) );
 			}
 		}
 
