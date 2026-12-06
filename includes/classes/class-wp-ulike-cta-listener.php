@@ -71,7 +71,9 @@ final class wp_ulike_cta_listener extends wp_ulike_ajax_listener_base {
 			}
 
 			// Acquire lock
-			$fp_lock = wp_ulike_acquire_lock( $this->data['type'], $this->data['id'] );
+			// Lock on the canonical type so spelling variants of one item share one lock.
+			$lock_type = $this->settings_type->getType();
+			$fp_lock   = wp_ulike_acquire_lock( $lock_type, $this->data['id'] );
 			if ( $fp_lock === false ) {
 				throw new \Exception( __( 'Unable to obtain lock for this request.', 'wp-ulike' ) );
 			}
@@ -157,7 +159,7 @@ final class wp_ulike_cta_listener extends wp_ulike_ajax_listener_base {
 
 			$this->afterUpdateAction( $process->getActionAtts() );
 
-			wp_ulike_release_lock( $fp_lock, $this->data['type'], $this->data['id'] );
+			wp_ulike_release_lock( $fp_lock, $lock_type, $this->data['id'] );
 			// success
 			$this->response( $response );
 

@@ -1374,7 +1374,11 @@ if( ! function_exists('wp_ulike_lock_file') ){
 	 * @return string
 	 */
 	function wp_ulike_lock_file( $item_type, $item_id ) {
-		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . 'wp-ulike-' . $item_type . '-' . $item_id . '.lock', $item_type, $item_id );
+		// The type can come from a request: keep it to [a-z0-9_-] so it can never add
+		// directory separators or dot segments to the path.
+		$file_name = 'wp-ulike-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
+
+		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . $file_name, $item_type, $item_id );
 	}
 }
 
