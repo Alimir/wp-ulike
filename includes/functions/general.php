@@ -234,6 +234,39 @@ if ( ! function_exists( 'wp_ulike_is_item_viewable' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_item_exists' ) ) {
+	/**
+	 * Whether the post, comment, activity, or topic behind an id exists.
+	 *
+	 * @param int    $item_ID   Item ID.
+	 * @param string $item_type Item or button type.
+	 * @return bool
+	 */
+	function wp_ulike_item_exists( $item_ID, $item_type ) {
+		$item_ID   = absint( $item_ID );
+		$item_type = WP_Ulike_Pulse_Registry::normalize_item_type( $item_type );
+
+		if ( ! $item_ID ) {
+			return false;
+		}
+
+		switch ( $item_type ) {
+			case WP_Ulike_Pulse_Registry::ITEM_COMMENT:
+				return (bool) get_comment( $item_ID );
+
+			case WP_Ulike_Pulse_Registry::ITEM_ACTIVITY:
+				if ( ! class_exists( 'BP_Activity_Activity' ) ) {
+					return false;
+				}
+				$activity = new BP_Activity_Activity( $item_ID );
+				return ! empty( $activity->id );
+
+			default:
+				return (bool) get_post( $item_ID );
+		}
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_item_shown' ) ) {
 	/**
 	 * Whether this request renders a button for an item, or a visitor sent its token.

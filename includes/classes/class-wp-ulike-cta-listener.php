@@ -198,9 +198,11 @@ final class wp_ulike_cta_listener extends wp_ulike_ajax_listener_base {
 		}
 		// Held comments, private posts, spam activity, and other hidden items
 		// are not a public voting target, unless the site rendered a button
-		// for that id. Missing ids stay allowed for template demos.
+		// for that id. Custom ids with no item behind them (template demos) need the
+		// token of a button the site rendered, so a bare request cannot invent ids.
 		if ( ! wp_ulike_is_item_token_valid( $this->data['nonce'], $this->data['type'], $this->data['id'] )
-			&& ! wp_ulike_is_item_viewable( $this->data['id'], $this->data['type'] ) ) {
+			&& ( ! wp_ulike_item_exists( $this->data['id'], $this->data['type'] )
+				|| ! wp_ulike_is_item_viewable( $this->data['id'], $this->data['type'] ) ) ) {
 			throw new \Exception( wp_ulike_setting_repo::getValidationNotice() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Sent as JSON and shown with textContent.
 		}
 		// check blacklist
