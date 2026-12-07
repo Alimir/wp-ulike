@@ -6,7 +6,7 @@ Tags: like button, voting, engagement, popular posts, ai
 Requires PHP: 7.3.0
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 5.2.8
+Stable tag: 5.2.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,11 @@ WP ULike stores all votes in your own database and keeps working without an inte
 **Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
 
 == Changelog ==
+
+= 5.2.9 =
+* Improved: Guests who need to log in to vote see a tidy login prompt that fits your theme, and its link brings them back to the same page. Your own styles and custom templates keep working.
+* Added: Login Prompt options in Customize → Button: colors, icon, border, corners and spacing.
+* Changed: When only logged-in users can vote, new setups keep the like button for guests, and clicking it asks them to log in. Existing sites keep their setting.
 
 = 5.2.8 =
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.

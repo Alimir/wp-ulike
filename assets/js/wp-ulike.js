@@ -1,4 +1,4 @@
-/*! WP ULike - v5.2.8
+/*! WP ULike - v5.2.9
  *  https://wpulike.com
  *  TechnoWich 2026;
  */
