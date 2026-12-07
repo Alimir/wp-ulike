@@ -527,6 +527,31 @@
 	}
 
 	/**
+	 * The panel opens from the heart; near the edge of the screen it slides
+	 * back in. Small screens show it as a full-width sheet instead.
+	 */
+	function fit() {
+		var wrapper = panel.closest( '.ab-sub-wrapper' );
+		if ( ! wrapper ) {
+			return;
+		}
+		wrapper.style.marginInlineStart = '';
+
+		var box = wrapper.getBoundingClientRect();
+		var width = document.documentElement.clientWidth;
+		if ( ! box.width || width <= 782 ) {
+			return;
+		}
+
+		var rtl = 'rtl' === window.getComputedStyle( wrapper ).direction;
+		var overflow = rtl ? 8 - box.left : box.right - ( width - 8 );
+		var room = rtl ? width - 8 - box.right : box.left - 8;
+		if ( overflow > 0 ) {
+			wrapper.style.marginInlineStart = -Math.min( overflow, Math.max( 0, room ) ) + 'px';
+		}
+	}
+
+	/**
 	 * Draw the panel, without redrawing one that is already up to date:
 	 * that would drop keyboard focus and the scroll position.
 	 */
@@ -538,6 +563,7 @@
 		} else if ( shownFrom !== loadedAt || Date.now() - shownAt > 60000 ) {
 			render( data );
 		}
+		window.requestAnimationFrame( fit );
 	}
 
 	function open() {
