@@ -20,7 +20,7 @@ $has_pro        = defined( 'WP_ULIKE_PRO_VERSION' );
 $likers_default = $has_buddypress || $has_bbpress;
 $guest_hint     = $has_pro
 	? __( 'Guests see a login popup, not a working like.', 'wp-ulike' )
-	: __( 'Guests see a login prompt, not a working like.', 'wp-ulike' );
+	: __( 'Guests still see the button, and clicking it asks them to log in.', 'wp-ulike' );
 
 // The wizard only offers the free styles. Pro styles live in Settings.
 $all_templates = function_exists( 'wp_ulike_generate_templates_list' ) ? wp_ulike_generate_templates_list() : array();
