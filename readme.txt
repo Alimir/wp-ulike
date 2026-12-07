@@ -2,11 +2,11 @@
 Contributors: alimir
 Donate link: https://wpulike.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme
 Author: TechnoWich
-Tags: like button, like, voting, engagement, popular posts
+Tags: like button, voting, engagement, popular posts, ai
 Requires PHP: 7.3.0
 Requires at least: 6.0
 Tested up to: 7.1
-Stable tag: 5.2.8
+Stable tag: 5.2.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -113,6 +113,8 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 5. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
 
+6. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
+
 == Frequently Asked Questions ==
 
 = Do visitors need to register or login to like content? =
@@ -196,6 +198,14 @@ WP ULike stores all votes in your own database and keeps working without an inte
 **Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
 
 == Changelog ==
+
+= 5.2.9 =
+* Security: Hardened voting, the likers box, and internal file locks.
+* Improved: Guests who need to log in to vote see a tidy login prompt that fits your theme, and its link brings them back to the same page. Your own styles and custom templates keep working.
+* Added: Login Prompt options in Customize → Button: colors, icon, border, corners and spacing.
+* Changed: When only logged-in users can vote, new setups keep the like button for guests, and clicking it asks them to log in. Existing sites keep their setting.
+* Fixed: The ULike Hub panel stays on screen when the admin bar is crowded or the window is narrow.
+* Fixed: The liked color and the mobile notification layout now show in older Safari versions.
 
 = 5.2.8 =
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.

@@ -234,6 +234,39 @@ if ( ! function_exists( 'wp_ulike_is_item_viewable' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_item_exists' ) ) {
+	/**
+	 * Whether the post, comment, activity, or topic behind an id exists.
+	 *
+	 * @param int    $item_ID   Item ID.
+	 * @param string $item_type Item or button type.
+	 * @return bool
+	 */
+	function wp_ulike_item_exists( $item_ID, $item_type ) {
+		$item_ID   = absint( $item_ID );
+		$item_type = WP_Ulike_Pulse_Registry::normalize_item_type( $item_type );
+
+		if ( ! $item_ID ) {
+			return false;
+		}
+
+		switch ( $item_type ) {
+			case WP_Ulike_Pulse_Registry::ITEM_COMMENT:
+				return (bool) get_comment( $item_ID );
+
+			case WP_Ulike_Pulse_Registry::ITEM_ACTIVITY:
+				if ( ! class_exists( 'BP_Activity_Activity' ) ) {
+					return false;
+				}
+				$activity = new BP_Activity_Activity( $item_ID );
+				return ! empty( $activity->id );
+
+			default:
+				return (bool) get_post( $item_ID );
+		}
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_item_shown' ) ) {
 	/**
 	 * Whether this request renders a button for an item, or a visitor sent its token.
@@ -1064,7 +1097,10 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 			}
 
 			if( ! empty( $users_list ) ) {
-				return wp_ulike_put_template_between( $get_template, $users_list, "%START_WHILE%", "%END_WHILE%" );
+				// The template is sanitized before tokens such as %USER_NAME% are filled in,
+				// so a value like "javascript:..." could land inside an href/src. Run the
+				// final markup through kses again so URL schemes are checked on real values.
+				return wp_kses_post( wp_ulike_put_template_between( $get_template, $users_list, "%START_WHILE%", "%END_WHILE%" ) );
 			}
 		}
 
@@ -1371,7 +1407,11 @@ if( ! function_exists('wp_ulike_lock_file') ){
 	 * @return string
 	 */
 	function wp_ulike_lock_file( $item_type, $item_id ) {
-		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . 'wp-ulike-' . $item_type . '-' . $item_id . '.lock', $item_type, $item_id );
+		// The type can come from a request: keep it to [a-z0-9_-] so it can never add
+		// directory separators or dot segments to the path.
+		$file_name = 'wp-ulike-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
+
+		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . $file_name, $item_type, $item_id );
 	}
 }
 

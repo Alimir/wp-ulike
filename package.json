@@ -1,7 +1,7 @@
 {
   "name": "wp-ulike",
   "title": "WP ULike",
-  "version": "5.2.8",
+  "version": "5.2.9",
   "description": "Looking to increase user engagement on your WordPress site? WP ULike plugin lets you easily add voting buttons to your content. With customizable settings and detailed analytics, you can track user engagement, optimize your content, and build a loyal following.",
   "homepage": "https://wpulike.com",
   "repository": {
@@ -29,7 +29,7 @@
     "build:blocks:i18n": "npm run build:blocks && npm run i18n:json"
   },
   "devDependencies": {
-    "@alimir/wp-toolkit": "^2.0.1"
+    "@alimir/wp-toolkit": "^2.0.2"
   },
   "bugs": {
     "url": "https://github.com/Alimir/wp-ulike/issues"

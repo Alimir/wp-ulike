@@ -775,7 +775,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				return $group;
 			}
 
-			$group['logged_out_display_type'] = defined( 'WP_ULIKE_PRO_VERSION' ) ? 'modal' : 'alert';
+			$group['logged_out_display_type'] = defined( 'WP_ULIKE_PRO_VERSION' ) ? 'modal' : 'button';
 
 			return $group;
 		}

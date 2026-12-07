@@ -564,6 +564,107 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                             ),
                         )
                     ),
+                    // What guests see instead of the button when voting needs a login.
+                    // Targets the class on the default template and untouched old copies.
+                    array(
+                        'id'      => 'login_prompt_heading',
+                        'type'    => 'heading',
+                        'content' => esc_html__( 'Login Prompt', 'wp-ulike' ),
+                    ),
+                    array(
+                        'id'               => 'login_prompt_typography',
+                        'type'             => 'typography',
+                        'responsive'       => true,
+                        'color'            => false,
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Typography', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                        'units'            => array( 'px', 'em', 'rem' ),
+                    ),
+                    array(
+                        'id'               => 'login_prompt_color',
+                        'type'             => 'color',
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Text Color', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                    ),
+                    array(
+                        'id'               => 'login_prompt_link_color',
+                        'type'             => 'color',
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Link Color', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt a',
+                    ),
+                    array(
+                        'id'          => 'login_prompt_accent',
+                        'type'        => 'color',
+                        'title'       => esc_html__( 'Accent', 'wp-ulike' ),
+                        'subtitle'    => esc_html__( 'Tints the icon, border, and background together.', 'wp-ulike' ),
+                        'output_mode' => '--wp-ulike-prompt-accent',
+                        'output'      => '.wp_ulike_login_prompt',
+                    ),
+                    array(
+                        'id'               => 'login_prompt_icon',
+                        'type'             => 'button_set',
+                        'title'            => esc_html__( 'Icon', 'wp-ulike' ),
+                        'options'          => array(
+                            'heart' => esc_html__( 'Heart', 'wp-ulike' ),
+                            'lock'  => esc_html__( 'Lock', 'wp-ulike' ),
+                            'user'  => esc_html__( 'User', 'wp-ulike' ),
+                            'none'  => esc_html__( 'None', 'wp-ulike' ),
+                        ),
+                        'output_css'       => array(
+                            'heart' => array(
+                                array( 'selector' => '.wp_ulike_login_prompt', 'property' => '--wp-ulike-prompt-icon', 'value' => 'var(--wp-ulike-prompt-icon-heart)' ),
+                            ),
+                            'lock'  => array(
+                                array( 'selector' => '.wp_ulike_login_prompt', 'property' => '--wp-ulike-prompt-icon', 'value' => 'var(--wp-ulike-prompt-icon-lock)' ),
+                            ),
+                            'user'  => array(
+                                array( 'selector' => '.wp_ulike_login_prompt', 'property' => '--wp-ulike-prompt-icon', 'value' => 'var(--wp-ulike-prompt-icon-user)' ),
+                            ),
+                            'none'  => array(
+                                array( 'selector' => '.wp_ulike_login_prompt::before', 'property' => 'display', 'value' => 'none' ),
+                            ),
+                        ),
+                        'output_important' => true,
+                    ),
+                    array(
+                        'id'               => 'login_prompt_bg',
+                        'type'             => 'color',
+                        'output_mode'      => 'background-color',
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Background', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                    ),
+                    array(
+                        'id'               => 'login_prompt_border',
+                        'type'             => 'border',
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Border', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                        'units'            => array( 'px', 'em', 'rem' ),
+                    ),
+                    array(
+                        'id'               => 'login_prompt_radius',
+                        'type'             => 'slider',
+                        'title'            => esc_html__( 'Border Radius', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                        'output_mode'      => 'border-radius',
+                        'min'              => 0,
+                        'max'              => 40,
+                        'unit'             => 'px',
+                        'output_important' => true,
+                    ),
+                    array(
+                        'id'               => 'login_prompt_padding',
+                        'type'             => 'spacing',
+                        'responsive'       => true,
+                        'output_important' => true,
+                        'title'            => esc_html__( 'Padding', 'wp-ulike' ),
+                        'output'           => '.wp_ulike_login_prompt',
+                        'units'            => array( 'px', 'em', 'rem' ),
+                    ),
                                                         )
             );
 

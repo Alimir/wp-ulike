@@ -660,7 +660,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                     'title'   => esc_html__( 'Who Can Vote', 'wp-ulike' ),
                     'desc'    => defined( 'WP_ULIKE_PRO_VERSION' )
                         ? esc_html__( 'Everyone (default): visitors vote with one click, no account needed. Logged-in only: guests see a login popup. Set this separately for each content type.', 'wp-ulike' )
-                        : esc_html__( 'Everyone (default): visitors vote with one click, no account needed. Logged-in only: guests see a login prompt. Set this separately for each content type.', 'wp-ulike' ),
+                        : esc_html__( 'Everyone (default): visitors vote with one click, no account needed. Logged-in only: guests are asked to log in. Set this separately for each content type.', 'wp-ulike' ),
                     'options' => array(
                         'everyone'  => esc_html__( 'Everyone', 'wp-ulike' ),
                         'logged_in' => esc_html__( 'Logged-in users only', 'wp-ulike' ),
@@ -670,28 +670,23 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                     'id'         => 'logged_out_display_type',
                     'type'       => 'button_set',
                     'title'      => esc_html__( 'What Guests See', 'wp-ulike' ),
-                    'desc'       => esc_html__( 'Login prompt (recommended): show a message with a login link. Button: show the like button; clicking it asks them to log in.', 'wp-ulike' ),
+                    'desc'       => esc_html__( 'Button (recommended): keep the like button and its count; clicking it asks them to log in. Login prompt: show a message with a login link instead.', 'wp-ulike' ),
                     'options'    => array(
                         'alert'  => esc_html__( 'Login prompt', 'wp-ulike' ),
                         'button' => esc_html__( 'Button (asks on click)', 'wp-ulike' ),
                     ),
-                    'default'    => 'alert',
+                    'default'    => 'button',
                     'dependency' => array( 'enable_only_logged_in_users', '==', 'logged_in' ),
                 ),
                 'login_template' => array(
                     'id'       => 'login_template',
                     'type'     => 'code_editor',
-                    'desc'     => esc_html__( 'Allowed Variables:', 'wp-ulike' ) . ' <code>%CURRENT_PAGE_URL%</code>',
+                    'desc'     => esc_html__( 'Allowed Variables:', 'wp-ulike' ) . ' <code>%LOGIN_URL%</code> <code>%CURRENT_PAGE_URL%</code>',
                     'settings' => array(
                         'theme' => 'shadowfox',
                         'mode'  => 'htmlmixed',
                     ),
-                    'default'  => sprintf(
-                        '<p class="alert alert-info fade in" role="alert">%s<a href="%s">%s</a></p>',
-                        esc_html__( 'You need to login in order to like this post: ', 'wp-ulike' ),
-                        wp_login_url(),
-                        esc_html__( 'click here', 'wp-ulike' )
-                    ),
+                    'default'  => wp_ulike_setting_repo::getDefaultLoginTemplate(),
                     'title'      => esc_html__( 'Custom HTML Template', 'wp-ulike' ),
                     'dependency' => array( 'logged_out_display_type|enable_only_logged_in_users', '==|==', 'alert|logged_in' ),
                 ),
