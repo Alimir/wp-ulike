@@ -299,14 +299,17 @@ class wp_ulike_setting_repo {
 	 */
 	public static function getRequireLoginTemplate( $typeName ){
 		global $wp;
-		$current_url = home_url( add_query_arg( array(), $wp->request ) );
+		// Keep the query, so plain permalinks (?p=123) come back to the same page.
+		$query       = ! wp_doing_ajax() && ! empty( $_SERVER['QUERY_STRING'] ) ? '?' . wp_unslash( $_SERVER['QUERY_STRING'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- esc_url_raw() below.
+		$current_url = esc_url_raw( home_url( $wp->request . $query ) );
 		// Setting template
 		$template = self::getOption( self::getSettingKey( $typeName ) . '|login_template', self::getDefaultLoginTemplate() );
 
 		// The old default was saved with the login URL frozen at save time and
 		// no styling hook. Untouched copies, in any language, get the current one.
 		if ( preg_match( '#^\s*<p class="alert alert-info fade in" role="alert">([^<]*)<a href="([^"]*)">([^<]*)</a></p>\s*$#', $template, $legacy ) ) {
-			$is_login_url = false !== strpos( $legacy[2], 'wp-login.php' ) || untrailingslashit( $legacy[2] ) === untrailingslashit( wp_login_url() );
+			// Only the bare login link it saved; a link with its own query was chosen on purpose.
+			$is_login_url = preg_match( '#/wp-login\.php$#', $legacy[2] ) || untrailingslashit( $legacy[2] ) === untrailingslashit( wp_login_url() );
 			$template     = sprintf( self::LOGIN_TEMPLATE_MARKUP, $legacy[1], $is_login_url ? '%LOGIN_URL%' : $legacy[2], $legacy[3] );
 		}
 
