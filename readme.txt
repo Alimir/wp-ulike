@@ -200,9 +200,12 @@ WP ULike stores all votes in your own database and keeps working without an inte
 == Changelog ==
 
 = 5.2.9 =
+* Security: Hardened voting, the likers box, and internal file locks.
 * Improved: Guests who need to log in to vote see a tidy login prompt that fits your theme, and its link brings them back to the same page. Your own styles and custom templates keep working.
 * Added: Login Prompt options in Customize → Button: colors, icon, border, corners and spacing.
 * Changed: When only logged-in users can vote, new setups keep the like button for guests, and clicking it asks them to log in. Existing sites keep their setting.
+* Fixed: The ULike Hub panel stays on screen when the admin bar is crowded or the window is narrow.
+* Fixed: The liked color and the mobile notification layout now show in older Safari versions.
 
 = 5.2.8 =
 * Added: A new setup wizard that picks sensible defaults for your site, plus a "WooCommerce Shop Grids" option to show the button on product lists.
