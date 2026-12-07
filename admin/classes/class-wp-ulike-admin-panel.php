@@ -681,17 +681,12 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                 'login_template' => array(
                     'id'       => 'login_template',
                     'type'     => 'code_editor',
-                    'desc'     => esc_html__( 'Allowed Variables:', 'wp-ulike' ) . ' <code>%CURRENT_PAGE_URL%</code>',
+                    'desc'     => esc_html__( 'Allowed Variables:', 'wp-ulike' ) . ' <code>%LOGIN_URL%</code> <code>%CURRENT_PAGE_URL%</code>',
                     'settings' => array(
                         'theme' => 'shadowfox',
                         'mode'  => 'htmlmixed',
                     ),
-                    'default'  => sprintf(
-                        '<p class="alert alert-info fade in" role="alert">%s<a href="%s">%s</a></p>',
-                        esc_html__( 'You need to login in order to like this post: ', 'wp-ulike' ),
-                        wp_login_url(),
-                        esc_html__( 'click here', 'wp-ulike' )
-                    ),
+                    'default'  => wp_ulike_setting_repo::getDefaultLoginTemplate(),
                     'title'      => esc_html__( 'Custom HTML Template', 'wp-ulike' ),
                     'dependency' => array( 'logged_out_display_type|enable_only_logged_in_users', '==|==', 'alert|logged_in' ),
                 ),

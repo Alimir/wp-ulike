@@ -1105,6 +1105,8 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
             }
             echo '</div>';
 
+            $this->render_login_prompt_preview();
+
             echo '</div>';
 
             remove_filter( 'wp_ulike_add_templates_args', $hide_likers, 999 );
@@ -1282,6 +1284,24 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                 </div>
             </div>
             <?php
+        }
+
+        /**
+         * The guest login prompt as this site renders it for posts.
+         *
+         * @return void
+         */
+        protected function render_login_prompt_preview() {
+            $prompt = wp_ulike_setting_repo::getRequireLoginTemplate( 'post' );
+
+            echo '<div class="ulp-customizer-button-preview-item ulp-customizer-login-prompt-preview">';
+            echo '<p class="ulp-customizer-preview-label">' . esc_html__( 'Login Prompt', 'wp-ulike' ) . '</p>';
+            // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- passed through wp_ulike_kses().
+            echo $prompt;
+            if ( false === strpos( $prompt, 'wp_ulike_login_prompt' ) ) {
+                echo '<p class="wp-ulike-preview-not-found">' . esc_html__( 'Your custom login template does not use the wp_ulike_login_prompt class, so these styles do not apply to it.', 'wp-ulike' ) . '</p>';
+            }
+            echo '</div>';
         }
 
         /**

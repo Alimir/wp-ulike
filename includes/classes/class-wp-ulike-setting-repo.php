@@ -7,6 +7,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class wp_ulike_setting_repo {
 
+	// The original Bootstrap classes stay so selectors sites already wrote still match.
+	const LOGIN_TEMPLATE_MARKUP = '<p class="wp_ulike_login_prompt alert alert-info fade in" role="alert">%s<a href="%s">%s</a></p>';
+
 	protected static function getOption( $key, $default = NULL ){
 		$option = wp_ulike_get_option( $key );
 		// Use !== null to properly handle 0, false, and empty string values
@@ -297,17 +300,36 @@ class wp_ulike_setting_repo {
 	public static function getRequireLoginTemplate( $typeName ){
 		global $wp;
 		$current_url = home_url( add_query_arg( array(), $wp->request ) );
-		// Default template
-		$default = sprintf( '<p class="alert alert-info fade in" role="alert">%s<a href="%s">%s</a></p>', esc_html__('You need to login in order to like this post: ','wp-ulike'),
-		wp_login_url( $current_url ),
-		esc_html__('click here','wp-ulike')
-		);
 		// Setting template
-		$template = self::getOption( self::getSettingKey( $typeName ) . '|login_template', $default );
+		$template = self::getOption( self::getSettingKey( $typeName ) . '|login_template', self::getDefaultLoginTemplate() );
 
-		$template = str_replace( "%CURRENT_PAGE_URL%", $current_url, $template );
+		// The old default was saved with the login URL frozen at save time and
+		// no styling hook. Untouched copies, in any language, get the current one.
+		if ( preg_match( '#^\s*<p class="alert alert-info fade in" role="alert">([^<]*)<a href="([^"]*)">([^<]*)</a></p>\s*$#', $template, $legacy ) ) {
+			$is_login_url = false !== strpos( $legacy[2], 'wp-login.php' ) || untrailingslashit( $legacy[2] ) === untrailingslashit( wp_login_url() );
+			$template     = sprintf( self::LOGIN_TEMPLATE_MARKUP, $legacy[1], $is_login_url ? '%LOGIN_URL%' : $legacy[2], $legacy[3] );
+		}
+
+		$template = str_replace(
+			array( '%CURRENT_PAGE_URL%', '%LOGIN_URL%' ),
+			array( $current_url, wp_login_url( $current_url ) ),
+			$template
+		);
 
 		return wp_ulike_kses( $template );
+	}
+
+	/**
+	 * Default guest login prompt, with placeholders left in.
+	 *
+	 * @return string
+	 */
+	public static function getDefaultLoginTemplate(){
+		return sprintf( self::LOGIN_TEMPLATE_MARKUP,
+			esc_html__( 'You need to login in order to like this post: ', 'wp-ulike' ),
+			'%LOGIN_URL%',
+			esc_html__( 'click here', 'wp-ulike' )
+		);
 	}
 
 	/**

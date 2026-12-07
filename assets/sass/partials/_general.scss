@@ -175,3 +175,105 @@
     margin: 0;
     padding: 4px 0 0;
 }
+
+// Guest login prompt. Every rule sits in :where(), so theme, Bootstrap, and
+// custom CSS win wherever they overlap. Colors follow the text color; set
+// --wp-ulike-prompt-accent on any parent to tint it. The icon flows inline,
+// so a theme that overrides the padding cannot push it over the text.
+// Icons are masks painted in the accent color: pick a built-in one with
+// --wp-ulike-prompt-icon: var(--wp-ulike-prompt-icon-lock), or pass any url().
+$wp-ulike-prompt-accent: var(--wp-ulike-prompt-accent, currentColor);
+$wp-ulike-prompt-svg: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='";
+$wp-ulike-prompt-icons: (
+    heart: "M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z",
+    lock: "M18 8h-1V6A5 5 0 0 0 7 6v2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V10a2 2 0 0 0-2-2zm-6 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4zM9 8V6a3 3 0 0 1 6 0v2z",
+    user: "M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10zm0 2c-3.33 0-10 1.67-10 5v3h20v-3c0-3.33-6.67-5-10-5z",
+    arrow: "M12.3 5.3l1.4-1.4 8.1 8.1-8.1 8.1-1.4-1.4 5.7-5.7H3v-2h15z",
+);
+
+@function wp-ulike-prompt-icon($name) {
+    @return url("#{$wp-ulike-prompt-svg}#{map-get($wp-ulike-prompt-icons, $name)}'/%3E%3C/svg%3E");
+}
+
+@mixin wp-ulike-prompt-mask($image) {
+    -webkit-mask: $image center / contain no-repeat;
+    mask: $image center / contain no-repeat;
+}
+
+:where(.wp_ulike_login_prompt) {
+    --wp-ulike-prompt-icon-heart: #{wp-ulike-prompt-icon(heart)};
+    --wp-ulike-prompt-icon-lock: #{wp-ulike-prompt-icon(lock)};
+    --wp-ulike-prompt-icon-user: #{wp-ulike-prompt-icon(user)};
+    box-sizing: border-box;
+    margin-block: 1em;
+    padding: .75em 1.1em;
+    border: 1px solid rgba(128, 128, 128, .25);
+    border: 1px solid color-mix(in srgb, #{$wp-ulike-prompt-accent} 14%, transparent);
+    border-radius: 1em;
+    // A color, not an image, so a theme's background-color fully replaces it.
+    background-color: rgba(128, 128, 128, .06);
+    background-color: color-mix(in srgb, #{$wp-ulike-prompt-accent} 6%, transparent);
+    font-size: .9em;
+    line-height: 1.6;
+}
+
+:where(.wp_ulike_login_prompt a) {
+    font-weight: 600;
+}
+
+// Without mask support the icons would paint as solid squares, so skip them.
+@supports ((-webkit-mask: none) or (mask: none)) {
+    :where(.wp_ulike_login_prompt)::before {
+        content: "";
+        display: inline-block;
+        width: 1.15em;
+        height: 1.15em;
+        margin-inline-end: .55em;
+        vertical-align: -.2em;
+        background-color: $wp-ulike-prompt-accent;
+        @include wp-ulike-prompt-mask(var(--wp-ulike-prompt-icon, var(--wp-ulike-prompt-icon-heart)));
+    }
+
+    :where(.wp_ulike_login_prompt a)::after {
+        content: "";
+        display: inline-block;
+        width: .8em;
+        height: .8em;
+        margin-inline-start: .35em;
+        vertical-align: -.05em;
+        background-color: currentColor;
+        @include wp-ulike-prompt-mask(wp-ulike-prompt-icon(arrow));
+        transition: transform .2s ease;
+    }
+}
+
+:where(.wp_ulike_login_prompt:hover)::before {
+    animation: wp-ulike-prompt-beat .7s ease;
+}
+
+:where(.wp_ulike_login_prompt a:hover, .wp_ulike_login_prompt a:focus-visible)::after {
+    transform: translateX(.2em);
+}
+
+:where(.rtl .wp_ulike_login_prompt a, [dir="rtl"] .wp_ulike_login_prompt a)::after {
+    transform: scaleX(-1);
+}
+
+:where(.rtl .wp_ulike_login_prompt a:hover, .rtl .wp_ulike_login_prompt a:focus-visible, [dir="rtl"] .wp_ulike_login_prompt a:hover, [dir="rtl"] .wp_ulike_login_prompt a:focus-visible)::after {
+    transform: scaleX(-1) translateX(.2em);
+}
+
+@keyframes wp-ulike-prompt-beat {
+    30% { transform: scale(1.2); }
+    60% { transform: scale(.95); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :where(.wp_ulike_login_prompt:hover)::before {
+        animation: none;
+    }
+
+    :where(.wp_ulike_login_prompt a)::after {
+        transition: none;
+    }
+}
