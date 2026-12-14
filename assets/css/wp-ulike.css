@@ -696,13 +696,22 @@
   display: block;
 }
 .wp_ulike_likers_wrapper .wp-ulike-likers-list .wp-ulike-liker a > img,
+.wp_ulike_likers_wrapper .wp-ulike-likers-list .wp-ulike-liker a > .wp-ulike-avatar,
+.wp_ulike_likers_wrapper .wp-ulike-likers-list li a > img,
+.wp_ulike_likers_wrapper .wp-ulike-likers-list li a > .wp-ulike-avatar,
+.wp_ulike_likers_wrapper .tiles .wp-ulike-liker a > img,
+.wp_ulike_likers_wrapper .tiles .wp-ulike-liker a > .wp-ulike-avatar,
+.wp_ulike_likers_wrapper .tiles li a > img,
+.wp_ulike_likers_wrapper .tiles li a > .wp-ulike-avatar {
+  border-radius: 5px;
+  border: 0;
+  box-shadow: none;
+}
+.wp_ulike_likers_wrapper .wp-ulike-likers-list .wp-ulike-liker a > img,
 .wp_ulike_likers_wrapper .wp-ulike-likers-list li a > img,
 .wp_ulike_likers_wrapper .tiles .wp-ulike-liker a > img,
 .wp_ulike_likers_wrapper .tiles li a > img {
-  border-radius: 5px;
   display: block;
-  border: 0;
-  box-shadow: none;
   position: relative;
 }
 
@@ -731,8 +740,65 @@
 }
 
 .commentlist .tiles .avatar,
-.commentlist .wp-ulike-liker .avatar {
+.commentlist .tiles .wp-ulike-avatar,
+.commentlist .wp-ulike-liker .avatar,
+.commentlist .wp-ulike-liker .wp-ulike-avatar {
   left: 0 !important;
+}
+
+.wp-ulike-avatar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  width: var(--wp-ulike-avatar-size, 64px);
+  height: var(--wp-ulike-avatar-size, 64px);
+  overflow: hidden;
+  border-radius: 5px;
+  background-color: #e8eef2;
+  background-color: oklch(0.93 0.03 var(--wp-ulike-h, 230));
+  color: #3c4a55;
+  color: oklch(0.4 0.06 var(--wp-ulike-h, 230));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: calc(var(--wp-ulike-avatar-size, 64px) * 0.38);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  text-align: center;
+  text-decoration: none;
+  user-select: none;
+  vertical-align: middle;
+}
+.wp-ulike-avatar__letters {
+  position: relative;
+  z-index: 0;
+  unicode-bidi: isolate;
+  pointer-events: none;
+}
+.wp-ulike-avatar__img {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: inherit;
+  object-fit: cover;
+  opacity: 0;
+}
+.wp-ulike-avatar.is-loaded .wp-ulike-avatar__img {
+  opacity: 1;
+}
+.wp-ulike-avatar.is-loaded .wp-ulike-avatar__letters {
+  opacity: 0;
+}
+
+a .wp-ulike-avatar,
+a .wp-ulike-avatar__letters {
+  text-decoration: none;
 }
 
 .wp_ulike_thumbnail {

@@ -28,11 +28,15 @@
 
             a {
 
-                >img {
+                > img,
+                > .wp-ulike-avatar {
                     border-radius: 5px;
-                    display: block;
                     border: 0;
                     box-shadow: none;
+                }
+
+                > img {
+                    display: block;
                     position: relative;
                 }
             }
@@ -74,10 +78,73 @@
 
     .tiles,
     .wp-ulike-liker {
-        .avatar {
+        .avatar,
+        .wp-ulike-avatar {
             left: 0 !important;
         }
     }
+}
+
+// Letter avatars. Color is a pale OKLCH tint of the person's hue, inlined so a
+// theme background cannot paint over it. Lightness stays fixed, so a row of
+// people stays equally quiet.
+.wp-ulike-avatar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+    width: var(--wp-ulike-avatar-size, 64px);
+    height: var(--wp-ulike-avatar-size, 64px);
+    overflow: hidden;
+    border-radius: 5px;
+    background-color: #e8eef2;
+    background-color: oklch(0.93 0.03 var(--wp-ulike-h, 230));
+    color: #3c4a55;
+    color: oklch(0.4 0.06 var(--wp-ulike-h, 230));
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: calc(var(--wp-ulike-avatar-size, 64px) * 0.38);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.03em;
+    text-align: center;
+    text-decoration: none;
+    user-select: none;
+    vertical-align: middle;
+
+    &__letters {
+        position: relative;
+        z-index: 0;
+        unicode-bidi: isolate;
+        pointer-events: none;
+    }
+
+    &__img {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border: 0;
+        border-radius: inherit;
+        object-fit: cover;
+        opacity: 0;
+    }
+
+    &.is-loaded &__img {
+        opacity: 1;
+    }
+
+    &.is-loaded &__letters {
+        opacity: 0;
+    }
+}
+
+a .wp-ulike-avatar,
+a .wp-ulike-avatar__letters {
+    text-decoration: none;
 }
 
 .wp_ulike_thumbnail {
