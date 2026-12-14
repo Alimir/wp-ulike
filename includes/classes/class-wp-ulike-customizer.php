@@ -271,7 +271,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                                         // Include active so liked hearts pick up Normal Icon Color unless Active overrides.
                                         'output_also'      => array(
                                             array(
-                                                'selector' => '.wpulike-animated-heart .wpulike-svg-heart, .wpulike-animated-heart .wpulike-svg-heart path, .wpulike-animated-heart .wp_ulike_btn_is_active .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_btn_is_active .wpulike-svg-heart path',
+												'selector' => '.wpulike-animated-heart .wpulike-svg-heart, .wpulike-animated-heart .wpulike-svg-heart path, .wpulike-animated-heart .wp_ulike_btn_is_active .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_btn_is_active .wpulike-svg-heart path, ' . wp_ulike_mark_icon_selectors() . ', ' . wp_ulike_mark_icon_selectors( '.wp_ulike_btn_is_active' ),
                                                 'property' => 'fill',
                                             ),
                                         ),
@@ -328,7 +328,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                                         'output'           => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .wp_ulike_btn.wp_ulike_put_image:hover::after',
                                         'output_also'      => array(
                                             array(
-                                                'selector' => '.wpulike-animated-heart .wp_ulike_btn:hover .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_btn:hover .wpulike-svg-heart path',
+												'selector' => '.wpulike-animated-heart .wp_ulike_btn:hover .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_btn:hover .wpulike-svg-heart path, ' . wp_ulike_mark_icon_selectors( '.wp_ulike_btn:hover' ),
                                                 'property' => 'fill',
                                             ),
                                         ),
@@ -377,7 +377,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                                         'output_also'      => array(
                                             array(
                                                 // Higher specificity than Normal so Active Icon Color wins when both are set.
-                                                'selector' => '.wpulike-animated-heart button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-heart, .wpulike-animated-heart button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-heart path',
+												'selector' => '.wpulike-animated-heart button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-heart, .wpulike-animated-heart button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-heart path, ' . wp_ulike_mark_icon_selectors( 'button.wp_ulike_btn.wp_ulike_btn_is_active' ),
                                                 'property' => 'fill',
                                             ),
                                         ),
@@ -423,7 +423,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                                         'output'           => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class.wp_ulike_is_unliked .wp_ulike_btn.wp_ulike_put_image::after, .wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class.wp_ulike_is_already_unliked .wp_ulike_btn.wp_ulike_put_image::after',
                                         'output_also'      => array(
                                             array(
-                                                'selector' => '.wpulike-animated-heart .wp_ulike_is_unliked .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_is_unliked .wpulike-svg-heart path, .wpulike-animated-heart .wp_ulike_is_already_unliked .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_is_already_unliked .wpulike-svg-heart path',
+												'selector' => '.wpulike-animated-heart .wp_ulike_is_unliked .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_is_unliked .wpulike-svg-heart path, .wpulike-animated-heart .wp_ulike_is_already_unliked .wpulike-svg-heart, .wpulike-animated-heart .wp_ulike_is_already_unliked .wpulike-svg-heart path, ' . wp_ulike_mark_icon_selectors( '.wp_ulike_is_unliked' ) . ', ' . wp_ulike_mark_icon_selectors( '.wp_ulike_is_already_unliked' ),
                                                 'property' => 'fill',
                                             ),
                                         ),

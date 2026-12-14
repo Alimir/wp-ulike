@@ -705,7 +705,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			// Pro previews, and Pro styles stay one click away in Settings.
 			$free = (array) apply_filters(
 				'wp_ulike_setup_wizard_templates',
-				array( 'wpulike-default', 'wpulike-heart', 'wpulike-robeen', 'wpulike-animated-heart' )
+				array( 'wpulike-default', 'wpulike-heart', 'wpulike-robeen', 'wpulike-animated-heart', 'wpulike-crown', 'wpulike-confetti' )
 			);
 
 			$list = (array) wp_ulike_generate_templates_list();

@@ -1,0 +1,214 @@
+/**
+ * Crown is a round seal. The count stands beside it.
+ * Liking draws a gold ring from the top and fills the crown.
+ * The transition sits on .wp_ulike_btn_is_active, so a reload stays still.
+ * Hover does not repaint a liked seal.
+ */
+
+.wpulike-crown {
+  --wpulike-crown: #a16207;
+
+  .wp_ulike_general_class {
+    align-items: center;
+    gap: 8px;
+  }
+
+  .wpulike-crown-seal,
+  .wpulike-mark {
+    display: grid;
+    place-items: center;
+  }
+
+  .wpulike-crown-seal {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  .wpulike-crown-ring {
+    position: absolute;
+    inset: 0;
+    width: 44px;
+    height: 44px;
+    overflow: visible;
+  }
+
+  .wpulike-crown-ring circle {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.5;
+  }
+
+  .wpulike-crown-track {
+    opacity: 0.7;
+    transition: opacity 180ms ease;
+  }
+
+  .wpulike-crown-draw {
+    stroke-dasharray: 125.66;
+    stroke-dashoffset: 125.66;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: rotate(-90deg);
+    transition: stroke-dashoffset 0s;
+  }
+
+  .wpulike-mark {
+    position: relative;
+    z-index: 1;
+    width: 22px;
+    height: 22px;
+  }
+
+  .wpulike-svg-mark {
+    grid-area: 1 / 1;
+    width: 22px;
+    height: 22px;
+    display: block;
+    fill: currentColor;
+    transition: transform 180ms ease, opacity 140ms ease;
+
+    path {
+      fill: inherit;
+    }
+  }
+
+  .wpulike-svg-mark-on {
+    opacity: 0;
+  }
+
+  .count-box {
+    margin: 0;
+    color: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    white-space: nowrap;
+  }
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  box-shadow: none;
+  color: var(--wpulike-crown);
+  overflow: visible;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background: transparent;
+    text-decoration: none;
+  }
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) {
+  .wpulike-svg-mark {
+    transform: translateY(-2px);
+  }
+
+  .wpulike-crown-track {
+    opacity: 1;
+  }
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
+  background: transparent;
+  color: var(--wpulike-crown);
+
+  .wpulike-crown-track {
+    opacity: 0;
+  }
+
+  .wpulike-crown-draw {
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wpulike-svg-mark-off {
+    opacity: 0;
+  }
+
+  .wpulike-svg-mark-on {
+    opacity: 1;
+  }
+
+  .wpulike-svg-mark {
+    transform: scale(1.12);
+    transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms ease;
+  }
+}
+
+.wpulike-crown .wp_ulike_btn_is_active ~ .count-box,
+.wpulike-crown .wp_ulike_is_liked .count-box,
+.wpulike-crown .wp_ulike_is_already_liked .count-box {
+  color: var(--wpulike-crown);
+}
+
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn {
+  background-image: none;
+}
+
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn span,
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn svg {
+  visibility: visible;
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+:where(.dark, .is-dark, .dark-mode, [data-theme="dark"], [data-color-mode="dark"]) .wpulike-crown {
+  --wpulike-crown: #f6d98a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpulike-crown .wpulike-svg-mark,
+  .wpulike-crown .wpulike-crown-draw,
+  .wpulike-crown .wpulike-crown-track,
+  .wpulike.wpulike-crown button.wp_ulike_btn {
+    transition: none;
+  }
+}
+
+#buddypress #activity-stream .activity-meta,
+#buddypress #activity-stream .activity-comments,
+#buddypress #activity-stream .activity-inner,
+#bbpress-forums .bbp-reply-content,
+#bbpress-forums .bbp-topic-content,
+#bbpress-forums .bbp-forum-content {
+  .wpulike-crown button.wp_ulike_btn {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    box-shadow: none;
+    color: var(--wpulike-crown);
+  }
+
+  .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+  .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
+    background: transparent;
+    color: var(--wpulike-crown);
+  }
+}
