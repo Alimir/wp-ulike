@@ -181,11 +181,12 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .wpulike-crown .wpulike-svg-mark,
-  .wpulike-crown .wpulike-crown-draw,
-  .wpulike-crown .wpulike-crown-track,
+  .wpulike.wpulike-crown .wpulike-svg-mark,
+  .wpulike.wpulike-crown .wpulike-crown-draw,
+  .wpulike.wpulike-crown .wpulike-crown-track,
   .wpulike.wpulike-crown button.wp_ulike_btn {
-    transition: none;
+    transition: none !important;
+    animation: none !important;
   }
 }
 

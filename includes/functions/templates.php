@@ -58,7 +58,7 @@ if( ! function_exists( 'wp_ulike_generate_templates_list' ) ){
 			'wpulike-confetti' => array(
 				'name'            => esc_html__('Confetti', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_confetti_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/confetti.svg?v=6',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/confetti.svg?v=8',
 				'is_text_support' => false
 			)
 		);
@@ -506,7 +506,7 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 	/**
 	 * Confetti. A large count with the popper on its shoulder.
-	 * Liking turns the count rose and opens a four-color arc.
+	 * Liking grows the popper and opens a fan of paper that stays.
 	 * Icon paths are Phosphor Icons (MIT).
 	 *
 	 * @param array $wp_ulike_template Template args.
@@ -540,7 +540,7 @@ if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 					<span class="wpulike-mark" aria-hidden="true">
 						<svg class="wpulike-svg-mark wpulike-svg-mark-off" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $off ); ?>"/></svg>
 						<svg class="wpulike-svg-mark wpulike-svg-mark-on" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $on ); ?>"/></svg>
-						<span class="wpulike-confetti-arc"><i></i><i></i><i></i><i></i><i></i><i></i></span>
+						<span class="wpulike-confetti-arc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
 					</span>
 				</button>
 				<?php do_action( 'wp_ulike_after_up_vote_button', $wp_ulike_template ); ?>

@@ -1,12 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="120" height="56" viewBox="0 0 120 56" fill="none">
-  <text x="2" y="42" fill="#9f1239" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="700">12</text>
-  <circle cx="58" cy="18" r="3.5" fill="#e11d48"/>
-  <rect x="70" y="10" width="3" height="8" rx="1" fill="#f97316" transform="rotate(24 71.5 14)"/>
-  <path d="M86 16l5 8h-10z" fill="#eab308"/>
-  <rect x="96" y="24" width="3" height="8" rx="1" fill="#be123c" transform="rotate(-28 97.5 28)"/>
-  <circle cx="112" cy="34" r="3" fill="#fb7185"/>
-  <rect x="80" y="32" width="3" height="7" rx="1" fill="#f59e0b" transform="rotate(-36 81.5 35.5)"/>
-  <g transform="translate(46 28) scale(0.07)" fill="#9f1239">
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="64" viewBox="0 0 120 64" fill="none">
+  <text x="2" y="46" fill="#9f1239" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif" font-size="22" font-weight="700">12</text>
+  <circle cx="52" cy="14" r="3" fill="#e11d48"/>
+  <rect x="62" y="6" width="2.5" height="9" rx="1" fill="#f97316" transform="rotate(28 63.2 10.5)"/>
+  <path d="M74 8l4.5 7h-9z" fill="#eab308"/>
+  <rect x="86" y="12" width="2.5" height="10" rx="1" fill="#be123c" transform="rotate(-24 87.2 17)"/>
+  <circle cx="100" cy="18" r="3.2" fill="#fb7185"/>
+  <rect x="108" y="26" width="3" height="8" rx="1" fill="#f59e0b" transform="rotate(18 109.5 30)"/>
+  <circle cx="78" cy="22" r="2.2" fill="#7dd3fc"/>
+  <rect x="92" y="28" width="7" height="4" rx="1" fill="#c4b5fd" transform="rotate(-16 95.5 30)"/>
+  <rect x="58" y="24" width="2" height="8" rx="1" fill="#fde68a" transform="rotate(-40 59 28)"/>
+  <g transform="translate(44 34) scale(0.07)" fill="#e11d48">
     <path d="M111.49,52.63a15.8,15.8,0,0,0-26,5.77L33,202.78A15.83,15.83,0,0,0,47.76,224a16,16,0,0,0,5.46-1l144.37-52.5a15.8,15.8,0,0,0,5.78-26ZM65.14,161.13l19.2-52.79,63.32,63.32-52.8,19.2ZM160,72a37.8,37.8,0,0,1,3.84-15.58C169.14,45.83,179.14,40,192,40c6.7,0,11-2.29,13.65-7.21A22,22,0,0,0,208,23.94,8,8,0,0,1,224,24c0,12.86-8.52,32-32,32-6.7,0-11,2.29-13.65,7.21A22,22,0,0,0,176,72.06,8,8,0,0,1,160,72ZM136,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm101.66,82.34a8,8,0,1,1-11.32,11.31l-16-16a8,8,0,0,1,11.32-11.32Zm4.87-42.75-24,8a8,8,0,0,1-5.06-15.18l24-8a8,8,0,0,1,5.06,15.18Z"/>
   </g>
 </svg>
