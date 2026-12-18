@@ -1,206 +1,140 @@
 /**
- * Confetti. The count leads. A like grows the popper and opens a fan
- * of paper that stays. The motion is a transition on the existing
- * active class, so a page that is already liked does not replay it.
- * Hover does not repaint a liked count.
+ * Confetti. Paper with gravity.
+ * A like fires the popper: it winds up, kicks back, and throws seven
+ * pieces of paper that arc up and then fall. They land on the floor under
+ * the count and stay there, so the liked state is a little spilled party.
+ * The resting state is the landed paper, so a reload stays still.
+ * The layout and the count come from _celebration.scss.
  */
 
 .wpulike-confetti {
-  --wpulike-confetti: #9f1239;
-  --wpulike-confetti-icon: #e11d48;
-  --wpulike-tip: -14deg;
+  --wpulike-accent: #be123c;
+  --wpulike-dir: 1;
   --wpulike-chip-1: #e11d48;
   --wpulike-chip-2: #f97316;
   --wpulike-chip-3: #eab308;
   --wpulike-chip-4: #be123c;
   --wpulike-chip-5: #fb7185;
-  --wpulike-chip-6: #f59e0b;
-  --wpulike-chip-7: #c4b5fd;
+  --wpulike-chip-6: #14b8a6;
+  --wpulike-chip-7: #8b5cf6;
 
   .wpulike-mark {
-    position: relative;
-    display: grid;
-    place-items: center;
-    flex: none;
-    width: 22px;
-    height: 22px;
-    color: inherit;
-    pointer-events: none;
-    transition: color 180ms ease;
+    transform-origin: 35% 80%;
   }
 
-  .wpulike-svg-mark {
-    grid-area: 1 / 1;
-    width: 22px;
-    height: 22px;
-    display: block;
-    fill: currentColor;
-    transform-origin: 40% 80%;
-    transition: transform 0s, opacity 140ms ease;
-
-    path {
-      fill: inherit;
-    }
-  }
-
-  .wpulike-svg-mark-on {
-    opacity: 0;
-  }
-
-  .count-box {
-    margin: 0;
-    color: inherit;
-    font-size: 22px;
-    font-weight: 700;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: -0.03em;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .wpulike-confetti-arc {
+  // The muzzle. Every piece starts here and is placed from here.
+  .wpulike-confetti-burst {
     position: absolute;
-    left: 78%;
-    top: 18%;
+    inset-inline-start: 30px;
+    top: 14px;
+    z-index: 2;
     width: 0;
     height: 0;
-    z-index: 2;
-  }
 
-  .wpulike-confetti-arc i {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: block;
-    width: 12px;
-    height: 12px;
-    margin: -6px 0 0 -6px;
-    padding: 0;
-    border-radius: 2px;
-    background: var(--c);
-    font-style: normal;
-    line-height: 0;
-    opacity: 0;
-    pointer-events: none;
-    transform: scale(0.2);
-    transform-origin: center;
-    transition: transform 0s, opacity 0s;
-  }
+    // The shockwave leaves the muzzle once, on a click.
+    &::before {
+      content: "";
+      position: absolute;
+      left: -14px;
+      top: -14px;
+      width: 28px;
+      height: 28px;
+      border: 2px solid var(--wpulike-chip-1);
+      border-radius: 50%;
+      opacity: 0;
+      transform: scale(0.3);
+    }
 
-  .wpulike-confetti-arc i:nth-child(even) {
-    width: 7px;
-    height: 18px;
-    margin: -9px 0 0 -3px;
-    border-radius: 2px;
-  }
+    i {
+      position: absolute;
+      left: 0;
+      top: 0;
+      display: block;
+      width: 6px;
+      height: 10px;
+      margin: -5px 0 0 -3px;
+      padding: 0;
+      border-radius: 1px;
+      background: var(--c);
+      font-style: normal;
+      line-height: 0;
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.2);
+      transition: transform 260ms ease, opacity 200ms ease;
+    }
 
-  .wpulike-confetti-arc i:nth-child(3),
-  .wpulike-confetti-arc i:nth-child(6) {
-    width: 14px;
-    height: 14px;
-    margin: -7px 0 0 -7px;
-    border-radius: 0;
-    clip-path: polygon(50% 0, 100% 100%, 0 100%);
-  }
+    i:nth-child(3n) {
+      width: 8px;
+      height: 8px;
+      margin: -4px 0 0 -4px;
+      border-radius: 50%;
+    }
 
-  .wpulike-confetti-arc i:nth-child(1) { --x: 26px; --y: -8px; --r: -16deg; --d: 0ms; --c: var(--wpulike-chip-1); }
-  .wpulike-confetti-arc i:nth-child(2) { --x: 50px; --y: -2px; --r: 26deg; --d: 40ms; --c: var(--wpulike-chip-2); }
-  .wpulike-confetti-arc i:nth-child(3) { --x: 74px; --y: 8px; --r: 10deg; --d: 70ms; --c: var(--wpulike-chip-3); }
-  .wpulike-confetti-arc i:nth-child(4) { --x: 96px; --y: 18px; --r: -22deg; --d: 50ms; --c: var(--wpulike-chip-4); }
-  .wpulike-confetti-arc i:nth-child(5) { --x: 40px; --y: 18px; --r: 18deg; --d: 90ms; --c: var(--wpulike-chip-5); }
-  .wpulike-confetti-arc i:nth-child(6) { --x: 62px; --y: -10px; --r: -6deg; --d: 20ms; --c: var(--wpulike-chip-6); }
-  .wpulike-confetti-arc i:nth-child(7) { --x: 18px; --y: 8px; --r: 32deg; --d: 30ms; --c: var(--wpulike-chip-7); }
-}
+    i:nth-child(4) {
+      width: 9px;
+      height: 8px;
+      margin: -4px 0 0 -4.5px;
+      border-radius: 0;
+      clip-path: polygon(50% 0, 100% 100%, 0 100%);
+    }
 
-.wpulike.wpulike-confetti button.wp_ulike_btn {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  width: auto;
-  min-width: 44px;
-  min-height: 44px;
-  flex: 0 0 auto;
-  padding: 8px 2px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  overflow: visible;
-  white-space: nowrap;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 180ms ease;
-
-  &:hover,
-  &:focus,
-  &:focus-visible {
-    background: transparent;
-    text-decoration: none;
+    // --ax/--ay: the top of the arc. --x/--y/--r: where the piece lands.
+    i:nth-child(1) { --ax: 6px;  --ay: -24px; --ar: 140deg;  --x: 14px; --y: 26px; --r: -18deg; --d: 0ms;  --c: var(--wpulike-chip-1); }
+    i:nth-child(2) { --ax: 20px; --ay: -30px; --ar: -120deg; --x: 24px; --y: 24px; --r: 30deg;  --d: 40ms; --c: var(--wpulike-chip-2); }
+    i:nth-child(3) { --ax: 34px; --ay: -26px; --ar: 200deg;  --x: 33px; --y: 27px; --r: 12deg;  --d: 70ms; --c: var(--wpulike-chip-3); }
+    i:nth-child(4) { --ax: 46px; --ay: -18px; --ar: -160deg; --x: 43px; --y: 24px; --r: -28deg; --d: 30ms; --c: var(--wpulike-chip-4); }
+    i:nth-child(5) { --ax: 14px; --ay: -12px; --ar: 90deg;   --x: 20px; --y: 28px; --r: 62deg;  --d: 90ms; --c: var(--wpulike-chip-5); }
+    i:nth-child(6) { --ax: 28px; --ay: -34px; --ar: -200deg; --x: 38px; --y: 28px; --r: -52deg; --d: 20ms; --c: var(--wpulike-chip-6); }
+    i:nth-child(7) { --ax: 54px; --ay: -8px;  --ar: 180deg;  --x: 52px; --y: 26px; --r: 22deg;  --d: 60ms; --c: var(--wpulike-chip-7); }
   }
 }
 
-.wpulike.wpulike-confetti button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-svg-mark {
-  transform: translateY(-2px);
-  transition: transform 160ms ease, opacity 140ms ease;
+// Mirror the popper too, so it still points at the paper.
+[dir="rtl"] .wpulike-confetti {
+  --wpulike-dir: -1;
+
+  .wpulike-svg-mark {
+    transform: scaleX(-1);
+  }
 }
 
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
-  background: transparent;
-  color: var(--wpulike-confetti);
-
-  .wpulike-svg-mark-off {
-    opacity: 0;
-  }
-
-  .wpulike-svg-mark-on {
-    opacity: 1;
-  }
-
   .wpulike-mark {
-    color: var(--wpulike-confetti-icon);
+    transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
   }
 
-  .wpulike-svg-mark {
-    transform: translateY(-4px) rotate(-14deg) scale(1.55);
-    transition: transform 560ms cubic-bezier(0.22, 1.4, 0.36, 1), opacity 160ms ease;
-  }
-
-  .wpulike-confetti-arc i {
+  .wpulike-confetti-burst i {
     opacity: 1;
-    transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
-    transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--d), opacity 240ms ease var(--d);
+    transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
+    transition: transform 0s, opacity 0s;
   }
 }
 
-[dir="rtl"] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark,
-[dir="rtl"] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark {
-  transform: translateY(-4px) rotate(14deg) scale(1.55);
-}
-
-[dir="rtl"] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-arc i,
-[dir="rtl"] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-confetti-arc i {
-  transform: translate(calc(var(--x) * -1), var(--y)) rotate(calc(var(--r) * -1)) scale(1);
-}
-
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn {
-  background-image: none;
-}
-
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-svg-mark {
+// A click is in flight: the popper buzzes like it is about to go.
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-mark {
   animation: wpulike-confetti-buzz 140ms linear infinite;
 }
 
-[dir="rtl"] .wpulike-confetti {
-  --wpulike-tip: 14deg;
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
+  opacity: 0.55;
 }
 
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark {
-  animation: wpulike-confetti-buzz-on 140ms linear infinite;
+// The moment. Only a click adds .wp_ulike_is_liked.
+.wpulike.wpulike-confetti .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active {
+  .wpulike-mark {
+    animation: wpulike-confetti-fire 640ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  }
+
+  .wpulike-confetti-burst::before {
+    animation: wpulike-confetti-wave 520ms ease-out 170ms backwards;
+  }
+
+  .wpulike-confetti-burst i {
+    animation: wpulike-confetti-toss 1050ms linear calc(170ms + var(--d)) both;
+  }
 }
 
 @keyframes wpulike-confetti-buzz {
@@ -222,77 +156,75 @@
   }
 }
 
-@keyframes wpulike-confetti-buzz-on {
-  0%,
+@keyframes wpulike-confetti-fire {
+  0% {
+    transform: none;
+  }
+
+  22% {
+    transform: translate(1px, 2px) rotate(calc(8deg * var(--wpulike-dir))) scale(1.04, 0.86);
+  }
+
+  44% {
+    transform: translate(-1px, -3px) rotate(calc(-24deg * var(--wpulike-dir))) scale(0.94, 1.26);
+  }
+
+  72% {
+    transform: rotate(calc(-9deg * var(--wpulike-dir))) scale(1.16);
+  }
+
   100% {
-    transform: translateY(-4px) rotate(var(--wpulike-tip)) scale(1.55);
-  }
-
-  25% {
-    transform: translateY(-5px) translateX(-1.5px) rotate(calc(var(--wpulike-tip) - 5deg)) scale(1.55);
-  }
-
-  50% {
-    transform: translateY(-3px) translateX(1.5px) rotate(calc(var(--wpulike-tip) + 5deg)) scale(1.55);
-  }
-
-  75% {
-    transform: translateY(-4px) translateX(-1px) rotate(calc(var(--wpulike-tip) - 3deg)) scale(1.55);
+    transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
   }
 }
 
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn span,
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn svg,
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn i {
-  visibility: visible;
+@keyframes wpulike-confetti-wave {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
 }
 
-.wpulike.wpulike-confetti button.wp_ulike_btn:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+// Up fast, then down slow: ease-out to the apex, ease-in to the floor.
+@keyframes wpulike-confetti-toss {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.3);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+
+  6% {
+    opacity: 1;
+  }
+
+  38% {
+    transform: translate(calc(var(--ax) * var(--wpulike-dir)), var(--ay)) rotate(calc(var(--ar) * var(--wpulike-dir))) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+
+  86% {
+    transform: translate(calc(var(--x) * var(--wpulike-dir)), calc(var(--y) + 2px)) rotate(calc(var(--r) * var(--wpulike-dir) + 20deg)) scale(1);
+    animation-timing-function: ease-out;
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
+  }
 }
 
 :where(.dark, .is-dark, .dark-mode, [data-theme="dark"], [data-color-mode="dark"]) .wpulike-confetti {
-  --wpulike-confetti: #fb7185;
-  --wpulike-confetti-icon: #fecdd3;
+  --wpulike-accent: #fb7185;
   --wpulike-chip-1: #fecdd3;
   --wpulike-chip-2: #fdba74;
   --wpulike-chip-3: #fde68a;
   --wpulike-chip-4: #fda4af;
   --wpulike-chip-5: #fb7185;
-  --wpulike-chip-6: #fde68a;
-  --wpulike-chip-7: #ddd6fe;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wpulike.wpulike-confetti .wpulike-svg-mark,
-  .wpulike.wpulike-confetti .wpulike-confetti-arc i,
-  .wpulike.wpulike-confetti button.wp_ulike_btn {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-
-#buddypress #activity-stream .activity-meta,
-#buddypress #activity-stream .activity-comments,
-#buddypress #activity-stream .activity-inner,
-#bbpress-forums .bbp-reply-content,
-#bbpress-forums .bbp-topic-content,
-#bbpress-forums .bbp-forum-content {
-  .wpulike-confetti button.wp_ulike_btn {
-    width: auto;
-    min-height: 44px;
-    padding: 8px 2px;
-    border: 0;
-    border-radius: 0;
-    background: transparent;
-    box-shadow: none;
-    font-size: initial;
-  }
-
-  .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-  .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
-    background: transparent;
-    color: var(--wpulike-confetti);
-  }
+  --wpulike-chip-6: #5eead4;
+  --wpulike-chip-7: #c4b5fd;
 }

@@ -58,7 +58,7 @@ if( ! function_exists( 'wp_ulike_generate_templates_list' ) ){
 			'wpulike-confetti' => array(
 				'name'            => esc_html__('Confetti', 'wp-ulike'),
 				'callback'        => 'wp_ulike_set_confetti_template',
-				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/confetti.svg?v=8',
+				'symbol'          => WP_ULIKE_ASSETS_URL . '/img/templates/confetti.svg?v=9',
 				'is_text_support' => false
 			)
 		);
@@ -449,7 +449,7 @@ if ( ! function_exists( 'wp_ulike_mark_icon_selectors' ) ) {
 
 if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 	/**
-	 * Crown. A round gold seal. The count sits beside it, not inside it.
+	 * Crown. A coronation: the ring closes, the crown drops, three jewels glint.
 	 * Icon paths are Phosphor Icons (MIT).
 	 *
 	 * @param array $wp_ulike_template Template args.
@@ -477,7 +477,7 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 						echo $up_vote_inner_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_ulike_kses() in WP_Ulike_Cta_Template.
 						do_action( 'wp_ulike_inside_like_button', $wp_ulike_template );
 					?>
-					<span class="wpulike-crown-seal" aria-hidden="true">
+					<span class="wpulike-stage" aria-hidden="true">
 						<svg class="wpulike-crown-ring" viewBox="0 0 44 44" focusable="false">
 							<circle class="wpulike-crown-track" cx="22" cy="22" r="20"></circle>
 							<circle class="wpulike-crown-draw" cx="22" cy="22" r="20"></circle>
@@ -486,14 +486,15 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 							<svg class="wpulike-svg-mark wpulike-svg-mark-off" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $off ); ?>"/></svg>
 							<svg class="wpulike-svg-mark wpulike-svg-mark-on" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $on ); ?>"/></svg>
 						</span>
+						<span class="wpulike-crown-gems"><i></i><i></i><i></i></span>
 					</span>
+					<?php
+						if ( ! empty( $display_counters ) ) {
+							printf( '<span class="count-box wp_ulike_counter_up" data-ulike-counter-value="%s"></span>', esc_attr( $formatted_total_likes ) );
+						}
+					?>
 				</button>
-				<?php
-					if ( ! empty( $display_counters ) ) {
-						printf( '<span class="count-box wp_ulike_counter_up" data-ulike-counter-value="%s"></span>', esc_attr( $formatted_total_likes ) );
-					}
-					do_action( 'wp_ulike_after_up_vote_button', $wp_ulike_template );
-				?>
+				<?php do_action( 'wp_ulike_after_up_vote_button', $wp_ulike_template ); ?>
 			</div>
 		<?php do_action( 'wp_ulike_inside_template', $wp_ulike_template ); ?>
 		</div>
@@ -505,8 +506,8 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 
 if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 	/**
-	 * Confetti. A large count with the popper on its shoulder.
-	 * Liking grows the popper and opens a fan of paper that stays.
+	 * Confetti. Paper with gravity: the popper fires, the paper falls and
+	 * lands under the count, where it stays.
 	 * Icon paths are Phosphor Icons (MIT).
 	 *
 	 * @param array $wp_ulike_template Template args.
@@ -533,15 +534,19 @@ if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 					<?php
 						echo $up_vote_inner_text; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Filtered with wp_ulike_kses() in WP_Ulike_Cta_Template.
 						do_action( 'wp_ulike_inside_like_button', $wp_ulike_template );
+					?>
+					<span class="wpulike-stage" aria-hidden="true">
+						<span class="wpulike-mark">
+							<svg class="wpulike-svg-mark wpulike-svg-mark-off" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $off ); ?>"/></svg>
+							<svg class="wpulike-svg-mark wpulike-svg-mark-on" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $on ); ?>"/></svg>
+						</span>
+						<span class="wpulike-confetti-burst"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+					</span>
+					<?php
 						if ( ! empty( $display_counters ) ) {
 							printf( '<span class="count-box wp_ulike_counter_up" data-ulike-counter-value="%s"></span>', esc_attr( $formatted_total_likes ) );
 						}
 					?>
-					<span class="wpulike-mark" aria-hidden="true">
-						<svg class="wpulike-svg-mark wpulike-svg-mark-off" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $off ); ?>"/></svg>
-						<svg class="wpulike-svg-mark wpulike-svg-mark-on" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $on ); ?>"/></svg>
-						<span class="wpulike-confetti-arc"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-					</span>
 				</button>
 				<?php do_action( 'wp_ulike_after_up_vote_button', $wp_ulike_template ); ?>
 			</div>

@@ -669,28 +669,245 @@
   }
 }
 /**
- * Crown is a round seal. The count stands beside it.
- * Liking draws a gold ring from the top and fills the crown.
- * The transition sits on .wp_ulike_btn_is_active, so a reload stays still.
- * Hover does not repaint a liked seal.
+ * Shared grammar for the celebration templates (Crown, Confetti).
+ *
+ * One control: a 44px stage with the mark, then the count, all inside a
+ * single button. Quiet until liked, then it takes the template's accent.
+ *
+ * Two rules keep these safe to ship without script changes:
+ * - The resting "liked" look is plain CSS on .wp_ulike_btn_is_active, so a
+ *   page that is already liked loads still.
+ * - The one-time moment is a keyframe on .wp_ulike_is_liked, a class only the
+ *   click handler adds. A reload never replays it.
+ *
+ * Each template sets --wpulike-accent (text and ring) and draws its own moment.
  */
-.wpulike-crown {
-  --wpulike-crown: #a16207;
-}
-.wpulike-crown .wp_ulike_general_class {
+.wpulike-crown .wp_ulike_general_class,
+.wpulike-confetti .wp_ulike_general_class {
   align-items: center;
-  gap: 8px;
 }
-.wpulike-crown .wpulike-crown-seal,
-.wpulike-crown .wpulike-mark {
+.wpulike-crown .wpulike-stage,
+.wpulike-confetti .wpulike-stage {
+  position: relative;
   display: grid;
   place-items: center;
-}
-.wpulike-crown .wpulike-crown-seal {
-  position: relative;
+  flex: none;
   width: 44px;
   height: 44px;
   pointer-events: none;
+}
+.wpulike-crown .wpulike-mark,
+.wpulike-confetti .wpulike-mark {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.wpulike-crown .wpulike-svg-mark,
+.wpulike-confetti .wpulike-svg-mark {
+  grid-area: 1/1;
+  display: block;
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  transition: opacity 140ms ease;
+}
+.wpulike-crown .wpulike-svg-mark path,
+.wpulike-confetti .wpulike-svg-mark path {
+  fill: inherit;
+}
+.wpulike-crown .wpulike-svg-mark-on,
+.wpulike-confetti .wpulike-svg-mark-on {
+  opacity: 0;
+}
+.wpulike-crown .count-box,
+.wpulike-confetti .count-box {
+  margin: 0;
+  color: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn,
+.wpulike.wpulike-confetti button.wp_ulike_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: initial;
+  line-height: 1;
+  overflow: visible;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.wpulike.wpulike-crown button.wp_ulike_btn:hover, .wpulike.wpulike-crown button.wp_ulike_btn:focus, .wpulike.wpulike-crown button.wp_ulike_btn:focus-visible,
+.wpulike.wpulike-confetti button.wp_ulike_btn:hover,
+.wpulike.wpulike-confetti button.wp_ulike_btn:focus,
+.wpulike.wpulike-confetti button.wp_ulike_btn:focus-visible {
+  background: transparent;
+  text-decoration: none;
+}
+.wpulike.wpulike-crown button.wp_ulike_btn:focus-visible,
+.wpulike.wpulike-confetti button.wp_ulike_btn:focus-visible {
+  outline: 2px solid var(--wpulike-accent);
+  outline-offset: 2px;
+}
+.wpulike.wpulike-crown button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-mark,
+.wpulike.wpulike-confetti button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-mark {
+  transform: translateY(-2px);
+}
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
+  background: transparent;
+  color: var(--wpulike-accent);
+}
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-off, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-off, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-off,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-off,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-off,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-off {
+  opacity: 0;
+}
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-on, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-on, .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-on,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-on,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-on,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-on {
+  opacity: 1;
+}
+
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn,
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn {
+  background-image: none;
+}
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn span,
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn svg,
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn i,
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn span,
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn svg,
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn i {
+  visibility: visible;
+}
+
+.wpulike-crown .wp_ulike_is_liked .count-box,
+.wpulike-confetti .wp_ulike_is_liked .count-box {
+  animation: wpulike-count-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 160ms backwards;
+}
+
+.wpulike-crown .wp_ulike_is_unliked .count-box,
+.wpulike-confetti .wp_ulike_is_unliked .count-box {
+  animation: wpulike-count-fall 260ms ease-out backwards;
+}
+
+@keyframes wpulike-count-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes wpulike-count-fall {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wpulike.wpulike-crown *,
+  .wpulike.wpulike-crown *::before,
+  .wpulike.wpulike-crown *::after,
+  .wpulike.wpulike-confetti *,
+  .wpulike.wpulike-confetti *::before,
+  .wpulike.wpulike-confetti *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn,
+#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn,
+#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn,
+#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn,
+#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn,
+#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn,
+#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn,
+#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn,
+#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn,
+#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn,
+#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn,
+#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn {
+  width: auto;
+  min-height: 44px;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+}
+#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
+  background: transparent;
+  color: var(--wpulike-accent);
+}
+
+/**
+ * Crown. A coronation.
+ * Hover draws the first quarter of a gold ring: an invitation.
+ * A like closes the ring while the crown drops onto it, and the three
+ * jewels catch the light one after another. The resting state is the
+ * closed ring and a filled crown, so a reload stays still.
+ * The layout and the count come from _celebration.scss.
+ */
+.wpulike-crown {
+  --wpulike-accent: #a16207;
+  --wpulike-glint: #eab308;
+}
+.wpulike-crown .wpulike-stage::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--wpulike-accent) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 500ms ease 200ms;
 }
 .wpulike-crown .wpulike-crown-ring {
   position: absolute;
@@ -701,89 +918,60 @@
 }
 .wpulike-crown .wpulike-crown-ring circle {
   fill: none;
-  stroke: currentColor;
   stroke-width: 1.5;
 }
 .wpulike-crown .wpulike-crown-track {
-  opacity: 0.7;
+  stroke: currentColor;
+  opacity: 0.3;
   transition: opacity 180ms ease;
 }
 .wpulike-crown .wpulike-crown-draw {
+  stroke: var(--wpulike-accent);
   stroke-dasharray: 125.66;
   stroke-dashoffset: 125.66;
   stroke-linecap: round;
   transform-box: fill-box;
   transform-origin: center;
   transform: rotate(-90deg);
-  transition: stroke-dashoffset 0s;
+  transition: stroke-dashoffset 300ms ease;
 }
-.wpulike-crown .wpulike-mark {
-  position: relative;
-  z-index: 1;
-  width: 22px;
-  height: 22px;
+.wpulike-crown .wpulike-crown-gems {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
 }
-.wpulike-crown .wpulike-svg-mark {
-  grid-area: 1/1;
-  width: 22px;
-  height: 22px;
+.wpulike-crown .wpulike-crown-gems i {
+  position: absolute;
   display: block;
-  fill: currentColor;
-  transition: transform 180ms ease, opacity 140ms ease;
-}
-.wpulike-crown .wpulike-svg-mark path {
-  fill: inherit;
-}
-.wpulike-crown .wpulike-svg-mark-on {
+  width: 12px;
+  height: 12px;
+  margin: -6px 0 0 -6px;
+  background: var(--wpulike-glint);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
   opacity: 0;
+  transform: scale(0);
 }
-.wpulike-crown .count-box {
-  margin: 0;
-  color: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
+.wpulike-crown .wpulike-crown-gems i:nth-child(1) {
+  left: 12.3px;
+  top: 17.5px;
 }
-
-.wpulike.wpulike-crown button.wp_ulike_btn {
-  display: inline-grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  min-width: 44px;
-  min-height: 44px;
-  flex: 0 0 auto;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: none;
-  color: var(--wpulike-crown);
-  overflow: visible;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 180ms ease;
+.wpulike-crown .wpulike-crown-gems i:nth-child(2) {
+  left: 22px;
+  top: 14.9px;
 }
-.wpulike.wpulike-crown button.wp_ulike_btn:hover, .wpulike.wpulike-crown button.wp_ulike_btn:focus, .wpulike.wpulike-crown button.wp_ulike_btn:focus-visible {
-  background: transparent;
-  text-decoration: none;
+.wpulike-crown .wpulike-crown-gems i:nth-child(3) {
+  left: 30.6px;
+  top: 17.5px;
 }
 
-.wpulike.wpulike-crown button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-svg-mark {
-  transform: translateY(-2px);
-}
 .wpulike.wpulike-crown button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-crown-track {
-  opacity: 1;
+  opacity: 0.55;
+}
+.wpulike.wpulike-crown button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-crown-draw {
+  stroke-dashoffset: 94;
 }
 
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
-  background: transparent;
-  color: var(--wpulike-crown);
-}
 .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-crown-track,
 .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-crown-track,
 .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-crown-track {
@@ -793,325 +981,264 @@
 .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-crown-draw,
 .wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-crown-draw {
   stroke-dashoffset: 0;
-  transition: stroke-dashoffset 560ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: stroke-dashoffset 640ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-off,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-off,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-off {
-  opacity: 0;
-}
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-on,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-on,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-on {
-  opacity: 1;
-}
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark,
-.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark {
-  transform: scale(1.12);
-  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 140ms ease;
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-stage::before,
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-stage::before,
+.wpulike.wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-stage::before {
+  opacity: 0.16;
 }
 
-.wpulike-crown .wp_ulike_btn_is_active ~ .count-box,
-.wpulike-crown .wp_ulike_is_liked .count-box,
-.wpulike-crown .wp_ulike_is_already_liked .count-box {
-  color: var(--wpulike-crown);
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-crown-draw {
+  stroke-dashoffset: 94;
+}
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-crown-ring {
+  animation: wpulike-crown-wait 760ms linear infinite;
 }
 
-.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn {
-  background-image: none;
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
+  opacity: 0.55;
 }
 
-.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn span,
-.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn svg {
-  visibility: visible;
+.wpulike.wpulike-crown .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
+  animation: wpulike-crown-drop 620ms cubic-bezier(0.33, 0, 0.2, 1) both;
+}
+.wpulike.wpulike-crown .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-crown-gems i {
+  animation: wpulike-crown-glint 520ms ease-out backwards;
+}
+.wpulike.wpulike-crown .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-crown-gems i:nth-child(1) {
+  animation-delay: 360ms;
+}
+.wpulike.wpulike-crown .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-crown-gems i:nth-child(2) {
+  animation-delay: 450ms;
+}
+.wpulike.wpulike-crown .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-crown-gems i:nth-child(3) {
+  animation-delay: 540ms;
 }
 
-.wpulike.wpulike-crown button.wp_ulike_btn:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
-}
-
-:where(.dark, .is-dark, .dark-mode, [data-theme=dark], [data-color-mode=dark]) .wpulike-crown {
-  --wpulike-crown: #f6d98a;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wpulike.wpulike-crown .wpulike-svg-mark,
-  .wpulike.wpulike-crown .wpulike-crown-draw,
-  .wpulike.wpulike-crown .wpulike-crown-track,
-  .wpulike.wpulike-crown button.wp_ulike_btn {
-    transition: none !important;
-    animation: none !important;
+@keyframes wpulike-crown-wait {
+  to {
+    transform: rotate(360deg);
   }
 }
-#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn,
-#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn,
-#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn,
-#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn,
-#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn,
-#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn {
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  box-shadow: none;
-  color: var(--wpulike-crown);
+@keyframes wpulike-crown-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) rotate(-12deg) scale(1.18);
+  }
+  30% {
+    opacity: 1;
+  }
+  56% {
+    transform: translateY(1.5px) rotate(2deg) scale(0.96);
+  }
+  76% {
+    transform: translateY(-2px) rotate(-1deg) scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
 }
-#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-meta .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-comments .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-inner .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-reply-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-topic-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-forum-content .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
-  background: transparent;
-  color: var(--wpulike-crown);
+@keyframes wpulike-crown-glint {
+  0% {
+    opacity: 0;
+    transform: scale(0) rotate(-45deg);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.25) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(25deg);
+  }
+}
+:where(.dark, .is-dark, .dark-mode, [data-theme=dark], [data-color-mode=dark]) .wpulike-crown {
+  --wpulike-accent: #f6d98a;
+  --wpulike-glint: #fffbeb;
 }
 
 /**
- * Confetti. The count leads. A like grows the popper and opens a fan
- * of paper that stays. The motion is a transition on the existing
- * active class, so a page that is already liked does not replay it.
- * Hover does not repaint a liked count.
+ * Confetti. Paper with gravity.
+ * A like fires the popper: it winds up, kicks back, and throws seven
+ * pieces of paper that arc up and then fall. They land on the floor under
+ * the count and stay there, so the liked state is a little spilled party.
+ * The resting state is the landed paper, so a reload stays still.
+ * The layout and the count come from _celebration.scss.
  */
 .wpulike-confetti {
-  --wpulike-confetti: #9f1239;
-  --wpulike-confetti-icon: #e11d48;
-  --wpulike-tip: -14deg;
+  --wpulike-accent: #be123c;
+  --wpulike-dir: 1;
   --wpulike-chip-1: #e11d48;
   --wpulike-chip-2: #f97316;
   --wpulike-chip-3: #eab308;
   --wpulike-chip-4: #be123c;
   --wpulike-chip-5: #fb7185;
-  --wpulike-chip-6: #f59e0b;
-  --wpulike-chip-7: #c4b5fd;
+  --wpulike-chip-6: #14b8a6;
+  --wpulike-chip-7: #8b5cf6;
 }
 .wpulike-confetti .wpulike-mark {
-  position: relative;
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 22px;
-  height: 22px;
-  color: inherit;
-  pointer-events: none;
-  transition: color 180ms ease;
+  transform-origin: 35% 80%;
 }
-.wpulike-confetti .wpulike-svg-mark {
-  grid-area: 1/1;
-  width: 22px;
-  height: 22px;
-  display: block;
-  fill: currentColor;
-  transform-origin: 40% 80%;
-  transition: transform 0s, opacity 140ms ease;
-}
-.wpulike-confetti .wpulike-svg-mark path {
-  fill: inherit;
-}
-.wpulike-confetti .wpulike-svg-mark-on {
-  opacity: 0;
-}
-.wpulike-confetti .count-box {
-  margin: 0;
-  color: inherit;
-  font-size: 22px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: -0.03em;
-  line-height: 1;
-  white-space: nowrap;
-}
-.wpulike-confetti .wpulike-confetti-arc {
+.wpulike-confetti .wpulike-confetti-burst {
   position: absolute;
-  left: 78%;
-  top: 18%;
+  inset-inline-start: 30px;
+  top: 14px;
+  z-index: 2;
   width: 0;
   height: 0;
-  z-index: 2;
 }
-.wpulike-confetti .wpulike-confetti-arc i {
+.wpulike-confetti .wpulike-confetti-burst::before {
+  content: "";
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--wpulike-chip-1);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.3);
+}
+.wpulike-confetti .wpulike-confetti-burst i {
   position: absolute;
   left: 0;
   top: 0;
   display: block;
-  width: 12px;
-  height: 12px;
-  margin: -6px 0 0 -6px;
+  width: 6px;
+  height: 10px;
+  margin: -5px 0 0 -3px;
   padding: 0;
-  border-radius: 2px;
+  border-radius: 1px;
   background: var(--c);
   font-style: normal;
   line-height: 0;
   opacity: 0;
   pointer-events: none;
   transform: scale(0.2);
-  transform-origin: center;
-  transition: transform 0s, opacity 0s;
+  transition: transform 260ms ease, opacity 200ms ease;
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(even) {
-  width: 7px;
-  height: 18px;
-  margin: -9px 0 0 -3px;
-  border-radius: 2px;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(3n) {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 50%;
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(3),
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(6) {
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(4) {
+  width: 9px;
+  height: 8px;
+  margin: -4px 0 0 -4.5px;
   border-radius: 0;
   clip-path: polygon(50% 0, 100% 100%, 0 100%);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(1) {
-  --x: 26px;
-  --y: -8px;
-  --r: -16deg;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(1) {
+  --ax: 6px;
+  --ay: -24px;
+  --ar: 140deg;
+  --x: 14px;
+  --y: 26px;
+  --r: -18deg;
   --d: 0ms;
   --c: var(--wpulike-chip-1);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(2) {
-  --x: 50px;
-  --y: -2px;
-  --r: 26deg;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(2) {
+  --ax: 20px;
+  --ay: -30px;
+  --ar: -120deg;
+  --x: 24px;
+  --y: 24px;
+  --r: 30deg;
   --d: 40ms;
   --c: var(--wpulike-chip-2);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(3) {
-  --x: 74px;
-  --y: 8px;
-  --r: 10deg;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(3) {
+  --ax: 34px;
+  --ay: -26px;
+  --ar: 200deg;
+  --x: 33px;
+  --y: 27px;
+  --r: 12deg;
   --d: 70ms;
   --c: var(--wpulike-chip-3);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(4) {
-  --x: 96px;
-  --y: 18px;
-  --r: -22deg;
-  --d: 50ms;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(4) {
+  --ax: 46px;
+  --ay: -18px;
+  --ar: -160deg;
+  --x: 43px;
+  --y: 24px;
+  --r: -28deg;
+  --d: 30ms;
   --c: var(--wpulike-chip-4);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(5) {
-  --x: 40px;
-  --y: 18px;
-  --r: 18deg;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(5) {
+  --ax: 14px;
+  --ay: -12px;
+  --ar: 90deg;
+  --x: 20px;
+  --y: 28px;
+  --r: 62deg;
   --d: 90ms;
   --c: var(--wpulike-chip-5);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(6) {
-  --x: 62px;
-  --y: -10px;
-  --r: -6deg;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(6) {
+  --ax: 28px;
+  --ay: -34px;
+  --ar: -200deg;
+  --x: 38px;
+  --y: 28px;
+  --r: -52deg;
   --d: 20ms;
   --c: var(--wpulike-chip-6);
 }
-.wpulike-confetti .wpulike-confetti-arc i:nth-child(7) {
-  --x: 18px;
-  --y: 8px;
-  --r: 32deg;
-  --d: 30ms;
+.wpulike-confetti .wpulike-confetti-burst i:nth-child(7) {
+  --ax: 54px;
+  --ay: -8px;
+  --ar: 180deg;
+  --x: 52px;
+  --y: 26px;
+  --r: 22deg;
+  --d: 60ms;
   --c: var(--wpulike-chip-7);
 }
 
-.wpulike.wpulike-confetti button.wp_ulike_btn {
-  display: inline-flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
-  width: auto;
-  min-width: 44px;
-  min-height: 44px;
-  flex: 0 0 auto;
-  padding: 8px 2px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: inherit;
-  overflow: visible;
-  white-space: nowrap;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transition: color 180ms ease;
+[dir=rtl] .wpulike-confetti {
+  --wpulike-dir: -1;
 }
-.wpulike.wpulike-confetti button.wp_ulike_btn:hover, .wpulike.wpulike-confetti button.wp_ulike_btn:focus, .wpulike.wpulike-confetti button.wp_ulike_btn:focus-visible {
-  background: transparent;
-  text-decoration: none;
+[dir=rtl] .wpulike-confetti .wpulike-svg-mark {
+  transform: scaleX(-1);
 }
 
-.wpulike.wpulike-confetti button.wp_ulike_btn:hover:not(.wp_ulike_btn_is_active) .wpulike-svg-mark {
-  transform: translateY(-2px);
-  transition: transform 160ms ease, opacity 140ms ease;
-}
-
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
-  background: transparent;
-  color: var(--wpulike-confetti);
-}
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-off,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-off,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-off {
-  opacity: 0;
-}
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark-on,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark-on,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark-on {
-  opacity: 1;
-}
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-mark,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-mark {
-  color: var(--wpulike-confetti-icon);
+  transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
 }
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-svg-mark {
-  transform: translateY(-4px) rotate(-14deg) scale(1.55);
-  transition: transform 560ms cubic-bezier(0.22, 1.4, 0.36, 1), opacity 160ms ease;
-}
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-arc i,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-confetti-arc i,
-.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-confetti-arc i {
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-burst i,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-confetti-burst i,
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus .wpulike-confetti-burst i {
   opacity: 1;
-  transform: translate(var(--x), var(--y)) rotate(var(--r)) scale(1);
-  transition: transform 680ms cubic-bezier(0.16, 1, 0.3, 1) var(--d), opacity 240ms ease var(--d);
+  transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
+  transition: transform 0s, opacity 0s;
 }
 
-[dir=rtl] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark,
-[dir=rtl] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-svg-mark {
-  transform: translateY(-4px) rotate(14deg) scale(1.55);
-}
-
-[dir=rtl] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-arc i,
-[dir=rtl] .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover .wpulike-confetti-arc i {
-  transform: translate(calc(var(--x) * -1), var(--y)) rotate(calc(var(--r) * -1)) scale(1);
-}
-
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn {
-  background-image: none;
-}
-
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-svg-mark {
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn:not(.wp_ulike_btn_is_active) .wpulike-mark {
   animation: wpulike-confetti-buzz 140ms linear infinite;
 }
 
-[dir=rtl] .wpulike-confetti {
-  --wpulike-tip: 14deg;
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
+  opacity: 0.55;
 }
 
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-svg-mark {
-  animation: wpulike-confetti-buzz-on 140ms linear infinite;
+.wpulike.wpulike-confetti .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
+  animation: wpulike-confetti-fire 640ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.wpulike.wpulike-confetti .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-burst::before {
+  animation: wpulike-confetti-wave 520ms ease-out 170ms backwards;
+}
+.wpulike.wpulike-confetti .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-confetti-burst i {
+  animation: wpulike-confetti-toss 1050ms linear calc(170ms + var(--d)) both;
 }
 
 @keyframes wpulike-confetti-buzz {
@@ -1128,80 +1255,64 @@
     transform: translateX(-1px) rotate(-4deg);
   }
 }
-@keyframes wpulike-confetti-buzz-on {
-  0%, 100% {
-    transform: translateY(-4px) rotate(var(--wpulike-tip)) scale(1.55);
+@keyframes wpulike-confetti-fire {
+  0% {
+    transform: none;
   }
-  25% {
-    transform: translateY(-5px) translateX(-1.5px) rotate(calc(var(--wpulike-tip) - 5deg)) scale(1.55);
+  22% {
+    transform: translate(1px, 2px) rotate(calc(8deg * var(--wpulike-dir))) scale(1.04, 0.86);
   }
-  50% {
-    transform: translateY(-3px) translateX(1.5px) rotate(calc(var(--wpulike-tip) + 5deg)) scale(1.55);
+  44% {
+    transform: translate(-1px, -3px) rotate(calc(-24deg * var(--wpulike-dir))) scale(0.94, 1.26);
   }
-  75% {
-    transform: translateY(-4px) translateX(-1px) rotate(calc(var(--wpulike-tip) - 3deg)) scale(1.55);
+  72% {
+    transform: rotate(calc(-9deg * var(--wpulike-dir))) scale(1.16);
+  }
+  100% {
+    transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
   }
 }
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn span,
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn svg,
-.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn i {
-  visibility: visible;
+@keyframes wpulike-confetti-wave {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.3);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
 }
-
-.wpulike.wpulike-confetti button.wp_ulike_btn:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 3px;
+@keyframes wpulike-confetti-toss {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg) scale(0.3);
+    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
+  }
+  6% {
+    opacity: 1;
+  }
+  38% {
+    transform: translate(calc(var(--ax) * var(--wpulike-dir)), var(--ay)) rotate(calc(var(--ar) * var(--wpulike-dir))) scale(1);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+  }
+  86% {
+    transform: translate(calc(var(--x) * var(--wpulike-dir)), calc(var(--y) + 2px)) rotate(calc(var(--r) * var(--wpulike-dir) + 20deg)) scale(1);
+    animation-timing-function: ease-out;
+  }
+  100% {
+    opacity: 1;
+    transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
+  }
 }
-
 :where(.dark, .is-dark, .dark-mode, [data-theme=dark], [data-color-mode=dark]) .wpulike-confetti {
-  --wpulike-confetti: #fb7185;
-  --wpulike-confetti-icon: #fecdd3;
+  --wpulike-accent: #fb7185;
   --wpulike-chip-1: #fecdd3;
   --wpulike-chip-2: #fdba74;
   --wpulike-chip-3: #fde68a;
   --wpulike-chip-4: #fda4af;
   --wpulike-chip-5: #fb7185;
-  --wpulike-chip-6: #fde68a;
-  --wpulike-chip-7: #ddd6fe;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .wpulike.wpulike-confetti .wpulike-svg-mark,
-  .wpulike.wpulike-confetti .wpulike-confetti-arc i,
-  .wpulike.wpulike-confetti button.wp_ulike_btn {
-    transition: none !important;
-    animation: none !important;
-  }
-}
-#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn,
-#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn,
-#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn,
-#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn,
-#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn,
-#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn {
-  width: auto;
-  min-height: 44px;
-  padding: 8px 2px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  font-size: initial;
-}
-#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-meta .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-comments .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#buddypress #activity-stream .activity-inner .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-reply-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-topic-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
-#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
-#bbpress-forums .bbp-forum-content .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
-  background: transparent;
-  color: var(--wpulike-confetti);
+  --wpulike-chip-6: #5eead4;
+  --wpulike-chip-7: #c4b5fd;
 }
 
 /**
