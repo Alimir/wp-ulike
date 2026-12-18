@@ -321,9 +321,9 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
         /**
          * Limit a field's selector list to one template.
          *
-         * Every template prints its key (wpulike-crown) on the .wpulike
-         * wrapper. Global rules target "all but engagement templates", so that
-         * part is swapped for the template class. The class is repeated so a
+         * Every template wrapper carries wpulike-style-{key} (added in
+         * wp_ulike_add_template_style_class). Global rules target "all but
+         * engagement templates", so that part is swapped for the template class. The class is repeated so a
          * template rule always beats the global one, whatever the order or
          * media query. A selector that already names the template is kept,
          * one that names another template is dropped, and a bare .wpulike
@@ -334,16 +334,18 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
          * @return string Scoped selectors, or '' when none apply.
          */
         protected function scope_selector( $selector, $style ) {
-            $quoted = preg_quote( $style, '/' );
+            $legacy = preg_quote( $style, '/' );
             $token  = ':not(.wpulike-engagement-template)';
-            $double = '.' . $style . '.' . $style;
+            $class  = 'wpulike-style-' . $style;
+            $double = '.' . $class . '.' . $class;
             $scoped = array();
 
             foreach ( $this->split_selector_list( $selector ) as $part ) {
                 if ( false !== strpos( $part, $token ) ) {
                     $scoped[] = str_replace( $token, $double, $part );
-                } elseif ( preg_match( '/\.' . $quoted . '(?![\w-])/', $part ) ) {
-                    $scoped[] = preg_replace( '/\.' . $quoted . '(?![\w-])/', $double, $part, 1 );
+                } elseif ( preg_match( '/\.' . $legacy . '(?![\w-])/', $part ) ) {
+                    // Names the template by its key (.wpulike-crown): same wrapper, new class.
+                    $scoped[] = preg_replace( '/\.' . $legacy . '(?![\w-])/', $double, $part, 1 );
                 } elseif ( preg_match( '/^\.wpulike(?![\w-])/', $part ) ) {
                     $scoped[] = preg_replace( '/^\.wpulike(?![\w-])/', '.wpulike' . $double, $part, 1 );
                 }
