@@ -54,6 +54,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                 'title'  => esc_html__( 'Button', 'wp-ulike' ),
                 'template' => 'button',                              // Template ID for customizer preview
                 'icon'   => 'cursor-arrow-rays',                     // Icon for template selector
+                'template_scope' => true,                            // Fields can be set for one template only
                 'fields' => array(
                     array(
                         'type'    => 'heading',

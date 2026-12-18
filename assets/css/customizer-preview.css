@@ -81,31 +81,96 @@
 	color: #8c8f94;
 }
 
+/* Minimal specimen sheet: borderless cards, three to a row. */
+.ulp-customizer-button-preview .ulp-customizer-preview-label {
+	font-size: 0.6875rem;
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.ulp-customizer-button-preview .ulp-customizer-button-state-name {
+	letter-spacing: 0;
+	text-transform: none;
+}
+
+.ulp-customizer-button-preview .ulp-customizer-button-preview-item {
+	border-color: transparent;
+	border-radius: 6px;
+	box-shadow: none;
+}
+
 .ulp-customizer-button-templates {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 0.75rem;
+	gap: 0.5rem;
 	width: 100%;
 }
 
-@media (max-width: 720px) {
+@media (max-width: 560px) {
 	.ulp-customizer-button-templates {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (max-width: 420px) {
+@media (max-width: 560px) {
+	.ulp-customizer-button-templates .ulp-customizer-button-preview-item .wpulike {
+		zoom: 0.8;
+	}
+
+	.ulp-customizer-button-templates .ulp-customizer-button-preview-item.is-pair .wpulike {
+		zoom: 0.68;
+	}
+
+	/* Wide by design (stars beside each thumb), though it is one wrapper. */
+	.ulp-customizer-button-templates .ulp-customizer-button-preview-item[data-style="wp-ulike-star-thumb"] .wpulike {
+		zoom: 0.6;
+	}
+}
+
+@media (max-width: 340px) {
 	.ulp-customizer-button-templates {
 		grid-template-columns: 1fr;
 	}
 }
 
+/* Same-size cards: the button centered, its name as a quiet caption below. */
 .ulp-customizer-button-templates .ulp-customizer-button-preview-item {
-	padding: 0.7rem 0.55rem;
+	justify-content: space-between;
+	min-width: 0;
+	min-height: 6.5rem;
+	padding: 0.75rem 0.4rem 0.6rem;
+	overflow: hidden;
+}
+
+.ulp-customizer-button-templates .ulp-customizer-button-preview-item .wpulike {
+	flex: 1;
+	align-items: center;
+	min-width: 0;
+}
+
+/* Two-button templates are scaled a little so the pair stays on one line in a narrow card. */
+.ulp-customizer-button-templates .ulp-customizer-button-preview-item.is-pair .wpulike {
+	zoom: 0.82;
 }
 
 .ulp-customizer-button-templates .ulp-customizer-preview-label {
-	margin-bottom: 0.5rem;
+	order: 2;
+	margin: 0.5rem 0 0;
+	font-size: 0.6875rem;
+	letter-spacing: 0;
+	text-transform: none;
+	line-height: 1.3;
+}
+
+/* Where a template is used (Posts, Comments...) and the like/dislike note. */
+.ulp-customizer-preview-tag {
+	display: block;
+	margin-top: 0.1rem;
+	font-size: 0.625rem;
+	font-weight: 500;
+	letter-spacing: 0;
+	text-transform: none;
+	color: #8c8f94;
 }
 
 .ulp-customizer-button-preview .wp_ulike_likers_wrapper {
