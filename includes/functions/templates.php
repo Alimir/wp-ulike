@@ -447,9 +447,36 @@ if ( ! function_exists( 'wp_ulike_mark_icon_selectors' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_get_mark_level' ) ) {
+	/**
+	 * How loved an item is, as a tier from 0 to 3, for the celebration templates.
+	 *
+	 * The tier is printed as data-wpulike-level and drawn by CSS: Crown adds
+	 * pearls to its ring and Confetti leaves paper on the floor. It is read
+	 * when the page renders, so it moves on the next load, not on each click.
+	 *
+	 * @param int|string $total Total likes.
+	 * @return int 0 to 3
+	 */
+	function wp_ulike_get_mark_level( $total ) {
+		$total = (int) $total;
+		$steps = apply_filters( 'wp_ulike_mark_level_steps', array( 10, 100, 1000 ) );
+		$level = 0;
+
+		foreach ( array_values( (array) $steps ) as $index => $minimum ) {
+			if ( $total >= (int) $minimum ) {
+				$level = $index + 1;
+			}
+		}
+
+		return min( 3, $level );
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 	/**
 	 * Crown. A coronation: the ring closes, the crown drops, three jewels glint.
+	 * A well-liked item carries pearls on its ring (see wp_ulike_get_mark_level()).
 	 * Icon paths are Phosphor Icons (MIT).
 	 *
 	 * @param array $wp_ulike_template Template args.
@@ -462,7 +489,7 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 		$off = 'M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM193.22,192H62.78L48.86,108.52,81.79,149A8,8,0,0,0,88,152a7.83,7.83,0,0,0,1.08-.07,8,8,0,0,0,6.26-4.74l29.3-67.4a27,27,0,0,0,6.72,0l29.3,67.4a8,8,0,0,0,6.26,4.74A7.83,7.83,0,0,0,168,152a8,8,0,0,0,6.21-3l32.93-40.52ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z';
 		$on  = 'M248,80a28,28,0,1,0-51.12,15.77l-26.79,33L146,73.4a28,28,0,1,0-36.06,0L85.91,128.74l-26.79-33a28,28,0,1,0-26.6,12L47,194.63A16,16,0,0,0,62.78,208H193.22A16,16,0,0,0,209,194.63l14.47-86.85A28,28,0,0,0,248,80ZM128,40a12,12,0,1,1-12,12A12,12,0,0,1,128,40ZM24,80A12,12,0,1,1,36,92,12,12,0,0,1,24,80ZM220,92a12,12,0,1,1,12-12A12,12,0,0,1,220,92Z';
 		?>
-		<div class="wpulike wpulike-crown <?php echo esc_attr( $wrapper_class ); ?>" <?php echo esc_attr( $attributes ); ?>>
+		<div class="wpulike wpulike-crown <?php echo esc_attr( $wrapper_class ); ?>" data-wpulike-level="<?php echo esc_attr( ! empty( $display_counters ) ? wp_ulike_get_mark_level( $total_likes ) : 0 ); ?>" <?php echo esc_attr( $attributes ); ?>>
 			<div class="<?php echo esc_attr( $general_class ); ?>">
 				<button type="button"
 					aria-label="<?php echo esc_attr( wp_ulike_setting_repo::getLikeAriaLabel() ); ?>"
@@ -487,6 +514,7 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 							<svg class="wpulike-svg-mark wpulike-svg-mark-on" viewBox="0 0 256 256" focusable="false"><path fill="currentColor" d="<?php echo esc_attr( $on ); ?>"/></svg>
 						</span>
 						<span class="wpulike-crown-gems"><i></i><i></i><i></i></span>
+						<span class="wpulike-crown-pearls"><i></i><i></i><i></i><i></i><i></i></span>
 					</span>
 					<?php
 						if ( ! empty( $display_counters ) ) {
@@ -507,7 +535,8 @@ if ( ! function_exists( 'wp_ulike_set_crown_template' ) ) {
 if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 	/**
 	 * Confetti. Paper with gravity: the popper fires, the paper falls and
-	 * lands under the count, where it stays.
+	 * lands under the count, where it stays. A well-liked item has dust on the
+	 * floor before anyone clicks (see wp_ulike_get_mark_level()).
 	 * Icon paths are Phosphor Icons (MIT).
 	 *
 	 * @param array $wp_ulike_template Template args.
@@ -520,7 +549,7 @@ if ( ! function_exists( 'wp_ulike_set_confetti_template' ) ) {
 		$off = 'M111.49,52.63a15.8,15.8,0,0,0-26,5.77L33,202.78A15.83,15.83,0,0,0,47.76,224a16,16,0,0,0,5.46-1l144.37-52.5a15.8,15.8,0,0,0,5.78-26Zm-8.33,135.21-35-35,13.16-36.21,58.05,58.05Zm-55,20,14-38.41,24.45,24.45ZM156,168.64,87.36,100l13-35.87,91.43,91.43ZM160,72a37.8,37.8,0,0,1,3.84-15.58C169.14,45.83,179.14,40,192,40c6.7,0,11-2.29,13.65-7.21A22,22,0,0,0,208,23.94,8,8,0,0,1,224,24c0,12.86-8.52,32-32,32-6.7,0-11,2.29-13.65,7.21A22,22,0,0,0,176,72.06,8,8,0,0,1,160,72ZM136,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm101.66,82.34a8,8,0,1,1-11.32,11.31l-16-16a8,8,0,0,1,11.32-11.32Zm4.87-42.75-24,8a8,8,0,0,1-5.06-15.18l24-8a8,8,0,0,1,5.06,15.18Z';
 		$on  = 'M111.49,52.63a15.8,15.8,0,0,0-26,5.77L33,202.78A15.83,15.83,0,0,0,47.76,224a16,16,0,0,0,5.46-1l144.37-52.5a15.8,15.8,0,0,0,5.78-26ZM65.14,161.13l19.2-52.79,63.32,63.32-52.8,19.2ZM160,72a37.8,37.8,0,0,1,3.84-15.58C169.14,45.83,179.14,40,192,40c6.7,0,11-2.29,13.65-7.21A22,22,0,0,0,208,23.94,8,8,0,0,1,224,24c0,12.86-8.52,32-32,32-6.7,0-11,2.29-13.65,7.21A22,22,0,0,0,176,72.06,8,8,0,0,1,160,72ZM136,40V16a8,8,0,0,1,16,0V40a8,8,0,0,1-16,0Zm101.66,82.34a8,8,0,1,1-11.32,11.31l-16-16a8,8,0,0,1,11.32-11.32Zm4.87-42.75-24,8a8,8,0,0,1-5.06-15.18l24-8a8,8,0,0,1,5.06,15.18Z';
 		?>
-		<div class="wpulike wpulike-confetti <?php echo esc_attr( $wrapper_class ); ?>" <?php echo esc_attr( $attributes ); ?>>
+		<div class="wpulike wpulike-confetti <?php echo esc_attr( $wrapper_class ); ?>" data-wpulike-level="<?php echo esc_attr( ! empty( $display_counters ) ? wp_ulike_get_mark_level( $total_likes ) : 0 ); ?>" <?php echo esc_attr( $attributes ); ?>>
 			<div class="<?php echo esc_attr( $general_class ); ?>">
 				<button type="button"
 					aria-label="<?php echo esc_attr( wp_ulike_setting_repo::getLikeAriaLabel() ); ?>"

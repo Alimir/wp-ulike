@@ -4,14 +4,21 @@
  * One control: a 44px stage with the mark, then the count, all inside a
  * single button. Quiet until liked, then it takes the template's accent.
  *
- * Two rules keep these safe to ship without script changes:
- * - The resting "liked" look is plain CSS on .wp_ulike_btn_is_active, so a
- *   page that is already liked loads still.
- * - The one-time moment is a keyframe on .wp_ulike_is_liked, a class only the
- *   click handler adds. A reload never replays it.
+ * How the motion stays quiet on reload, with no script changes:
+ * The liked look is plain CSS on .wp_ulike_btn_is_active, and the motion is a
+ * transition of one registered number, --wpulike-p, from 0 to 1. A page that
+ * loads already liked starts at 1, so nothing replays. Each template turns
+ * that number into a path with calc() (a drop, an arc, a flash). Browsers
+ * without @property skip the motion and show the finished state.
  *
  * Each template sets --wpulike-accent (text and ring) and draws its own moment.
  */
+
+@property --wpulike-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
 
 .wpulike-crown,
 .wpulike-confetti {
@@ -36,7 +43,7 @@
     place-items: center;
     width: 24px;
     height: 24px;
-    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: translate 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .wpulike-svg-mark {
@@ -65,6 +72,8 @@
     letter-spacing: -0.02em;
     line-height: 1;
     white-space: nowrap;
+    // A small hop as the number changes, in either direction.
+    transform: translateY(calc(-5px * 4 * var(--wpulike-p) * (1 - var(--wpulike-p))));
     transition: color 180ms ease;
   }
 }
@@ -90,6 +99,8 @@
   white-space: nowrap;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  --wpulike-p: 0;
+  transition: --wpulike-p 260ms linear;
 
   &:hover,
   &:focus,
@@ -105,7 +116,7 @@
 
   // The mark lifts to meet the pointer. Liked marks stay put.
   &:hover:not(.wp_ulike_btn_is_active) .wpulike-mark {
-    transform: translateY(-2px);
+    translate: 0 -2px;
   }
 
   &.wp_ulike_btn_is_active,
@@ -113,6 +124,8 @@
   &.wp_ulike_btn_is_active:focus {
     background: transparent;
     color: var(--wpulike-accent);
+    --wpulike-p: 1;
+    transition: --wpulike-p 640ms linear;
 
     .wpulike-svg-mark-off {
       opacity: 0;
@@ -132,31 +145,6 @@
   svg,
   i {
     visibility: visible;
-  }
-}
-
-// The count rises into place on a like and drops away on an unlike.
-.wpulike-crown .wp_ulike_is_liked .count-box,
-.wpulike-confetti .wp_ulike_is_liked .count-box {
-  animation: wpulike-count-rise 420ms cubic-bezier(0.22, 1, 0.36, 1) 160ms backwards;
-}
-
-.wpulike-crown .wp_ulike_is_unliked .count-box,
-.wpulike-confetti .wp_ulike_is_unliked .count-box {
-  animation: wpulike-count-fall 260ms ease-out backwards;
-}
-
-@keyframes wpulike-count-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-}
-
-@keyframes wpulike-count-fall {
-  from {
-    opacity: 0;
-    transform: translateY(-8px);
   }
 }
 

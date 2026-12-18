@@ -3,7 +3,8 @@
  * A like fires the popper: it winds up, kicks back, and throws seven
  * pieces of paper that arc up and then fall. They land on the floor under
  * the count and stay there, so the liked state is a little spilled party.
- * The resting state is the landed paper, so a reload stays still.
+ * The resting state is the landed paper, so a reload stays still: the flight
+ * is a transition of --wpulike-p, worked out as a projectile with calc().
  * The layout and the count come from _celebration.scss.
  */
 
@@ -18,20 +19,45 @@
   --wpulike-chip-6: #14b8a6;
   --wpulike-chip-7: #8b5cf6;
 
+  // Wind-up, kick back, settle. --kick is positive first, then negative.
   .wpulike-mark {
+    --kick: calc(10 * var(--wpulike-p) * (1 - var(--wpulike-p)) * (1 - 2 * var(--wpulike-p)));
+    --pop: calc(4 * var(--wpulike-p) * (1 - var(--wpulike-p)));
     transform-origin: 35% 80%;
+    transform: rotate(calc(var(--wpulike-dir) * (-12deg * var(--wpulike-p) + 18deg * var(--kick)))) scale(calc(1 + 0.12 * var(--wpulike-p) + 0.1 * var(--pop)));
+  }
+
+  // Dust on the floor under the count shows how loved the item is
+  // (data-wpulike-level on the wrapper: a few specks, then more, then two
+  // rows). It is there before anyone clicks, and a like lands paper on top.
+  .count-box {
+    position: relative;
+  }
+
+  .count-box::after {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -4px;
+    top: calc(100% + 6px);
+    height: 10px;
+    opacity: 0.6;
+    pointer-events: none;
+    transition: opacity 240ms ease;
   }
 
   // The muzzle. Every piece starts here and is placed from here.
   .wpulike-confetti-burst {
+    --wpulike-p: 0;
     position: absolute;
     inset-inline-start: 30px;
     top: 14px;
     z-index: 2;
     width: 0;
     height: 0;
+    transition: --wpulike-p 0s;
 
-    // The shockwave leaves the muzzle once, on a click.
+    // The shockwave leaves the muzzle once.
     &::before {
       content: "";
       position: absolute;
@@ -41,11 +67,14 @@
       height: 28px;
       border: 2px solid var(--wpulike-chip-1);
       border-radius: 50%;
-      opacity: 0;
-      transform: scale(0.3);
+      opacity: calc(2.8 * var(--wpulike-p) * (1 - var(--wpulike-p)));
+      transform: scale(calc(0.3 + 1.4 * var(--wpulike-p)));
     }
 
+    // Each piece flies a parabola: x moves steadily, y is a fall (--y)
+    // minus a throw (--h). At p = 1 it rests at (--x, --y) with rotation --r.
     i {
+      --wpulike-p: 0;
       position: absolute;
       left: 0;
       top: 0;
@@ -58,10 +87,16 @@
       background: var(--c);
       font-style: normal;
       line-height: 0;
-      opacity: 0;
+      opacity: calc(var(--wpulike-p) * 12);
       pointer-events: none;
-      transform: scale(0.2);
-      transition: transform 260ms ease, opacity 200ms ease;
+      transform:
+        translate(
+          calc(var(--x) * var(--wpulike-dir) * var(--wpulike-p)),
+          calc(var(--y) * var(--wpulike-p) - var(--h) * 4 * var(--wpulike-p) * (1 - var(--wpulike-p)))
+        )
+        rotate(calc(var(--r) * var(--wpulike-dir) + 540deg * (1 - var(--wpulike-p))))
+        scale(calc(0.3 + 0.7 * min(1, var(--wpulike-p) * 8)));
+      transition: --wpulike-p 160ms linear;
     }
 
     i:nth-child(3n) {
@@ -79,15 +114,61 @@
       clip-path: polygon(50% 0, 100% 100%, 0 100%);
     }
 
-    // --ax/--ay: the top of the arc. --x/--y/--r: where the piece lands.
-    i:nth-child(1) { --ax: 6px;  --ay: -24px; --ar: 140deg;  --x: 14px; --y: 26px; --r: -18deg; --d: 0ms;  --c: var(--wpulike-chip-1); }
-    i:nth-child(2) { --ax: 20px; --ay: -30px; --ar: -120deg; --x: 24px; --y: 24px; --r: 30deg;  --d: 40ms; --c: var(--wpulike-chip-2); }
-    i:nth-child(3) { --ax: 34px; --ay: -26px; --ar: 200deg;  --x: 33px; --y: 27px; --r: 12deg;  --d: 70ms; --c: var(--wpulike-chip-3); }
-    i:nth-child(4) { --ax: 46px; --ay: -18px; --ar: -160deg; --x: 43px; --y: 24px; --r: -28deg; --d: 30ms; --c: var(--wpulike-chip-4); }
-    i:nth-child(5) { --ax: 14px; --ay: -12px; --ar: 90deg;   --x: 20px; --y: 28px; --r: 62deg;  --d: 90ms; --c: var(--wpulike-chip-5); }
-    i:nth-child(6) { --ax: 28px; --ay: -34px; --ar: -200deg; --x: 38px; --y: 28px; --r: -52deg; --d: 20ms; --c: var(--wpulike-chip-6); }
-    i:nth-child(7) { --ax: 54px; --ay: -8px;  --ar: 180deg;  --x: 52px; --y: 26px; --r: 22deg;  --d: 60ms; --c: var(--wpulike-chip-7); }
+    // --x/--y/--r: where the piece lands. --h: how hard it was thrown.
+    i:nth-child(1) { --x: 14px; --y: 26px; --r: -18deg; --h: 44px; --d: 0ms;  --c: var(--wpulike-chip-1); }
+    i:nth-child(2) { --x: 24px; --y: 24px; --r: 30deg;  --h: 52px; --d: 40ms; --c: var(--wpulike-chip-2); }
+    i:nth-child(3) { --x: 33px; --y: 27px; --r: 12deg;  --h: 48px; --d: 70ms; --c: var(--wpulike-chip-3); }
+    i:nth-child(4) { --x: 43px; --y: 24px; --r: -28deg; --h: 40px; --d: 30ms; --c: var(--wpulike-chip-4); }
+    i:nth-child(5) { --x: 20px; --y: 28px; --r: 62deg;  --h: 34px; --d: 90ms; --c: var(--wpulike-chip-5); }
+    i:nth-child(6) { --x: 38px; --y: 28px; --r: -52deg; --h: 56px; --d: 20ms; --c: var(--wpulike-chip-6); }
+    i:nth-child(7) { --x: 52px; --y: 26px; --r: 22deg;  --h: 36px; --d: 60ms; --c: var(--wpulike-chip-7); }
   }
+}
+
+// Each piece is x, y, a chip color 1 to 7, and whether it is a bar or a dot.
+@mixin wpulike-dust($pieces) {
+  $layers: ();
+
+  @each $piece in $pieces {
+    $x: nth($piece, 1);
+    $y: nth($piece, 2);
+    $color: var(--wpulike-chip-#{nth($piece, 3)});
+
+    @if nth($piece, 4) {
+      $layers: append($layers, unquote("linear-gradient(#{$color}, #{$color}) #{$x} #{$y} / 6px 2.5px no-repeat"), comma);
+    } @else {
+      $layers: append($layers, radial-gradient(circle 2.2px at $x $y, $color 96%, transparent), comma);
+    }
+  }
+
+  background: $layers;
+}
+
+.wpulike-confetti[data-wpulike-level="1"] .count-box::after {
+  @include wpulike-dust((
+    (12% 45% 1 false), (38% 60% 3 true), (64% 35% 5 false), (88% 58% 2 true)
+  ));
+}
+
+.wpulike-confetti[data-wpulike-level="2"] .count-box::after {
+  @include wpulike-dust((
+    (4% 40% 1 true), (18% 64% 2 false), (32% 32% 3 false), (46% 62% 6 true),
+    (60% 34% 5 true), (74% 62% 7 false), (88% 36% 4 false), (98% 60% 2 true)
+  ));
+}
+
+.wpulike-confetti[data-wpulike-level="3"] .count-box::after {
+  height: 16px;
+  @include wpulike-dust((
+    (2% 26% 1 true), (14% 50% 2 false), (26% 22% 3 true), (38% 52% 4 false),
+    (50% 24% 5 false), (62% 52% 6 true), (74% 24% 7 false), (86% 50% 1 true),
+    (96% 26% 3 false), (8% 84% 6 false), (22% 78% 2 true), (36% 88% 7 true),
+    (52% 80% 1 false), (66% 88% 3 true), (80% 80% 5 true), (94% 86% 4 false)
+  ));
+}
+
+.wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .count-box::after {
+  opacity: 0.9;
 }
 
 // Mirror the popper too, so it still points at the paper.
@@ -102,14 +183,15 @@
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:focus {
-  .wpulike-mark {
-    transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
+  // The paper leaves just as the popper kicks.
+  .wpulike-confetti-burst {
+    --wpulike-p: 1;
+    transition: --wpulike-p 520ms linear 170ms;
   }
 
   .wpulike-confetti-burst i {
-    opacity: 1;
-    transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
-    transition: transform 0s, opacity 0s;
+    --wpulike-p: 1;
+    transition: --wpulike-p 1050ms linear calc(170ms + var(--d));
   }
 }
 
@@ -120,21 +202,6 @@
 
 .wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn.wp_ulike_btn_is_active .wpulike-mark {
   opacity: 0.55;
-}
-
-// The moment. Only a click adds .wp_ulike_is_liked.
-.wpulike.wpulike-confetti .wp_ulike_is_liked button.wp_ulike_btn.wp_ulike_btn_is_active {
-  .wpulike-mark {
-    animation: wpulike-confetti-fire 640ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
-  }
-
-  .wpulike-confetti-burst::before {
-    animation: wpulike-confetti-wave 520ms ease-out 170ms backwards;
-  }
-
-  .wpulike-confetti-burst i {
-    animation: wpulike-confetti-toss 1050ms linear calc(170ms + var(--d)) both;
-  }
 }
 
 @keyframes wpulike-confetti-buzz {
@@ -153,68 +220,6 @@
 
   75% {
     transform: translateX(-1px) rotate(-4deg);
-  }
-}
-
-@keyframes wpulike-confetti-fire {
-  0% {
-    transform: none;
-  }
-
-  22% {
-    transform: translate(1px, 2px) rotate(calc(8deg * var(--wpulike-dir))) scale(1.04, 0.86);
-  }
-
-  44% {
-    transform: translate(-1px, -3px) rotate(calc(-24deg * var(--wpulike-dir))) scale(0.94, 1.26);
-  }
-
-  72% {
-    transform: rotate(calc(-9deg * var(--wpulike-dir))) scale(1.16);
-  }
-
-  100% {
-    transform: rotate(calc(-12deg * var(--wpulike-dir))) scale(1.12);
-  }
-}
-
-@keyframes wpulike-confetti-wave {
-  0% {
-    opacity: 0.7;
-    transform: scale(0.3);
-  }
-
-  100% {
-    opacity: 0;
-    transform: scale(1.7);
-  }
-}
-
-// Up fast, then down slow: ease-out to the apex, ease-in to the floor.
-@keyframes wpulike-confetti-toss {
-  0% {
-    opacity: 0;
-    transform: translate(0, 0) rotate(0deg) scale(0.3);
-    animation-timing-function: cubic-bezier(0.1, 0.8, 0.3, 1);
-  }
-
-  6% {
-    opacity: 1;
-  }
-
-  38% {
-    transform: translate(calc(var(--ax) * var(--wpulike-dir)), var(--ay)) rotate(calc(var(--ar) * var(--wpulike-dir))) scale(1);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
-  }
-
-  86% {
-    transform: translate(calc(var(--x) * var(--wpulike-dir)), calc(var(--y) + 2px)) rotate(calc(var(--r) * var(--wpulike-dir) + 20deg)) scale(1);
-    animation-timing-function: ease-out;
-  }
-
-  100% {
-    opacity: 1;
-    transform: translate(calc(var(--x) * var(--wpulike-dir)), var(--y)) rotate(calc(var(--r) * var(--wpulike-dir))) scale(1);
   }
 }
 
