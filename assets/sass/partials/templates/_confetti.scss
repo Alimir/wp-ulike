@@ -39,8 +39,8 @@
     position: absolute;
     left: -4px;
     right: -4px;
-    top: calc(100% + 6px);
-    height: 10px;
+    top: calc(100% + 4px);
+    height: 9px;
     opacity: 0.6;
     pointer-events: none;
     transition: opacity 240ms ease;
@@ -95,7 +95,7 @@
           calc(var(--y) * var(--wpulike-p) - var(--h) * 4 * var(--wpulike-p) * (1 - var(--wpulike-p)))
         )
         rotate(calc(var(--r) * var(--wpulike-dir) + 540deg * (1 - var(--wpulike-p))))
-        scale(calc(0.3 + 0.7 * min(1, var(--wpulike-p) * 8)));
+        scale(calc(0.3 + 0.55 * min(1, var(--wpulike-p) * 8)));
       transition: --wpulike-p 160ms linear;
     }
 
@@ -115,13 +115,13 @@
     }
 
     // --x/--y/--r: where the piece lands. --h: how hard it was thrown.
-    i:nth-child(1) { --x: 14px; --y: 26px; --r: -18deg; --h: 44px; --d: 0ms;  --c: var(--wpulike-chip-1); }
-    i:nth-child(2) { --x: 24px; --y: 24px; --r: 30deg;  --h: 52px; --d: 40ms; --c: var(--wpulike-chip-2); }
-    i:nth-child(3) { --x: 33px; --y: 27px; --r: 12deg;  --h: 48px; --d: 70ms; --c: var(--wpulike-chip-3); }
-    i:nth-child(4) { --x: 43px; --y: 24px; --r: -28deg; --h: 40px; --d: 30ms; --c: var(--wpulike-chip-4); }
-    i:nth-child(5) { --x: 20px; --y: 28px; --r: 62deg;  --h: 34px; --d: 90ms; --c: var(--wpulike-chip-5); }
-    i:nth-child(6) { --x: 38px; --y: 28px; --r: -52deg; --h: 56px; --d: 20ms; --c: var(--wpulike-chip-6); }
-    i:nth-child(7) { --x: 52px; --y: 26px; --r: 22deg;  --h: 36px; --d: 60ms; --c: var(--wpulike-chip-7); }
+    i:nth-child(1) { --x: 14px; --y: 23px; --r: -18deg; --h: 44px; --d: 0ms;  --c: var(--wpulike-chip-1); }
+    i:nth-child(2) { --x: 24px; --y: 22px; --r: 30deg;  --h: 52px; --d: 40ms; --c: var(--wpulike-chip-2); }
+    i:nth-child(3) { --x: 33px; --y: 24px; --r: 12deg;  --h: 48px; --d: 70ms; --c: var(--wpulike-chip-3); }
+    i:nth-child(4) { --x: 43px; --y: 22px; --r: -28deg; --h: 40px; --d: 30ms; --c: var(--wpulike-chip-4); }
+    i:nth-child(5) { --x: 20px; --y: 25px; --r: 62deg;  --h: 34px; --d: 90ms; --c: var(--wpulike-chip-5); }
+    i:nth-child(6) { --x: 38px; --y: 25px; --r: -52deg; --h: 56px; --d: 20ms; --c: var(--wpulike-chip-6); }
+    i:nth-child(7) { --x: 52px; --y: 23px; --r: 22deg;  --h: 36px; --d: 60ms; --c: var(--wpulike-chip-7); }
   }
 }
 
@@ -135,9 +135,9 @@
     $color: var(--wpulike-chip-#{nth($piece, 3)});
 
     @if nth($piece, 4) {
-      $layers: append($layers, unquote("linear-gradient(#{$color}, #{$color}) #{$x} #{$y} / 6px 2.5px no-repeat"), comma);
+      $layers: append($layers, unquote("linear-gradient(#{$color}, #{$color}) #{$x} #{$y} / 5px 2px no-repeat"), comma);
     } @else {
-      $layers: append($layers, radial-gradient(circle 2.2px at $x $y, $color 96%, transparent), comma);
+      $layers: append($layers, radial-gradient(circle 1.8px at $x $y, $color 96%, transparent), comma);
     }
   }
 
@@ -158,17 +158,17 @@
 }
 
 .wpulike-confetti[data-wpulike-level="3"] .count-box::after {
-  height: 16px;
   @include wpulike-dust((
-    (2% 26% 1 true), (14% 50% 2 false), (26% 22% 3 true), (38% 52% 4 false),
-    (50% 24% 5 false), (62% 52% 6 true), (74% 24% 7 false), (86% 50% 1 true),
-    (96% 26% 3 false), (8% 84% 6 false), (22% 78% 2 true), (36% 88% 7 true),
-    (52% 80% 1 false), (66% 88% 3 true), (80% 80% 5 true), (94% 86% 4 false)
+    (2% 15% 1 true), (14% 80% 2 false), (26% 15% 3 true), (38% 80% 4 false),
+    (50% 15% 5 false), (62% 80% 6 true), (74% 15% 7 false), (86% 80% 1 true),
+    (97% 15% 3 false), (8% 45% 6 false), (32% 48% 2 true), (56% 48% 7 true),
+    (80% 48% 5 true)
   ));
 }
 
+// Liked: the fresh paper lands on top, so the dust steps back to be the ground.
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .count-box::after {
-  opacity: 0.9;
+  opacity: 0.35;
 }
 
 // Mirror the popper too, so it still points at the paper.

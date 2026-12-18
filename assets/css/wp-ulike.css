@@ -1141,8 +1141,8 @@
   position: absolute;
   left: -4px;
   right: -4px;
-  top: calc(100% + 6px);
-  height: 10px;
+  top: calc(100% + 4px);
+  height: 9px;
   opacity: 0.6;
   pointer-events: none;
   transition: opacity 240ms ease;
@@ -1185,7 +1185,7 @@
   line-height: 0;
   opacity: calc(var(--wpulike-p) * 12);
   pointer-events: none;
-  transform: translate(calc(var(--x) * var(--wpulike-dir) * var(--wpulike-p)), calc(var(--y) * var(--wpulike-p) - var(--h) * 4 * var(--wpulike-p) * (1 - var(--wpulike-p)))) rotate(calc(var(--r) * var(--wpulike-dir) + 540deg * (1 - var(--wpulike-p)))) scale(calc(0.3 + 0.7 * min(1, var(--wpulike-p) * 8)));
+  transform: translate(calc(var(--x) * var(--wpulike-dir) * var(--wpulike-p)), calc(var(--y) * var(--wpulike-p) - var(--h) * 4 * var(--wpulike-p) * (1 - var(--wpulike-p)))) rotate(calc(var(--r) * var(--wpulike-dir) + 540deg * (1 - var(--wpulike-p)))) scale(calc(0.3 + 0.55 * min(1, var(--wpulike-p) * 8)));
   transition: --wpulike-p 160ms linear;
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(3n) {
@@ -1203,7 +1203,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(1) {
   --x: 14px;
-  --y: 26px;
+  --y: 23px;
   --r: -18deg;
   --h: 44px;
   --d: 0ms;
@@ -1211,7 +1211,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(2) {
   --x: 24px;
-  --y: 24px;
+  --y: 22px;
   --r: 30deg;
   --h: 52px;
   --d: 40ms;
@@ -1219,7 +1219,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(3) {
   --x: 33px;
-  --y: 27px;
+  --y: 24px;
   --r: 12deg;
   --h: 48px;
   --d: 70ms;
@@ -1227,7 +1227,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(4) {
   --x: 43px;
-  --y: 24px;
+  --y: 22px;
   --r: -28deg;
   --h: 40px;
   --d: 30ms;
@@ -1235,7 +1235,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(5) {
   --x: 20px;
-  --y: 28px;
+  --y: 25px;
   --r: 62deg;
   --h: 34px;
   --d: 90ms;
@@ -1243,7 +1243,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(6) {
   --x: 38px;
-  --y: 28px;
+  --y: 25px;
   --r: -52deg;
   --h: 56px;
   --d: 20ms;
@@ -1251,7 +1251,7 @@
 }
 .wpulike-confetti .wpulike-confetti-burst i:nth-child(7) {
   --x: 52px;
-  --y: 26px;
+  --y: 23px;
   --r: 22deg;
   --h: 36px;
   --d: 60ms;
@@ -1259,20 +1259,19 @@
 }
 
 .wpulike-confetti[data-wpulike-level="1"] .count-box::after {
-  background: radial-gradient(circle 2.2px at 12% 45%, var(--wpulike-chip-1) 96%, transparent), linear-gradient(var(--wpulike-chip-3), var(--wpulike-chip-3)) 38% 60% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 64% 35%, var(--wpulike-chip-5) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 88% 58% / 6px 2.5px no-repeat;
+  background: radial-gradient(circle 1.8px at 12% 45%, var(--wpulike-chip-1) 96%, transparent), linear-gradient(var(--wpulike-chip-3), var(--wpulike-chip-3)) 38% 60% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 64% 35%, var(--wpulike-chip-5) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 88% 58% / 5px 2px no-repeat;
 }
 
 .wpulike-confetti[data-wpulike-level="2"] .count-box::after {
-  background: linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 4% 40% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 18% 64%, var(--wpulike-chip-2) 96%, transparent), radial-gradient(circle 2.2px at 32% 32%, var(--wpulike-chip-3) 96%, transparent), linear-gradient(var(--wpulike-chip-6), var(--wpulike-chip-6)) 46% 62% / 6px 2.5px no-repeat, linear-gradient(var(--wpulike-chip-5), var(--wpulike-chip-5)) 60% 34% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 74% 62%, var(--wpulike-chip-7) 96%, transparent), radial-gradient(circle 2.2px at 88% 36%, var(--wpulike-chip-4) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 98% 60% / 6px 2.5px no-repeat;
+  background: linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 4% 40% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 18% 64%, var(--wpulike-chip-2) 96%, transparent), radial-gradient(circle 1.8px at 32% 32%, var(--wpulike-chip-3) 96%, transparent), linear-gradient(var(--wpulike-chip-6), var(--wpulike-chip-6)) 46% 62% / 5px 2px no-repeat, linear-gradient(var(--wpulike-chip-5), var(--wpulike-chip-5)) 60% 34% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 74% 62%, var(--wpulike-chip-7) 96%, transparent), radial-gradient(circle 1.8px at 88% 36%, var(--wpulike-chip-4) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 98% 60% / 5px 2px no-repeat;
 }
 
 .wpulike-confetti[data-wpulike-level="3"] .count-box::after {
-  height: 16px;
-  background: linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 2% 26% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 14% 50%, var(--wpulike-chip-2) 96%, transparent), linear-gradient(var(--wpulike-chip-3), var(--wpulike-chip-3)) 26% 22% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 38% 52%, var(--wpulike-chip-4) 96%, transparent), radial-gradient(circle 2.2px at 50% 24%, var(--wpulike-chip-5) 96%, transparent), linear-gradient(var(--wpulike-chip-6), var(--wpulike-chip-6)) 62% 52% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 74% 24%, var(--wpulike-chip-7) 96%, transparent), linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 86% 50% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 96% 26%, var(--wpulike-chip-3) 96%, transparent), radial-gradient(circle 2.2px at 8% 84%, var(--wpulike-chip-6) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 22% 78% / 6px 2.5px no-repeat, linear-gradient(var(--wpulike-chip-7), var(--wpulike-chip-7)) 36% 88% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 52% 80%, var(--wpulike-chip-1) 96%, transparent), linear-gradient(var(--wpulike-chip-3), var(--wpulike-chip-3)) 66% 88% / 6px 2.5px no-repeat, linear-gradient(var(--wpulike-chip-5), var(--wpulike-chip-5)) 80% 80% / 6px 2.5px no-repeat, radial-gradient(circle 2.2px at 94% 86%, var(--wpulike-chip-4) 96%, transparent);
+  background: linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 2% 15% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 14% 80%, var(--wpulike-chip-2) 96%, transparent), linear-gradient(var(--wpulike-chip-3), var(--wpulike-chip-3)) 26% 15% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 38% 80%, var(--wpulike-chip-4) 96%, transparent), radial-gradient(circle 1.8px at 50% 15%, var(--wpulike-chip-5) 96%, transparent), linear-gradient(var(--wpulike-chip-6), var(--wpulike-chip-6)) 62% 80% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 74% 15%, var(--wpulike-chip-7) 96%, transparent), linear-gradient(var(--wpulike-chip-1), var(--wpulike-chip-1)) 86% 80% / 5px 2px no-repeat, radial-gradient(circle 1.8px at 97% 15%, var(--wpulike-chip-3) 96%, transparent), radial-gradient(circle 1.8px at 8% 45%, var(--wpulike-chip-6) 96%, transparent), linear-gradient(var(--wpulike-chip-2), var(--wpulike-chip-2)) 32% 48% / 5px 2px no-repeat, linear-gradient(var(--wpulike-chip-7), var(--wpulike-chip-7)) 56% 48% / 5px 2px no-repeat, linear-gradient(var(--wpulike-chip-5), var(--wpulike-chip-5)) 80% 48% / 5px 2px no-repeat;
 }
 
 .wpulike.wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active .count-box::after {
-  opacity: 0.9;
+  opacity: 0.35;
 }
 
 [dir=rtl] .wpulike-confetti {
