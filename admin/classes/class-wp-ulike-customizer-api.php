@@ -255,6 +255,8 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                     'id'      => (string) $style,
                     'label'   => ! empty( $template['name'] ) ? (string) $template['name'] : (string) $style,
                     'symbol'  => ! empty( $template['symbol'] ) ? esc_url_raw( $template['symbol'] ) : '',
+                    'scope_class' => wp_ulike_get_template_style_class( $style ),
+                    'aliases' => wp_ulike_get_template_class_names( $style ),
                     'used_on' => isset( $used[ $style ] ) ? array_values( array_unique( $used[ $style ] ) ) : array(),
                 );
             }
@@ -276,7 +278,8 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                 'pages' => apply_filters( 'wp_ulike_optiwich_customizer_pages', $pages ),
             );
 
-            $schema['template_scopes'] = $this->get_template_scopes();
+            $schema['template_scopes']       = $this->get_template_scopes();
+            $schema['template_scope_config'] = wp_ulike_get_template_scope_config();
 
             if ( class_exists( 'wp_ulike_developer_options' ) ) {
                 $schema['preview_styles'] = wp_ulike_developer_options::preview_styles();

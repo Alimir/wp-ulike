@@ -27,7 +27,7 @@ if ( ! function_exists( 'wp_ulike_add_template_style_class' ) ) {
 	 */
 	function wp_ulike_add_template_style_class( $template_args ) {
 		if ( is_array( $template_args ) && ! empty( $template_args['style'] ) ) {
-			$class = 'wpulike-style-' . sanitize_html_class( (string) $template_args['style'] );
+			$class = wp_ulike_get_template_style_class( $template_args['style'] );
 			$existing = isset( $template_args['wrapper_class'] ) ? (string) $template_args['wrapper_class'] : '';
 			if ( false === strpos( ' ' . $existing . ' ', ' ' . $class . ' ' ) ) {
 				$template_args['wrapper_class'] = trim( $existing . ' ' . $class );

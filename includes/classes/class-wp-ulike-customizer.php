@@ -219,7 +219,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'       => true,
                         'output_important' => true,
                         'title'            => esc_html__( 'Dimensions', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => wp_ulike_get_layout_scope_selector() . ' .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -228,7 +228,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'       => true,
                         'output_important' => true,
                         'title'            => esc_html__( 'Padding', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => wp_ulike_get_layout_scope_selector() . ' .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -238,7 +238,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'output_mode'      => 'margin',
                         'output_important' => true,
                         'title'            => esc_html__( 'Margin', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => wp_ulike_get_layout_scope_selector() . ' .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -464,7 +464,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'type'       => 'spacing',
                         'responsive' => true,
                         'title'      => esc_html__( 'Padding', 'wp-ulike' ),
-                        'output'     => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .count-box',
+                        'output'     => wp_ulike_get_layout_scope_selector() . ' .wp_ulike_general_class .count-box',
                         'units'      => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -473,7 +473,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'  => true,
                         'output_mode' => 'margin',
                         'title'       => esc_html__( 'Margin', 'wp-ulike' ),
-                        'output'      => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .count-box',
+                        'output'      => wp_ulike_get_layout_scope_selector() . ' .wp_ulike_general_class .count-box',
                         'units'       => array('px', 'em', 'rem', '%')
                     ),
                     array(

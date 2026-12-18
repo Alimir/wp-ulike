@@ -447,6 +447,103 @@ if ( ! function_exists( 'wp_ulike_mark_icon_selectors' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_get_template_scope_config' ) ) {
+	/**
+	 * How the customizer limits a style to one template.
+	 *
+	 * The admin app is plugin-agnostic: it receives these values with the
+	 * schema and never hardcodes a class name. The PHP CSS generator reads the
+	 * same values, so the live preview and the saved CSS always agree.
+	 *
+	 * @return array {
+	 *     @type string   $values_key   Where per-template values are stored.
+	 *     @type string   $class_prefix Prefix of the class every template wrapper carries.
+	 *     @type string   $token        Part of a global selector that means "every template".
+	 *     @type string   $root         Wrapper selector that scopes a bare selector.
+	 *     @type string[] $strip        Fragments dropped once a selector is scoped.
+	 * }
+	 */
+	function wp_ulike_get_template_scope_config() {
+		$strip = array();
+		foreach ( wp_ulike_get_fixed_layout_templates() as $template ) {
+			$strip[] = ':not(.' . $template . ')';
+		}
+
+		return apply_filters( 'wp_ulike_template_scope_config', array(
+			'values_key'   => 'template_styles',
+			'class_prefix' => 'wpulike-style-',
+			'token'        => ':not(.wpulike-engagement-template)',
+			'root'         => '.wpulike',
+			'strip'        => $strip,
+		) );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_fixed_layout_templates' ) ) {
+	/**
+	 * Templates drawn on a fixed layout. Global size, padding and margin rules
+	 * skip them, so a saved global value cannot deform their artwork. They can
+	 * still be given their own values.
+	 *
+	 * @return string[] Wrapper class names.
+	 */
+	function wp_ulike_get_fixed_layout_templates() {
+		return (array) apply_filters( 'wp_ulike_fixed_layout_templates', array( 'wpulike-crown', 'wpulike-confetti' ) );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_layout_scope_selector' ) ) {
+	/**
+	 * Selector prefix for global layout rules (all templates but the fixed-layout ones).
+	 *
+	 * @return string
+	 */
+	function wp_ulike_get_layout_scope_selector() {
+		$config = wp_ulike_get_template_scope_config();
+		return $config['root'] . $config['token'] . implode( '', $config['strip'] );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_template_style_class' ) ) {
+	/**
+	 * The class every wrapper of a template carries, e.g. wpulike-style-wpulike-crown.
+	 *
+	 * @param string $style Template key.
+	 * @return string
+	 */
+	function wp_ulike_get_template_style_class( $style ) {
+		$config = wp_ulike_get_template_scope_config();
+		return $config['class_prefix'] . sanitize_html_class( (string) $style );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_template_class_names' ) ) {
+	/**
+	 * Wrapper class names a template goes by in selectors: its key, and the
+	 * shorter name Pro templates print (wp-ulike-fave-star prints
+	 * wpulike-fave-star), unless that name is the key of another template.
+	 * Only registered templates get the shorter names.
+	 *
+	 * @param string $style Template key.
+	 * @return string[] Class names without the dot.
+	 */
+	function wp_ulike_get_template_class_names( $style ) {
+		$names = array( $style );
+		$taken = function_exists( 'wp_ulike_generate_templates_list' ) ? array_keys( (array) wp_ulike_generate_templates_list() ) : array();
+
+		if ( in_array( $style, $taken, true ) ) {
+			$rest  = preg_replace( '/^(?:wp-ulike|wpulike)-(?:pro-)?/', '', $style );
+			foreach ( array( 'wpulike-' . $rest, 'wpulike-' . str_replace( '-', '', $rest ) ) as $name ) {
+				if ( ! in_array( $name, $taken, true ) ) {
+					$names[] = $name;
+				}
+			}
+		}
+
+		return array_values( array_unique( apply_filters( 'wp_ulike_customizer_template_class_names', $names, $style ) ) );
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_get_mark_level' ) ) {
 	/**
 	 * How loved an item is, as a tier from 0 to 3, for the celebration templates.
