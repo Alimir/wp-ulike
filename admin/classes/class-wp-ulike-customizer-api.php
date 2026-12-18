@@ -1268,7 +1268,11 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
             }
             echo '</div>';
 
-            $this->render_login_prompt_preview();
+            // The login prompt is styled for the whole site, not per template, so it
+            // stays out of a single-template view where it cannot be edited.
+            if ( '' === $this->preview_focus ) {
+                $this->render_login_prompt_preview();
+            }
 
             echo '</div>';
 
