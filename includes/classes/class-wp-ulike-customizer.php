@@ -219,7 +219,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'       => true,
                         'output_important' => true,
                         'title'            => esc_html__( 'Dimensions', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -228,7 +228,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'       => true,
                         'output_important' => true,
                         'title'            => esc_html__( 'Padding', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -238,7 +238,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'output_mode'      => 'margin',
                         'output_important' => true,
                         'title'            => esc_html__( 'Margin', 'wp-ulike' ),
-                        'output'           => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .wp_ulike_btn',
+                        'output'           => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .wp_ulike_btn',
                         'units'            => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -464,7 +464,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'type'       => 'spacing',
                         'responsive' => true,
                         'title'      => esc_html__( 'Padding', 'wp-ulike' ),
-                        'output'     => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .count-box',
+                        'output'     => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .count-box',
                         'units'      => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -473,7 +473,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                         'responsive'  => true,
                         'output_mode' => 'margin',
                         'title'       => esc_html__( 'Margin', 'wp-ulike' ),
-                        'output'      => '.wpulike:not(.wpulike-engagement-template) .wp_ulike_general_class .count-box',
+                        'output'      => '.wpulike:not(.wpulike-engagement-template):not(.wpulike-crown):not(.wpulike-confetti) .wp_ulike_general_class .count-box',
                         'units'       => array('px', 'em', 'rem', '%')
                     ),
                     array(
@@ -569,11 +569,13 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     // Targets the class on the default template and untouched old copies.
                     array(
                         'id'      => 'login_prompt_heading',
+                        'global_only'      => true,
                         'type'    => 'heading',
                         'content' => esc_html__( 'Login Prompt', 'wp-ulike' ),
                     ),
                     array(
                         'id'               => 'login_prompt_typography',
+                        'global_only'               => true,
                         'type'             => 'typography',
                         'responsive'       => true,
                         'color'            => false,
@@ -584,6 +586,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_color',
+                        'global_only'               => true,
                         'type'             => 'color',
                         'output_important' => true,
                         'title'            => esc_html__( 'Text Color', 'wp-ulike' ),
@@ -591,6 +594,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_link_color',
+                        'global_only'               => true,
                         'type'             => 'color',
                         'output_important' => true,
                         'title'            => esc_html__( 'Link Color', 'wp-ulike' ),
@@ -598,6 +602,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'          => 'login_prompt_accent',
+                        'global_only'          => true,
                         'type'        => 'color',
                         'title'       => esc_html__( 'Accent', 'wp-ulike' ),
                         'subtitle'    => esc_html__( 'Tints the icon, border, and background together.', 'wp-ulike' ),
@@ -606,6 +611,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_icon',
+                        'global_only'               => true,
                         'type'             => 'button_set',
                         'title'            => esc_html__( 'Icon', 'wp-ulike' ),
                         'options'          => array(
@@ -632,6 +638,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_bg',
+                        'global_only'               => true,
                         'type'             => 'color',
                         'output_mode'      => 'background-color',
                         'output_important' => true,
@@ -640,6 +647,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_border',
+                        'global_only'               => true,
                         'type'             => 'border',
                         'output_important' => true,
                         'title'            => esc_html__( 'Border', 'wp-ulike' ),
@@ -648,6 +656,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_radius',
+                        'global_only'               => true,
                         'type'             => 'slider',
                         'title'            => esc_html__( 'Border Radius', 'wp-ulike' ),
                         'output'           => '.wp_ulike_login_prompt',
@@ -659,6 +668,7 @@ if ( ! class_exists( 'wp_ulike_customizer' ) ) {
                     ),
                     array(
                         'id'               => 'login_prompt_padding',
+                        'global_only'               => true,
                         'type'             => 'spacing',
                         'responsive'       => true,
                         'output_important' => true,

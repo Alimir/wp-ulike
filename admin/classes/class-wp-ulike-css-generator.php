@@ -334,24 +334,53 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
          * @return string Scoped selectors, or '' when none apply.
          */
         protected function scope_selector( $selector, $style ) {
-            $legacy = preg_quote( $style, '/' );
             $token  = ':not(.wpulike-engagement-template)';
             $class  = 'wpulike-style-' . $style;
             $double = '.' . $class . '.' . $class;
+            $names  = array();
+            foreach ( $this->template_class_names( $style ) as $name ) {
+                $names[] = preg_quote( $name, '/' );
+            }
+            $named  = '/\.(?:' . implode( '|', $names ) . ')(?![\w-])/';
             $scoped = array();
 
             foreach ( $this->split_selector_list( $selector ) as $part ) {
                 if ( false !== strpos( $part, $token ) ) {
-                    $scoped[] = str_replace( $token, $double, $part );
-                } elseif ( preg_match( '/\.' . $legacy . '(?![\w-])/', $part ) ) {
-                    // Names the template by its key (.wpulike-crown): same wrapper, new class.
-                    $scoped[] = preg_replace( '/\.' . $legacy . '(?![\w-])/', $double, $part, 1 );
+                    $part = str_replace( $token, $double, $part );
+                    // Global layout rules skip the celebration templates; their own style must not.
+                    $scoped[] = preg_replace( '/:not\(\.wpulike-(?:crown|confetti)\)/', '', $part );
+                } elseif ( preg_match( $named, $part ) ) {
+                    // Names the template by its wrapper class (.wpulike-crown): same wrapper, new class.
+                    $scoped[] = preg_replace( $named, $double, $part, 1 );
                 } elseif ( preg_match( '/^\.wpulike(?![\w-])/', $part ) ) {
                     $scoped[] = preg_replace( '/^\.wpulike(?![\w-])/', '.wpulike' . $double, $part, 1 );
                 }
             }
 
             return implode( ', ', $scoped );
+        }
+
+        /**
+         * Wrapper class names a template goes by in selectors.
+         *
+         * Most templates print their key (wpulike-crown). Pro ones often print a
+         * shorter name (wp-ulike-fave-star prints wpulike-fave-star), so the key
+         * and that short name are both accepted, unless the short name is the
+         * key of another template. Pro can add more through the filter.
+         *
+         * @param string $style Template key.
+         * @return string[] Class names without the dot.
+         */
+        protected function template_class_names( $style ) {
+            $rest  = preg_replace( '/^(?:wp-ulike|wpulike)-(?:pro-)?/', '', $style );
+            $names = array( $style, 'wpulike-' . $rest, 'wpulike-' . str_replace( '-', '', $rest ) );
+
+            $taken = function_exists( 'wp_ulike_generate_templates_list' ) ? array_keys( (array) wp_ulike_generate_templates_list() ) : array();
+            $names = array_filter( $names, function ( $name ) use ( $style, $taken ) {
+                return $name === $style || ! in_array( $name, $taken, true );
+            } );
+
+            return array_values( array_unique( apply_filters( 'wp_ulike_customizer_template_class_names', $names, $style ) ) );
         }
 
         /**
@@ -393,6 +422,11 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
         protected function process_fields( $fields, $values, $path, &$media_maps ) {
             foreach ( $fields as $field ) {
                 if ( ! isset( $field['id'] ) ) {
+                    continue;
+                }
+
+                // Options that belong to the whole site (the login prompt is not a template).
+                if ( '' !== $this->scope_style && ! empty( $field['global_only'] ) ) {
                     continue;
                 }
 
