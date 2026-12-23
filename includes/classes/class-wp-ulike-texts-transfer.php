@@ -249,6 +249,10 @@ if ( ! class_exists( 'WP_Ulike_Texts_Transfer' ) ) {
 		 * @return array{saved:int,skipped:int,done:string[]} "done" are the texts that need no further work.
 		 */
 		private static function save( $texts, $exact = false ) {
+			// An AI answer can take a minute: read the settings again, so a change saved meanwhile is kept.
+			wp_cache_delete( 'wp_ulike_settings', 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+
 			$settings = (array) get_option( 'wp_ulike_settings', array() );
 			$before   = $settings;
 			$known    = self::all();
@@ -268,6 +272,11 @@ if ( ! class_exists( 'WP_Ulike_Texts_Transfer' ) ) {
 				$value    = trim( $value );
 				$original = $known[ $key ]['english'];
 				if ( self::plain( $value ) === self::plain( $known[ $key ]['current'] ) ) {
+					$count['done'][] = $key;
+					continue;
+				}
+				// Somebody reworded it while the AI was writing: their words stay.
+				if ( $exact && self::plain( $known[ $key ]['current'] ) !== self::plain( $original ) ) {
 					$count['done'][] = $key;
 					continue;
 				}
