@@ -19,6 +19,8 @@ if ( ! class_exists( 'WP_Ulike_Quick_Settings' ) ) {
 
 		const ACTION = 'wp_ulike_quick_setting';
 
+		const SEEN_META_KEY = 'wp_ulike_seen_pointers';
+
 		public static function init() {
 			add_action( 'wp_ajax_' . self::ACTION, array( __CLASS__, 'handle' ) );
 		}
@@ -84,10 +86,29 @@ if ( ! class_exists( 'WP_Ulike_Quick_Settings' ) ) {
 		}
 
 		/**
+		 * Admin menu pointers this user has seen. Kept for all sites of a network, so
+		 * the same one does not open again on the next site.
+		 *
+		 * @return array<string, int>
+		 */
+		public static function seen_pointers() {
+			$seen = get_user_meta( get_current_user_id(), self::SEEN_META_KEY, true );
+
+			return is_array( $seen ) ? $seen : array();
+		}
+
+		/**
 		 * @param string $id Tip or announcement.
 		 * @return void
 		 */
 		public static function dismiss( $id ) {
+			if ( 0 === strpos( $id, 'pointer_' ) ) {
+				$seen        = self::seen_pointers();
+				$seen[ $id ] = time();
+				update_user_meta( get_current_user_id(), self::SEEN_META_KEY, $seen );
+				return;
+			}
+
 			$dismissed        = self::dismissed();
 			$dismissed[ $id ] = time();
 			if ( count( $dismissed ) > 50 ) {
@@ -110,7 +131,7 @@ if ( ! class_exists( 'WP_Ulike_Quick_Settings' ) ) {
 			// message dismissed here stays dismissed there too.
 			if ( 'dismiss' === $key ) {
 				$id = isset( $_POST['id'] ) ? sanitize_key( wp_unslash( $_POST['id'] ) ) : '';
-				if ( ! preg_match( '/^(news_\d+|ov_pro_pitch|feature_[a-z_]+)$/', $id ) || ! class_exists( 'WP_Ulike_Hub' ) ) {
+				if ( ! preg_match( '/^(news_\d+|ov_pro_pitch|(pointer_)?feature_[a-z_]+)$/', $id ) || ! class_exists( 'WP_Ulike_Hub' ) ) {
 					wp_send_json_error( array( 'message' => __( 'Unknown setting.', 'wp-ulike' ) ) );
 				}
 				self::dismiss( $id );

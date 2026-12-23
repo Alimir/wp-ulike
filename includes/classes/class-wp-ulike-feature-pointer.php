@@ -4,7 +4,7 @@
  *
  * New features stay off after an update, so this is how an administrator hears
  * about one: on the Dashboard or Plugins screen, one at a time, only when it
- * suits the site, and never again once answered.
+ * suits the site, and never again once it was shown.
  *
  * @package WP_ULike
  */
@@ -18,7 +18,7 @@ if ( ! class_exists( 'WP_Ulike_Feature_Pointer' ) ) {
 	class WP_Ulike_Feature_Pointer {
 
 		/**
-		 * Quiet time after any answer, before the next feature is suggested.
+		 * Quiet time after the welcome or any suggestion, before the next feature is suggested.
 		 */
 		const PAUSE = 2 * WEEK_IN_SECONDS;
 
@@ -52,7 +52,11 @@ if ( ! class_exists( 'WP_Ulike_Feature_Pointer' ) ) {
 				array(
 					'action' => WP_Ulike_Quick_Settings::ACTION,
 					'nonce'  => wp_create_nonce( WP_Ulike_Quick_Settings::ACTION ),
-					'data'   => array(
+					'seen'   => array(
+						'key' => 'dismiss',
+						'id'  => 'pointer_' . $feature['id'],
+					),
+					'answer' => array(
 						'key' => 'dismiss',
 						'id'  => $feature['id'],
 					),
@@ -81,16 +85,16 @@ if ( ! class_exists( 'WP_Ulike_Feature_Pointer' ) ) {
 				return null;
 			}
 
-			// Shared with the Hub's tips and Overview, so an answer in one place counts in all.
-			$answers = WP_Ulike_Quick_Settings::dismissed();
+			// Answers are shared with the Hub's tips and Overview. Having seen a pointer only stops the pointer.
+			$answers = WP_Ulike_Quick_Settings::dismissed() + WP_Ulike_Quick_Settings::seen_pointers();
 			foreach ( $answers as $id => $time ) {
-				if ( 0 === strpos( (string) $id, 'feature_' ) && (int) $time > time() - self::PAUSE ) {
+				if ( preg_match( '/^(feature|pointer)_/', (string) $id ) && (int) $time > time() - self::PAUSE ) {
 					return null;
 				}
 			}
 
 			foreach ( self::features() as $feature ) {
-				if ( ! isset( $answers[ $feature['id'] ] ) && call_user_func( $feature['suits'] ) ) {
+				if ( ! isset( $answers[ $feature['id'] ] ) && ! isset( $answers[ 'pointer_' . $feature['id'] ] ) && call_user_func( $feature['suits'] ) ) {
 					return $feature;
 				}
 			}

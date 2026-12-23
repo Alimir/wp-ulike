@@ -826,7 +826,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 				delete_user_meta( $user_id, self::USER_META_KEY );
 
 				if ( class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
-					delete_user_meta( $user_id, WP_Ulike_Activation_Pointer::USER_META_KEY );
+					WP_Ulike_Activation_Pointer::done();
 				}
 			}
 		}

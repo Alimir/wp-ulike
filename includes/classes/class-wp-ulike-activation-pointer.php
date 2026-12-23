@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 
 	/**
-	 * Shows a one-time getting-started pointer on the site admin menu.
+	 * Shows a getting-started pointer on the site admin menu, once.
 	 */
 	class WP_Ulike_Activation_Pointer {
 
@@ -120,8 +120,10 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 		/**
 		 * Load the pointer's look and script.
 		 *
-		 * @param array<string,mixed> $config action and nonce of the request that dismisses it, data to
-		 *                                    send along, and polite to wait for other plugins' pointers.
+		 * It counts as seen the moment it opens, so leaving the page without an answer is fine too.
+		 *
+		 * @param array<string,mixed> $config action and nonce of the request that marks it as seen, seen to send
+		 *                                    along, answer to send when it is closed or accepted, and polite to wait for other plugins' pointers.
 		 * @return void
 		 */
 		public static function enqueue( array $config ) {
@@ -189,6 +191,8 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 				esc_url( $dashboard_url ),
 				esc_html__( 'Go to site dashboard', 'wp-ulike' )
 			);
+
+			self::done();
 		}
 
 		/**
@@ -218,9 +222,19 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 				wp_send_json_error();
 			}
 
-			delete_user_meta( get_current_user_id(), self::USER_META_KEY );
+			self::done();
 
 			wp_send_json_success();
+		}
+
+		/**
+		 * Never show it to this user again, and keep feature suggestions quiet for a while.
+		 *
+		 * @return void
+		 */
+		public static function done() {
+			delete_user_meta( get_current_user_id(), self::USER_META_KEY );
+			WP_Ulike_Quick_Settings::dismiss( 'pointer_welcome' );
 		}
 	}
 }
