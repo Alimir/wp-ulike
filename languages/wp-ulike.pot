@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP ULike 5.2.10\n"
+"Project-Id-Version: WP ULike 5.2.11\n"
 "Report-Msgid-Bugs-To: https://wpulike.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: WP ULike Team <info@wpulike.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-18T11:41:17+00:00\n"
+"POT-Creation-Date: 2026-12-23T10:37:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: wp-ulike\n"
@@ -19,6 +19,7 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-pages.php:164
 #: admin/classes/class-wp-ulike-customizer-api.php:346
 #: admin/includes/templates/activation-pointer-dialog.php:22
+#: admin/includes/templates/feature-pointer-dialog.php:16
 #: includes/blocks/index.php:18
 #: includes/classes/class-wp-ulike-abilities.php:42
 #: includes/classes/class-wp-ulike-customizer.php:43
@@ -33,6 +34,10 @@ msgstr ""
 #: includes/hooks/privacy.php:117
 #: includes/hooks/privacy.php:202
 #: includes/hooks/third-party.php:675
+#: includes/notifications/class-wp-ulike-notification-admin.php:285
+#: includes/notifications/class-wp-ulike-notification-bell.php:304
+#: includes/notifications/class-wp-ulike-notification-bell.php:305
+#: includes/blocks/bell/editor.js:105
 #: includes/blocks/gallery-controls.js:31
 msgid "WP ULike"
 msgstr ""
@@ -61,6 +66,7 @@ msgstr ""
 #: includes/classes/class-wp-ulike-overview.php:1085
 #: includes/classes/class-wp-ulike-overview.php:1114
 #: includes/classes/class-wp-ulike-voters-listener.php:41
+#: includes/notifications/class-wp-ulike-notification-admin.php:201
 msgid "Permission denied."
 msgstr ""
 
@@ -139,7 +145,7 @@ msgid "Insights"
 msgstr ""
 
 #: admin/admin-ajax.php:290
-#: includes/classes/class-wp-ulike-hub-insights.php:969
+#: includes/classes/class-wp-ulike-hub-insights.php:993
 msgid "View"
 msgstr ""
 
@@ -242,6 +248,7 @@ msgstr ""
 #: admin/admin-ajax.php:382
 #: admin/classes/class-wp-ulike-widget.php:625
 #: includes/classes/class-wp-ulike-hub.php:321
+#: includes/notifications/class-wp-ulike-notification-bell.php:181
 msgid "This week"
 msgstr ""
 
@@ -260,6 +267,7 @@ msgstr ""
 #: admin/admin-ajax.php:322
 #: admin/classes/class-wp-ulike-widget.php:627
 #: includes/classes/class-wp-ulike-hub.php:320
+#: includes/notifications/class-wp-ulike-notification-bell.php:180
 msgid "Today"
 msgstr ""
 
@@ -353,6 +361,7 @@ msgstr ""
 #: includes/classes/class-wp-ulike-overview.php:1286
 #: includes/hooks/privacy.php:20
 #: includes/hooks/third-party.php:371
+#: includes/notifications/class-wp-ulike-notification-admin.php:122
 msgid "Comments"
 msgstr ""
 
@@ -413,19 +422,19 @@ msgstr ""
 #: admin/admin-ajax.php:357
 #: admin/admin-hooks.php:510
 #: admin/admin-hooks.php:585
-#: admin/classes/class-wp-ulike-admin-panel.php:847
-#: admin/classes/class-wp-ulike-admin-panel.php:854
-#: admin/classes/class-wp-ulike-admin-panel.php:880
-#: admin/classes/class-wp-ulike-customizer-api.php:1384
-#: admin/classes/class-wp-ulike-customizer-api.php:1407
+#: admin/classes/class-wp-ulike-admin-panel.php:853
+#: admin/classes/class-wp-ulike-admin-panel.php:860
+#: admin/classes/class-wp-ulike-admin-panel.php:886
+#: admin/classes/class-wp-ulike-customizer-api.php:1388
+#: admin/classes/class-wp-ulike-customizer-api.php:1411
 #: admin/classes/class-wp-ulike-settings-api.php:1367
 #: admin/classes/class-wp-ulike-widget.php:440
 msgid "Like"
 msgstr ""
 
 #: admin/admin-ajax.php:358
-#: admin/classes/class-wp-ulike-admin-panel.php:859
-#: admin/classes/class-wp-ulike-admin-panel.php:893
+#: admin/classes/class-wp-ulike-admin-panel.php:865
+#: admin/classes/class-wp-ulike-admin-panel.php:899
 msgid "Unlike"
 msgstr ""
 
@@ -443,8 +452,8 @@ msgstr ""
 
 #: admin/admin-ajax.php:362
 #: admin/includes/templates/about.php:582
-#: admin/includes/templates/about.php:1006
 #: admin/includes/templates/about.php:1008
+#: admin/includes/templates/about.php:1010
 #: includes/classes/class-wp-ulike-overview.php:327
 #: includes/hooks/privacy.php:98
 msgid "Status"
@@ -571,11 +580,12 @@ msgstr ""
 
 #: admin/admin-ajax.php:398
 #: includes/hooks/privacy.php:97
+#: includes/notifications/class-wp-ulike-notification-privacy.php:93
 msgid "Date"
 msgstr ""
 
 #: admin/admin-ajax.php:399
-#: admin/classes/class-wp-ulike-customizer-api.php:1436
+#: admin/classes/class-wp-ulike-customizer-api.php:1440
 #: includes/classes/class-wp-ulike-customizer.php:620
 msgid "User"
 msgstr ""
@@ -607,7 +617,7 @@ msgstr ""
 
 #: admin/admin-ajax.php:406
 #: admin/classes/class-wp-ulike-admin-panel.php:160
-#: admin/classes/class-wp-ulike-admin-panel.php:774
+#: admin/classes/class-wp-ulike-admin-panel.php:780
 msgid "Categories"
 msgstr ""
 
@@ -727,7 +737,7 @@ msgstr ""
 
 #. translators: Generic error message shown when something goes wrong
 #: admin/admin-ajax.php:439
-#: admin/classes/class-wp-ulike-customizer-api.php:1469
+#: admin/classes/class-wp-ulike-customizer-api.php:1473
 #: admin/classes/class-wp-ulike-settings-api.php:1140
 msgid "Something went wrong"
 msgstr ""
@@ -1263,6 +1273,7 @@ msgid "Previous period"
 msgstr ""
 
 #: admin/admin-ajax.php:587
+#: includes/notifications/class-wp-ulike-notifications.php:159
 msgid "Likes"
 msgstr ""
 
@@ -1275,7 +1286,7 @@ msgid "Impressions"
 msgstr ""
 
 #: admin/admin-ajax.php:592
-#: admin/includes/templates/about.php:939
+#: admin/includes/templates/about.php:941
 #: admin/includes/templates/activation-pointer-dialog.php:19
 #: includes/classes/class-wp-ulike-hub.php:324
 msgid "Dismiss"
@@ -1307,7 +1318,7 @@ msgstr ""
 
 #. translators: Button text to upgrade to pro version
 #: admin/admin-ajax.php:603
-#: admin/classes/class-wp-ulike-admin-panel.php:1428
+#: admin/classes/class-wp-ulike-admin-panel.php:1435
 #: admin/classes/class-wp-ulike-settings-api.php:1303
 msgid "Upgrade to Pro"
 msgstr ""
@@ -1326,6 +1337,8 @@ msgstr ""
 #: admin/admin-ajax.php:606
 #: admin/classes/class-wp-ulike-admin-pages.php:207
 #: admin/classes/class-wp-ulike-settings-api.php:1357
+#: admin/includes/templates/notification-bell-card.php:49
+#: admin/includes/templates/notification-bell-card.php:57
 #: includes/classes/class-wp-ulike-developer-options.php:485
 #: includes/plugin.php:197
 msgid "Settings"
@@ -1336,7 +1349,7 @@ msgid "Help"
 msgstr ""
 
 #: admin/admin-ajax.php:608
-#: admin/includes/templates/about.php:999
+#: admin/includes/templates/about.php:1001
 #: includes/classes/class-wp-ulike-overview.php:106
 msgid "Get Pro"
 msgstr ""
@@ -1490,10 +1503,12 @@ msgid "Appearance"
 msgstr ""
 
 #: admin/admin-ajax.php:647
+#: includes/notifications/class-wp-ulike-notification-admin.php:64
 msgid "Light"
 msgstr ""
 
 #: admin/admin-ajax.php:648
+#: includes/notifications/class-wp-ulike-notification-admin.php:65
 msgid "Dark"
 msgstr ""
 
@@ -1610,8 +1625,9 @@ msgid "Night"
 msgstr ""
 
 #: admin/admin-ajax.php:679
-#: admin/includes/templates/about.php:1147
+#: admin/includes/templates/about.php:1149
 #: admin/includes/templates/setup-wizard-dialog.php:48
+#: includes/notifications/class-wp-ulike-notification-bell.php:188
 msgid "Close"
 msgstr ""
 
@@ -1738,6 +1754,7 @@ msgid "day"
 msgstr ""
 
 #: admin/admin-ajax.php:713
+#: includes/notifications/class-wp-ulike-notification-admin.php:83
 msgid "days"
 msgstr ""
 
@@ -1897,13 +1914,13 @@ msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:122
 #: admin/includes/templates/about.php:712
-#: includes/functions/general.php:632
+#: includes/functions/general.php:633
 msgid "Customize"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:129
 #: includes/classes/class-wp-ulike-hub.php:318
-#: includes/functions/general.php:625
+#: includes/functions/general.php:626
 #: includes/plugin.php:203
 msgid "Statistics"
 msgstr ""
@@ -2028,32 +2045,32 @@ msgid "Prevent loading WP ULike CSS/JS on selected page types."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:157
-#: admin/classes/class-wp-ulike-admin-panel.php:772
+#: admin/classes/class-wp-ulike-admin-panel.php:778
 msgid "Home"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:158
-#: admin/classes/class-wp-ulike-admin-panel.php:771
+#: admin/classes/class-wp-ulike-admin-panel.php:777
 msgid "Singular"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:159
-#: admin/classes/class-wp-ulike-admin-panel.php:773
+#: admin/classes/class-wp-ulike-admin-panel.php:779
 msgid "Archives"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:161
-#: admin/classes/class-wp-ulike-admin-panel.php:775
+#: admin/classes/class-wp-ulike-admin-panel.php:781
 msgid "Search Results"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:162
-#: admin/classes/class-wp-ulike-admin-panel.php:776
+#: admin/classes/class-wp-ulike-admin-panel.php:782
 msgid "Tags"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:163
-#: admin/classes/class-wp-ulike-admin-panel.php:777
+#: admin/classes/class-wp-ulike-admin-panel.php:783
 msgid "Author Page"
 msgstr ""
 
@@ -2205,7 +2222,7 @@ msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:325
 #: admin/classes/class-wp-ulike-admin-panel.php:337
-#: admin/classes/class-wp-ulike-admin-panel.php:684
+#: admin/classes/class-wp-ulike-admin-panel.php:690
 msgid "Allowed Variables:"
 msgstr ""
 
@@ -2222,7 +2239,7 @@ msgid "Send a notification when your content receives a like."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:416
-#: admin/classes/class-wp-ulike-admin-panel.php:591
+#: admin/classes/class-wp-ulike-admin-panel.php:597
 #: admin/classes/class-wp-ulike-widget.php:334
 msgid "BuddyPress"
 msgstr ""
@@ -2232,724 +2249,724 @@ msgstr ""
 msgid "bbPress"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:450
+#: admin/classes/class-wp-ulike-admin-panel.php:456
 msgid "Profiles"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:461
+#: admin/classes/class-wp-ulike-admin-panel.php:467
 msgid "Login & Signup"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:472
+#: admin/classes/class-wp-ulike-admin-panel.php:478
 msgid "Social Logins"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:483
+#: admin/classes/class-wp-ulike-admin-panel.php:489
 msgid "Share Buttons"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:493
+#: admin/classes/class-wp-ulike-admin-panel.php:499
 msgid "Pro Features"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:511
+#: admin/classes/class-wp-ulike-admin-panel.php:517
 msgid "Translations"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:517
+#: admin/classes/class-wp-ulike-admin-panel.php:523
 msgid "Strings"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:525
+#: admin/classes/class-wp-ulike-admin-panel.php:531
 msgid "Vote Notices"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:530
+#: admin/classes/class-wp-ulike-admin-panel.php:536
 #: includes/classes/class-wp-ulike-setting-repo.php:40
 msgid "Your vote cannot be submitted at this time."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:531
+#: admin/classes/class-wp-ulike-admin-panel.php:537
 msgid "Validation Notice Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:532
+#: admin/classes/class-wp-ulike-admin-panel.php:538
 msgid "Message shown when a vote cannot be processed due to validation errors."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:537
+#: admin/classes/class-wp-ulike-admin-panel.php:543
 #: includes/classes/class-wp-ulike-setting-repo.php:49
 msgid "You have already registered a vote."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:538
+#: admin/classes/class-wp-ulike-admin-panel.php:544
 msgid "Already Voted Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:539
+#: admin/classes/class-wp-ulike-admin-panel.php:545
 msgid "Message shown when a user tries to vote again after already voting."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:544
+#: admin/classes/class-wp-ulike-admin-panel.php:550
 #: includes/classes/class-wp-ulike-setting-repo.php:31
 msgid "You Should Login To Submit Your Like"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:545
+#: admin/classes/class-wp-ulike-admin-panel.php:551
 msgid "Login Required Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:546
+#: admin/classes/class-wp-ulike-admin-panel.php:552
 msgid "Message shown to visitors who need to log in before they can vote."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:551
+#: admin/classes/class-wp-ulike-admin-panel.php:557
 #: includes/classes/class-wp-ulike-setting-repo.php:58
 msgid "Thanks! You Liked This."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:552
+#: admin/classes/class-wp-ulike-admin-panel.php:558
 msgid "Liked Notice Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:553
+#: admin/classes/class-wp-ulike-admin-panel.php:559
 msgid "Confirmation message shown after a user successfully likes content."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:558
+#: admin/classes/class-wp-ulike-admin-panel.php:564
 #: includes/classes/class-wp-ulike-setting-repo.php:67
 msgid "Sorry! You unliked this."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:559
+#: admin/classes/class-wp-ulike-admin-panel.php:565
 msgid "Unliked Notice Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:560
+#: admin/classes/class-wp-ulike-admin-panel.php:566
 msgid "Confirmation message shown after a user removes their like."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:565
+#: admin/classes/class-wp-ulike-admin-panel.php:571
 #: includes/classes/class-wp-ulike-setting-repo.php:76
 msgid "Could not save your vote. Please refresh the page and try again."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:566
+#: admin/classes/class-wp-ulike-admin-panel.php:572
 msgid "Connection Error Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:567
+#: admin/classes/class-wp-ulike-admin-panel.php:573
 msgid "Message shown when a vote cannot be saved due to a network or server error."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:572
+#: admin/classes/class-wp-ulike-admin-panel.php:578
 msgid "Widgets & Lists"
 msgstr ""
 
 #. translators: %s: period name, for example This week.
-#: admin/classes/class-wp-ulike-admin-panel.php:577
+#: admin/classes/class-wp-ulike-admin-panel.php:583
 #: includes/classes/class-wp-ulike-setting-repo.php:86
 msgid "No results were found in \"%s\" period"
 msgstr ""
 
 #. translators: %s: period name, for example This week.
-#: admin/classes/class-wp-ulike-admin-panel.php:578
+#: admin/classes/class-wp-ulike-admin-panel.php:584
 msgid "No Results Message"
 msgstr ""
 
 #. translators: %s: the literal placeholder %s, shown as-is.
-#: admin/classes/class-wp-ulike-admin-panel.php:579
+#: admin/classes/class-wp-ulike-admin-panel.php:585
 msgid "Empty state for Top List and widgets. Use %s for the selected period."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:584
+#: admin/classes/class-wp-ulike-admin-panel.php:590
 #: includes/classes/class-wp-ulike-setting-repo.php:96
 msgid "you haven't liked any post yet!"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:585
+#: admin/classes/class-wp-ulike-admin-panel.php:591
 msgid "User Has No Likes Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:586
+#: admin/classes/class-wp-ulike-admin-panel.php:592
 msgid "Message shown in the widget when the current user has not liked any posts yet."
 msgstr ""
 
 #. translators: 1: number of likes, 2: content type, for example Posts.
-#: admin/classes/class-wp-ulike-admin-panel.php:596
+#: admin/classes/class-wp-ulike-admin-panel.php:602
 #: includes/classes/class-wp-ulike-setting-repo.php:114
 msgid "You have %1$d new %2$s likes"
 msgstr ""
 
 #. translators: 1: number of likes, 2: content type, for example Posts.
-#: admin/classes/class-wp-ulike-admin-panel.php:597
+#: admin/classes/class-wp-ulike-admin-panel.php:603
 msgid "BuddyPress Multiple Likes Notification"
 msgstr ""
 
 #. translators: 1 and 2: literal placeholders, shown as-is.
-#: admin/classes/class-wp-ulike-admin-panel.php:598
+#: admin/classes/class-wp-ulike-admin-panel.php:604
 msgid "Use %1$d for the count and %2$s for the content type (e.g. Posts)."
 msgstr ""
 
 #. translators: 1: user name, 2: content type.
-#: admin/classes/class-wp-ulike-admin-panel.php:603
+#: admin/classes/class-wp-ulike-admin-panel.php:609
 #: includes/classes/class-wp-ulike-setting-repo.php:123
 msgid "%1$s liked one of your %2$s"
 msgstr ""
 
 #. translators: 1: user name, 2: content type.
-#: admin/classes/class-wp-ulike-admin-panel.php:604
+#: admin/classes/class-wp-ulike-admin-panel.php:610
 msgid "BuddyPress Single Like Notification"
 msgstr ""
 
 #. translators: 1 and 2: literal placeholders, shown as-is.
-#: admin/classes/class-wp-ulike-admin-panel.php:605
+#: admin/classes/class-wp-ulike-admin-panel.php:611
 msgid "Use %1$s for the user name and %2$s for the content type."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:610
+#: admin/classes/class-wp-ulike-admin-panel.php:616
 msgid "Ultimate Member"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:615
+#: admin/classes/class-wp-ulike-admin-panel.php:621
 #: includes/classes/class-wp-ulike-setting-repo.php:105
 msgid "This user has not made any likes."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:616
+#: admin/classes/class-wp-ulike-admin-panel.php:622
 msgid "Ultimate Member No Likes Message"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:617
+#: admin/classes/class-wp-ulike-admin-panel.php:623
 msgid "Empty state shown on Ultimate Member profile like tabs."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:627
+#: admin/classes/class-wp-ulike-admin-panel.php:633
 msgid "Emails"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:654
+#: admin/classes/class-wp-ulike-admin-panel.php:660
 msgid "Who can vote"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:660
+#: admin/classes/class-wp-ulike-admin-panel.php:666
 msgid "Who Can Vote"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:662
+#: admin/classes/class-wp-ulike-admin-panel.php:668
 msgid "Everyone (default): visitors vote with one click, no account needed. Logged-in only: guests see a login popup. Set this separately for each content type."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:663
+#: admin/classes/class-wp-ulike-admin-panel.php:669
 msgid "Everyone (default): visitors vote with one click, no account needed. Logged-in only: guests are asked to log in. Set this separately for each content type."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:665
+#: admin/classes/class-wp-ulike-admin-panel.php:671
 msgid "Everyone"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:666
-#: admin/classes/class-wp-ulike-admin-panel.php:922
+#: admin/classes/class-wp-ulike-admin-panel.php:672
+#: admin/classes/class-wp-ulike-admin-panel.php:928
 msgid "Logged-in users only"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:672
+#: admin/classes/class-wp-ulike-admin-panel.php:678
 msgid "What Guests See"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:673
+#: admin/classes/class-wp-ulike-admin-panel.php:679
 msgid "Button (recommended): keep the like button and its count; clicking it asks them to log in. Login prompt: show a message with a login link instead."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:675
+#: admin/classes/class-wp-ulike-admin-panel.php:681
 msgid "Login prompt"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:676
+#: admin/classes/class-wp-ulike-admin-panel.php:682
 msgid "Button (asks on click)"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:690
-#: admin/classes/class-wp-ulike-admin-panel.php:983
+#: admin/classes/class-wp-ulike-admin-panel.php:696
+#: admin/classes/class-wp-ulike-admin-panel.php:989
 msgid "Custom HTML Template"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:696
+#: admin/classes/class-wp-ulike-admin-panel.php:702
 msgid "Vote rules"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:701
+#: admin/classes/class-wp-ulike-admin-panel.php:707
 msgid "How each person is recognized so you can stop duplicate votes. This also affects whether unlike is available — use “After a like” below to lock or limit unlike."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:702
+#: admin/classes/class-wp-ulike-admin-panel.php:708
 msgid "How Votes Are Tracked"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:707
+#: admin/classes/class-wp-ulike-admin-panel.php:713
 msgid "Unlimited votes: anyone can like again after a refresh. Unlike is not available."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:708
+#: admin/classes/class-wp-ulike-admin-panel.php:714
 msgid "One vote per browser: a cookie remembers the vote. Re-clicks show “already voted.” Unlike is not available."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:709
+#: admin/classes/class-wp-ulike-admin-panel.php:715
 msgid "One vote per person: logged-in users are tracked by account, guests by IP. Unlike is available unless you lock it below."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:710
+#: admin/classes/class-wp-ulike-admin-panel.php:716
 msgid "Strict: same as one vote per person, plus a cookie so a changed IP or account cannot vote again."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:716
+#: admin/classes/class-wp-ulike-admin-panel.php:722
 msgid "After a Like"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:717
+#: admin/classes/class-wp-ulike-admin-panel.php:723
 msgid "Allow unlike: click again to remove the like, as often as they want. Unlike once: they can undo, then the vote stays. Lock: the first like cannot be removed."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:725
+#: admin/classes/class-wp-ulike-admin-panel.php:731
 msgid "Cookie Expiration"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:726
+#: admin/classes/class-wp-ulike-admin-panel.php:732
 msgid "Specify how long, in seconds, the cookie expires. Default: 31536000 (1 year)."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:733
+#: admin/classes/class-wp-ulike-admin-panel.php:739
 msgid "Maximum Votes Allowed"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:734
+#: admin/classes/class-wp-ulike-admin-panel.php:740
 msgid "Sets a maximum number of votes each user can submit on an item."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:743
+#: admin/classes/class-wp-ulike-admin-panel.php:749
 msgid "Where it shows"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:749
+#: admin/classes/class-wp-ulike-admin-panel.php:755
 #: includes/classes/class-wp-ulike-overview.php:502
 msgid "Automatic Display"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:750
+#: admin/classes/class-wp-ulike-admin-panel.php:756
 msgid "Automatically show the like button on your content without manually adding shortcodes."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:755
+#: admin/classes/class-wp-ulike-admin-panel.php:761
 msgid "Button Position"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:756
+#: admin/classes/class-wp-ulike-admin-panel.php:762
 msgid "Choose where the like button appears relative to your content."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:765
+#: admin/classes/class-wp-ulike-admin-panel.php:771
 msgid "Show Buttons On"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:766
+#: admin/classes/class-wp-ulike-admin-panel.php:772
 msgid "Checked places show the like button. Default is Singular posts only — Home and Pages stay off until you check them here and add Pages under Post Types."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:778
+#: admin/classes/class-wp-ulike-admin-panel.php:784
 msgid "WooCommerce Shop Grids"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:786
+#: admin/classes/class-wp-ulike-admin-panel.php:792
 msgid "Also Show on Excerpts / List Views"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:787
+#: admin/classes/class-wp-ulike-admin-panel.php:793
 msgid "Off by default so archive lists do not repeat like buttons. Turn on only if you want buttons in excerpts."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:793
+#: admin/classes/class-wp-ulike-admin-panel.php:799
 msgid "Post Types"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:794
+#: admin/classes/class-wp-ulike-admin-panel.php:800
 msgid "Select post types"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:795
+#: admin/classes/class-wp-ulike-admin-panel.php:801
 msgid "On Singular views, only these post types get the button. Default is Posts. Add Pages (or other types) if you need them. If Singular is unchecked, these types still show as exceptions."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:805
+#: admin/classes/class-wp-ulike-admin-panel.php:811
 msgid "Button look"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:810
+#: admin/classes/class-wp-ulike-admin-panel.php:816
 msgid "Select a Template"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:813
+#: admin/classes/class-wp-ulike-admin-panel.php:819
 msgid "Pick a style for your like button."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:822
+#: admin/classes/class-wp-ulike-admin-panel.php:828
 msgid "Preview online"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:823
+#: admin/classes/class-wp-ulike-admin-panel.php:829
 msgid "More button styles are available in Pro."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:831
+#: admin/classes/class-wp-ulike-admin-panel.php:837
 msgid "Button Type"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:832
+#: admin/classes/class-wp-ulike-admin-panel.php:838
 msgid "Choose whether to display an image icon or text label on the button."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:835
+#: admin/classes/class-wp-ulike-admin-panel.php:841
 #: includes/classes/class-wp-ulike-customizer.php:443
 msgid "Image"
 msgstr ""
 
 #. translators: Tab label for text editor mode
-#: admin/classes/class-wp-ulike-admin-panel.php:836
+#: admin/classes/class-wp-ulike-admin-panel.php:842
 #: admin/classes/class-wp-ulike-settings-api.php:1273
 msgid "Text"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:843
+#: admin/classes/class-wp-ulike-admin-panel.php:849
 msgid "Set custom button text. HTML is allowed."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:844
+#: admin/classes/class-wp-ulike-admin-panel.php:850
 msgid "Button Text"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:852
-#: admin/classes/class-wp-ulike-admin-panel.php:864
+#: admin/classes/class-wp-ulike-admin-panel.php:858
+#: admin/classes/class-wp-ulike-admin-panel.php:870
 msgid "Button Label"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:853
+#: admin/classes/class-wp-ulike-admin-panel.php:859
 msgid "Text displayed on the like button (e.g., \"Like\", \"👍\", \"Love\")."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:865
+#: admin/classes/class-wp-ulike-admin-panel.php:871
 msgid "Text displayed on the button after liking (e.g., \"Liked\", \"❤️\", \"Unlike\")."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:866
+#: admin/classes/class-wp-ulike-admin-panel.php:872
 msgid "Liked"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:876
-#: admin/classes/class-wp-ulike-admin-panel.php:885
-#: admin/classes/class-wp-ulike-admin-panel.php:898
+#: admin/classes/class-wp-ulike-admin-panel.php:882
+#: admin/classes/class-wp-ulike-admin-panel.php:891
+#: admin/classes/class-wp-ulike-admin-panel.php:904
 msgid "Button Image"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:877
+#: admin/classes/class-wp-ulike-admin-panel.php:883
 msgid "Upload custom images for the like and unlike button states."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:886
-#: admin/classes/class-wp-ulike-admin-panel.php:899
+#: admin/classes/class-wp-ulike-admin-panel.php:892
+#: admin/classes/class-wp-ulike-admin-panel.php:905
 msgid "Upload an image icon for the button state."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:911
+#: admin/classes/class-wp-ulike-admin-panel.php:917
 #: includes/classes/class-wp-ulike-customizer.php:460
 msgid "Counter"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:916
+#: admin/classes/class-wp-ulike-admin-panel.php:922
 msgid "Control when the vote counter is shown next to the button."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:917
+#: admin/classes/class-wp-ulike-admin-panel.php:923
 msgid "Counter Display"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:920
+#: admin/classes/class-wp-ulike-admin-panel.php:926
 msgid "Always Visible"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:921
+#: admin/classes/class-wp-ulike-admin-panel.php:927
 msgid "Hidden"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:928
+#: admin/classes/class-wp-ulike-admin-panel.php:934
 msgid "Hide Zero Counter"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:929
+#: admin/classes/class-wp-ulike-admin-panel.php:935
 msgid "Hide the vote counter when no votes have been submitted."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:935
+#: admin/classes/class-wp-ulike-admin-panel.php:941
 msgid "Likers box"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:940
+#: admin/classes/class-wp-ulike-admin-panel.php:946
 msgid "Display a list of users who have voted, allowing you to see who engaged with each item."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:941
+#: admin/classes/class-wp-ulike-admin-panel.php:947
 msgid "Display Likers Box"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:946
+#: admin/classes/class-wp-ulike-admin-panel.php:952
 msgid "Likers List Order"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:947
+#: admin/classes/class-wp-ulike-admin-panel.php:953
 msgid "Sort users in the likers box by newest first (descending) or oldest first (ascending)."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:950
+#: admin/classes/class-wp-ulike-admin-panel.php:956
 msgid "Ascending"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:951
+#: admin/classes/class-wp-ulike-admin-panel.php:957
 msgid "Descending"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:959
+#: admin/classes/class-wp-ulike-admin-panel.php:965
 msgid "Hide For Anonymous Users"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:960
+#: admin/classes/class-wp-ulike-admin-panel.php:966
 msgid "Hide the likers box from visitors who are not logged in."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:966
+#: admin/classes/class-wp-ulike-admin-panel.php:972
 msgid "Likers Box Layout"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:967
+#: admin/classes/class-wp-ulike-admin-panel.php:973
 msgid "Inline: Show avatars directly below the button. Popover: Show avatars in a popup when hovering over the counter."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:970
-#: admin/classes/class-wp-ulike-customizer-api.php:1381
+#: admin/classes/class-wp-ulike-admin-panel.php:976
+#: admin/classes/class-wp-ulike-customizer-api.php:1385
 msgid "Inline"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:971
-#: admin/classes/class-wp-ulike-customizer-api.php:1394
+#: admin/classes/class-wp-ulike-admin-panel.php:977
+#: admin/classes/class-wp-ulike-customizer-api.php:1398
 msgid "Popover"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:997
+#: admin/classes/class-wp-ulike-admin-panel.php:1003
 #: includes/classes/class-wp-ulike-customizer.php:711
 msgid "Avatar Size"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:998
+#: admin/classes/class-wp-ulike-admin-panel.php:1004
 msgid "Set the size of user avatars displayed in the likers box."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1006
+#: admin/classes/class-wp-ulike-admin-panel.php:1012
 msgid "Likers to Show"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1007
+#: admin/classes/class-wp-ulike-admin-panel.php:1013
 msgid "Number of users displayed in the likers box"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1217
+#: admin/classes/class-wp-ulike-admin-panel.php:1224
 msgid "Enable Old Meta Values"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1218
+#: admin/classes/class-wp-ulike-admin-panel.php:1225
 msgid "By activating this option, users who have upgraded to version +4 and deleted their old logs can add the number of old likes to the new figures."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1218
+#: admin/classes/class-wp-ulike-admin-panel.php:1225
 msgid "Attention: If you have been using WP ULike +v4 from the beginning Or you haven't deleted any logs yet, do not enable this option."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1223
+#: admin/classes/class-wp-ulike-admin-panel.php:1230
 msgid "Enable Deprecated Options"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1224
+#: admin/classes/class-wp-ulike-admin-panel.php:1231
 msgid "By activating this option, users who have upgraded to version +4.1 and lost their old options can restore and enable previous settings."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1224
+#: admin/classes/class-wp-ulike-admin-panel.php:1231
 msgid "Attention: If you have been using WP ULike +v4.1 from the beginning, do not enable this option."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1237
+#: admin/classes/class-wp-ulike-admin-panel.php:1244
 msgid "Integrations"
 msgstr ""
 
 #. translators: %s: feature name.
-#: admin/classes/class-wp-ulike-admin-panel.php:1260
-#: admin/classes/class-wp-ulike-admin-panel.php:1270
+#: admin/classes/class-wp-ulike-admin-panel.php:1267
+#: admin/classes/class-wp-ulike-admin-panel.php:1277
 #: includes/classes/class-wp-ulike-overview.php:169
 msgid "User Profiles"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1261
+#: admin/classes/class-wp-ulike-admin-panel.php:1268
 msgid "Show like history and engagement on Instagram-style profile pages."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1263
+#: admin/classes/class-wp-ulike-admin-panel.php:1270
 msgid "Like history and engagement stats"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1264
+#: admin/classes/class-wp-ulike-admin-panel.php:1271
 msgid "Custom profile layouts"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1265
+#: admin/classes/class-wp-ulike-admin-panel.php:1272
 msgid "Badges and activity feeds"
 msgstr ""
 
 #. translators: %s: feature name.
-#: admin/classes/class-wp-ulike-admin-panel.php:1270
+#: admin/classes/class-wp-ulike-admin-panel.php:1277
 msgid "Enable %s"
 msgstr ""
 
 #. translators: %s: feature name.
-#: admin/classes/class-wp-ulike-admin-panel.php:1271
+#: admin/classes/class-wp-ulike-admin-panel.php:1278
 msgid "Create custom user profile pages where users can view and manage their information, activity, and preferences."
 msgstr ""
 
 #. translators: %s: page name, for example Login.
-#: admin/classes/class-wp-ulike-admin-panel.php:1275
-#: admin/classes/class-wp-ulike-admin-panel.php:1300
+#: admin/classes/class-wp-ulike-admin-panel.php:1282
+#: admin/classes/class-wp-ulike-admin-panel.php:1307
 msgid "Select %s Page"
 msgstr ""
 
 #. translators: %s: page name, for example Login.
-#: admin/classes/class-wp-ulike-admin-panel.php:1275
+#: admin/classes/class-wp-ulike-admin-panel.php:1282
 msgid "Profile"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1290
+#: admin/classes/class-wp-ulike-admin-panel.php:1297
 msgid "Ajax Login & Register"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1291
+#: admin/classes/class-wp-ulike-admin-panel.php:1298
 msgid "AJAX login and registration without full page reloads."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1293
+#: admin/classes/class-wp-ulike-admin-panel.php:1300
 msgid "Login and register without reload"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1294
+#: admin/classes/class-wp-ulike-admin-panel.php:1301
 msgid "Custom branded pages"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1295
+#: admin/classes/class-wp-ulike-admin-panel.php:1302
 msgid "Email verification & 2FA"
 msgstr ""
 
 #. translators: %s: page name, for example Login.
-#: admin/classes/class-wp-ulike-admin-panel.php:1300
+#: admin/classes/class-wp-ulike-admin-panel.php:1307
 msgid "Login"
 msgstr ""
 
 #. translators: %s: page name, for example Login.
-#: admin/classes/class-wp-ulike-admin-panel.php:1301
+#: admin/classes/class-wp-ulike-admin-panel.php:1308
 msgid "Choose the page that contains your login form shortcode. This page will be used for user authentication."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1305
+#: admin/classes/class-wp-ulike-admin-panel.php:1312
 msgid "Login Redirect URL"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1320
+#: admin/classes/class-wp-ulike-admin-panel.php:1327
 msgid "Social Login"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1321
+#: admin/classes/class-wp-ulike-admin-panel.php:1328
 msgid "One-click sign-in with Google, Facebook, GitHub, and more."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1323
+#: admin/classes/class-wp-ulike-admin-panel.php:1330
 msgid "14+ social networks"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1324
+#: admin/classes/class-wp-ulike-admin-panel.php:1331
 msgid "Works with login forms"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1325
+#: admin/classes/class-wp-ulike-admin-panel.php:1332
 msgid "Customizable buttons"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1330
+#: admin/classes/class-wp-ulike-admin-panel.php:1337
 msgid "Enable Social Logins"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1331
+#: admin/classes/class-wp-ulike-admin-panel.php:1338
 msgid "Allow users to log in or register using their social media accounts instead of creating a new account."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1335
+#: admin/classes/class-wp-ulike-admin-panel.php:1342
 msgid "Social networks"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1350
+#: admin/classes/class-wp-ulike-admin-panel.php:1357
 msgid "Social Share Buttons"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1351
+#: admin/classes/class-wp-ulike-admin-panel.php:1358
 msgid "Share buttons for 23+ networks next to your like buttons."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1353
+#: admin/classes/class-wp-ulike-admin-panel.php:1360
 msgid "23+ social networks"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1354
+#: admin/classes/class-wp-ulike-admin-panel.php:1361
 msgid "Auto-display with likes"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1355
+#: admin/classes/class-wp-ulike-admin-panel.php:1362
 msgid "Shortcode placement"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1360
+#: admin/classes/class-wp-ulike-admin-panel.php:1367
 msgid "Add Share Items"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1375
+#: admin/classes/class-wp-ulike-admin-panel.php:1382
 msgid "Email Templates"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1376
+#: admin/classes/class-wp-ulike-admin-panel.php:1383
 msgid "Customize welcome, password reset, and notification emails."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1378
+#: admin/classes/class-wp-ulike-admin-panel.php:1385
 msgid "Custom email templates"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1379
+#: admin/classes/class-wp-ulike-admin-panel.php:1386
 msgid "HTML formatting & variables"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1380
+#: admin/classes/class-wp-ulike-admin-panel.php:1387
 msgid "Custom sender details"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1385
+#: admin/classes/class-wp-ulike-admin-panel.php:1392
 msgid "Subject Line"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-admin-panel.php:1389
+#: admin/classes/class-wp-ulike-admin-panel.php:1396
 msgid "Admin E-mail Address"
 msgstr ""
 
 #. translators: Link text to read more about pro feature
-#: admin/classes/class-wp-ulike-admin-panel.php:1429
+#: admin/classes/class-wp-ulike-admin-panel.php:1436
 #: admin/classes/class-wp-ulike-settings-api.php:1305
 msgid "Read More"
 msgstr ""
@@ -2997,61 +3014,61 @@ msgstr ""
 msgid "Other templates (%d)"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1301
+#: admin/classes/class-wp-ulike-customizer-api.php:1305
 msgid "Like + Dislike pair"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1463
+#: admin/classes/class-wp-ulike-customizer-api.php:1467
 #: includes/classes/class-wp-ulike-customizer.php:882
 msgid "Info"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1463
+#: admin/classes/class-wp-ulike-customizer-api.php:1467
 msgid "Please wait..."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1466
+#: admin/classes/class-wp-ulike-customizer-api.php:1470
 #: includes/classes/class-wp-ulike-customizer.php:924
 msgid "Success"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1466
+#: admin/classes/class-wp-ulike-customizer-api.php:1470
 msgid "You liked this post."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1469
+#: admin/classes/class-wp-ulike-customizer-api.php:1473
 #: includes/classes/class-wp-ulike-customizer.php:965
 #: includes/pro.php:376
 msgid "Error"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1472
+#: admin/classes/class-wp-ulike-customizer-api.php:1476
 #: includes/classes/class-wp-ulike-customizer.php:1006
 msgid "Warning"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1472
+#: admin/classes/class-wp-ulike-customizer-api.php:1476
 msgid "Please check your settings."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1488
+#: admin/classes/class-wp-ulike-customizer-api.php:1492
 #: includes/classes/class-wp-ulike-customizer.php:574
 msgid "Login Prompt"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1492
+#: admin/classes/class-wp-ulike-customizer-api.php:1496
 msgid "Your custom login template does not use the wp_ulike_login_prompt class, so these styles do not apply to it."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-logs.php:395
+#: admin/classes/class-wp-ulike-logs.php:433
 msgid "Guest User"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-logs.php:430
+#: admin/classes/class-wp-ulike-logs.php:468
 msgid "Activity Permalink"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-logs.php:457
+#: admin/classes/class-wp-ulike-logs.php:495
 msgid "Not Found!"
 msgstr ""
 
@@ -3159,6 +3176,8 @@ msgstr ""
 
 #. translators: Button text to remove an item
 #: admin/classes/class-wp-ulike-settings-api.php:1178
+#: admin/includes/templates/notification-bell-card.php:68
+#: admin/includes/templates/notification-bell-card.php:85
 msgid "Remove"
 msgstr ""
 
@@ -3171,8 +3190,8 @@ msgstr ""
 #. translators: Title for import settings section
 #: admin/classes/class-wp-ulike-settings-api.php:1182
 #: admin/classes/class-wp-ulike-settings-api.php:1249
-#: admin/includes/templates/about.php:1153
-#: admin/includes/templates/about.php:1159
+#: admin/includes/templates/about.php:1155
+#: admin/includes/templates/about.php:1161
 msgid "Import settings"
 msgstr ""
 
@@ -3508,7 +3527,9 @@ msgstr ""
 
 #. translators: Generic label for new item
 #: admin/classes/class-wp-ulike-settings-api.php:1359
+#: admin/includes/templates/notification-bell-card.php:35
 #: includes/classes/class-wp-ulike-hub.php:319
+#: includes/notifications/class-wp-ulike-notification-bell.php:179
 msgid "New"
 msgstr ""
 
@@ -3526,6 +3547,7 @@ msgid "Emoji"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-settings-api.php:1366
+#: includes/blocks/bell/editor.js:41
 msgid "Label"
 msgstr ""
 
@@ -3916,7 +3938,7 @@ msgid "Pick colors and a template, and see it live."
 msgstr ""
 
 #: admin/includes/templates/about.php:718
-#: admin/includes/templates/about.php:1148
+#: admin/includes/templates/about.php:1150
 msgid "Settings backup"
 msgstr ""
 
@@ -3929,7 +3951,7 @@ msgid "Back up"
 msgstr ""
 
 #: admin/includes/templates/about.php:735
-#: admin/includes/templates/about.php:856
+#: admin/includes/templates/about.php:858
 msgid "Open"
 msgstr ""
 
@@ -3939,8 +3961,10 @@ msgid "%s is included in your license but switched off."
 msgstr ""
 
 #: admin/includes/templates/about.php:767
-#: includes/classes/class-wp-ulike-hub-insights.php:422
-#: includes/classes/class-wp-ulike-hub-insights.php:491
+#: admin/includes/templates/feature-pointer-dialog.php:25
+#: admin/includes/templates/notification-bell-card.php:41
+#: includes/classes/class-wp-ulike-hub-insights.php:423
+#: includes/classes/class-wp-ulike-hub-insights.php:492
 msgid "Turn on"
 msgstr ""
 
@@ -3954,92 +3978,92 @@ msgstr ""
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: admin/includes/templates/about.php:833
+#: admin/includes/templates/about.php:835
 msgid "Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:836
+#: admin/includes/templates/about.php:838
 msgid "Switch off what you do not use — its settings and menu items disappear from WP ULike. Nothing is deleted, so switching a feature back on restores it exactly as you had it."
 msgstr ""
 
-#: admin/includes/templates/about.php:877
+#: admin/includes/templates/about.php:879
 msgid "Save Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:935
-#: admin/includes/templates/about.php:936
+#: admin/includes/templates/about.php:937
+#: admin/includes/templates/about.php:938
 #: includes/classes/class-wp-ulike-hub.php:326
 msgid "From the WP ULike team"
 msgstr ""
 
-#: admin/includes/templates/about.php:976
+#: admin/includes/templates/about.php:978
 #: includes/classes/class-wp-ulike-overview.php:103
 #: includes/classes/class-wp-ulike-overview.php:1273
 msgid "WP ULike Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:979
+#: admin/includes/templates/about.php:981
 msgid "Hide for a few days"
 msgstr ""
 
-#: admin/includes/templates/about.php:1001
+#: admin/includes/templates/about.php:1003
 msgid "Compare free and Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:1009
+#: admin/includes/templates/about.php:1011
 #: includes/classes/class-wp-ulike-health.php:499
 #: includes/classes/class-wp-ulike-overview.php:289
 msgid "Needs attention"
 msgstr ""
 
-#: admin/includes/templates/about.php:1009
+#: admin/includes/templates/about.php:1011
 msgid "All good"
 msgstr ""
 
-#: admin/includes/templates/about.php:1026
+#: admin/includes/templates/about.php:1028
 msgid "Pro version"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1061
+#: admin/includes/templates/about.php:1063
 msgid "Show %s more"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1061
+#: admin/includes/templates/about.php:1063
 msgid "Show less"
 msgstr ""
 
 #. translators: %s: number of tips
-#: admin/includes/templates/about.php:1076
+#: admin/includes/templates/about.php:1078
 msgid "Troubleshooting tip (%s)"
 msgid_plural "Troubleshooting tips (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:1110
+#: admin/includes/templates/about.php:1112
 msgid "View on site"
 msgstr ""
 
-#: admin/includes/templates/about.php:1116
+#: admin/includes/templates/about.php:1118
 msgid "Refresh statistics cache"
 msgstr ""
 
-#: admin/includes/templates/about.php:1121
-#: admin/includes/templates/about.php:1122
+#: admin/includes/templates/about.php:1123
+#: admin/includes/templates/about.php:1124
 msgid "Help & resources"
 msgstr ""
 
-#: admin/includes/templates/about.php:1151
+#: admin/includes/templates/about.php:1153
 msgid "Export"
 msgstr ""
 
-#: admin/includes/templates/about.php:1154
+#: admin/includes/templates/about.php:1156
 #: includes/classes/class-wp-ulike-overview.php:472
 msgid "Import will replace your current WP ULike settings and customizer values. Continue?"
 msgstr ""
 
-#: admin/includes/templates/about.php:1157
+#: admin/includes/templates/about.php:1159
 msgid "JSON file"
 msgstr ""
 
@@ -4060,13 +4084,13 @@ msgid "Likes are on your posts again. Home and Pages wait until you invite them.
 msgstr ""
 
 #: admin/includes/templates/activation-pointer-dialog.php:36
-#: admin/includes/templates/setup-wizard-dialog.php:231
+#: admin/includes/templates/setup-wizard-dialog.php:243
 #: includes/classes/class-wp-ulike-setup-wizard.php:213
 msgid "Continue"
 msgstr ""
 
 #: admin/includes/templates/activation-pointer-dialog.php:37
-#: admin/includes/templates/setup-wizard-dialog.php:222
+#: admin/includes/templates/setup-wizard-dialog.php:234
 msgid "Open settings"
 msgstr ""
 
@@ -4119,6 +4143,100 @@ msgstr ""
 #: includes/classes/class-wp-ulike-health.php:252
 #: includes/classes/class-wp-ulike-overview.php:531
 msgid "Open Overview"
+msgstr ""
+
+#: admin/includes/templates/feature-pointer-dialog.php:26
+#: admin/includes/templates/notification-bell-card.php:42
+#: admin/includes/templates/setup-wizard-dialog.php:220
+msgid "Not now"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:34
+#: admin/includes/templates/notification-bell-card.php:48
+#: admin/includes/templates/notification-bell-card.php:56
+#: includes/functions/general.php:644
+#: includes/notifications/class-wp-ulike-notification-admin.php:108
+#: includes/notifications/class-wp-ulike-notification-admin.php:300
+#: includes/notifications/class-wp-ulike-notification-bell.php:326
+msgid "Notification Bell"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:37
+msgid "Members get a bell in your menu that shows who liked their posts and comments. A good reason to come back."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:51
+msgid "Likes show in the bell your community already has, so there is nothing to place. You can switch to the WP ULike bell in Settings."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:63
+msgid "Header"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:64
+msgid "The bell sits next to your header navigation."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:64
+msgid "Put the bell next to your header navigation."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:70
+msgid "Add to header"
+msgstr ""
+
+#. translators: %s: menu name
+#: admin/includes/templates/notification-bell-card.php:80
+msgid "Menu: %s"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:81
+msgid "The bell is in this menu. Move it under Appearance > Menus."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:81
+msgid "Add the bell as the last item."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:87
+msgid "Add to menu"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:95
+msgid "Anywhere else"
+msgstr ""
+
+#. translators: %s: shortcode
+#: admin/includes/templates/notification-bell-card.php:100
+msgid "Add the Notification Bell block, or paste %s."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:107
+msgid "Open Site Editor"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:114
+msgid "Try it"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:116
+msgid "This is your own bell. It is also live on your site."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:116
+msgid "This is your own bell. It is not on your site yet."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:119
+msgid "Send a test"
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:145
+msgid "Sent. Open the bell to read it."
+msgstr ""
+
+#: admin/includes/templates/notification-bell-card.php:147
+msgid "Could not send. Please try again."
 msgstr ""
 
 #: admin/includes/templates/setup-wizard-dialog.php:22
@@ -4292,7 +4410,7 @@ msgid "Undo a mis-click. Then the vote stays."
 msgstr ""
 
 #: admin/includes/templates/setup-wizard-dialog.php:192
-#: includes/functions/general.php:1697
+#: includes/functions/general.php:1729
 msgid "Unlike once, then lock"
 msgstr ""
 
@@ -4325,29 +4443,46 @@ msgstr ""
 msgid "No, keep it clean"
 msgstr ""
 
+#: admin/includes/templates/setup-wizard-dialog.php:212
+#: admin/includes/templates/setup-wizard-dialog.php:213
+msgid "Notify members when they get likes?"
+msgstr ""
+
+#: admin/includes/templates/setup-wizard-dialog.php:215
+msgid "A notification bell for logged-in members. You choose where it goes next."
+msgstr ""
+
+#: admin/includes/templates/setup-wizard-dialog.php:216
+msgid "Yes, with a bell"
+msgstr ""
+
 #: admin/includes/templates/setup-wizard-dialog.php:219
+msgid "You can turn it on later in Overview."
+msgstr ""
+
+#: admin/includes/templates/setup-wizard-dialog.php:231
 msgid "You are set"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:223
+#: admin/includes/templates/setup-wizard-dialog.php:235
 msgid "See it on your site"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:228
+#: admin/includes/templates/setup-wizard-dialog.php:240
 msgid "Use these choices"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:230
+#: admin/includes/templates/setup-wizard-dialog.php:242
 #: includes/classes/class-wp-ulike-setup-wizard.php:212
 msgid "Back"
 msgstr ""
 
-#: includes/blocks/index.php:502
+#: includes/blocks/index.php:527
 msgid "Use Settings Default"
 msgstr ""
 
 #. translators: %s: template name.
-#: includes/blocks/index.php:504
+#: includes/blocks/index.php:529
 msgid "Use Settings Default (%s)"
 msgstr ""
 
@@ -4371,15 +4506,15 @@ msgstr ""
 msgid "Returns the most liked public posts for a period, with title, link and like count. Read-only."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-activation-pointer.php:173
+#: includes/classes/class-wp-ulike-activation-pointer.php:187
 msgid "WP ULike is active on your network."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-activation-pointer.php:174
+#: includes/classes/class-wp-ulike-activation-pointer.php:188
 msgid "Open a site dashboard to find WP ULike in the menu."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-activation-pointer.php:176
+#: includes/classes/class-wp-ulike-activation-pointer.php:190
 msgid "Go to site dashboard"
 msgstr ""
 
@@ -4402,7 +4537,7 @@ msgstr ""
 #: includes/classes/class-wp-ulike-assistant.php:221
 #: includes/classes/class-wp-ulike-assistant.php:261
 #: includes/classes/class-wp-ulike-assistant.php:279
-#: includes/classes/class-wp-ulike-quick-settings.php:79
+#: includes/classes/class-wp-ulike-quick-settings.php:104
 msgid "You are not allowed to do this."
 msgstr ""
 
@@ -4776,6 +4911,22 @@ msgstr ""
 msgid "Custom CSS loads on every page, for every template."
 msgstr ""
 
+#: includes/classes/class-wp-ulike-feature-pointer.php:111
+msgid "Give your members a notification bell"
+msgstr ""
+
+#: includes/classes/class-wp-ulike-feature-pointer.php:112
+msgid "They see who liked their posts and comments, and have a reason to come back."
+msgstr ""
+
+#: includes/classes/class-wp-ulike-feature-pointer.php:119
+msgid "Get your likes by email every Monday"
+msgstr ""
+
+#: includes/classes/class-wp-ulike-feature-pointer.php:120
+msgid "One short email with your likes and most liked posts of the week."
+msgstr ""
+
 #: includes/classes/class-wp-ulike-health.php:89
 msgid "WP ULike database tables"
 msgstr ""
@@ -4920,135 +5071,144 @@ msgid "an activity update"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-hub-feed.php:353
+#: includes/notifications/class-wp-ulike-notification-feed.php:289
 msgid "(no title)"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:420
+#: includes/classes/class-wp-ulike-hub-insights.php:421
 msgid "Like buttons are not added to your posts automatically."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:434
+#: includes/classes/class-wp-ulike-hub-insights.php:435
 msgid "Buttons show on single posts only. Visitors browsing your homepage and archives can like too."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:436
+#: includes/classes/class-wp-ulike-hub-insights.php:437
 msgid "Show on lists"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:461
+#: includes/classes/class-wp-ulike-hub-insights.php:462
 msgid "No likes yet. Open a post and check that the like button shows below the content."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:463
+#: includes/classes/class-wp-ulike-hub-insights.php:464
 msgid "Open a post"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:489
+#: includes/classes/class-wp-ulike-hub-insights.php:490
 msgid "New: get your likes and most liked posts in one short email every Monday."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:510
+#: includes/classes/class-wp-ulike-hub-insights.php:513
+msgid "New: a notification bell that shows members who liked their posts and comments."
+msgstr ""
+
+#: includes/classes/class-wp-ulike-hub-insights.php:515
+msgid "Take a look"
+msgstr ""
+
+#: includes/classes/class-wp-ulike-hub-insights.php:534
 msgid "Your WP ULike Pro license has expired. Renew to keep updates and support."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:511
+#: includes/classes/class-wp-ulike-hub-insights.php:535
 msgid "Your WP ULike Pro license has been disabled. Renew to keep updates and support."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:512
-#: includes/classes/class-wp-ulike-hub-insights.php:513
-#: includes/classes/class-wp-ulike-hub-insights.php:514
-#: includes/classes/class-wp-ulike-hub-insights.php:515
+#: includes/classes/class-wp-ulike-hub-insights.php:536
+#: includes/classes/class-wp-ulike-hub-insights.php:537
+#: includes/classes/class-wp-ulike-hub-insights.php:538
+#: includes/classes/class-wp-ulike-hub-insights.php:539
 msgid "Your WP ULike Pro license needs attention. Renew to keep updates and support."
 msgstr ""
 
 #. translators: %s: discount percentage, for example 30%.
-#: includes/classes/class-wp-ulike-hub-insights.php:532
+#: includes/classes/class-wp-ulike-hub-insights.php:556
 msgid "Renew with %s off"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:564
+#: includes/classes/class-wp-ulike-hub-insights.php:588
 msgid "Your first likes are in! Every new one shows up here as it happens."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:566
+#: includes/classes/class-wp-ulike-hub-insights.php:590
 msgid "See statistics"
 msgstr ""
 
 #. translators: 1: post title, 2: number of dislikes
-#: includes/classes/class-wp-ulike-hub-insights.php:594
+#: includes/classes/class-wp-ulike-hub-insights.php:618
 msgid "“%1$s” got %2$s dislikes in the last day. Worth a look."
 msgstr ""
 
 #. translators: %s: number of likes, for example 1,000
-#: includes/classes/class-wp-ulike-hub-insights.php:620
+#: includes/classes/class-wp-ulike-hub-insights.php:644
 msgid "Your site just passed %s likes. Congratulations!"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:624
+#: includes/classes/class-wp-ulike-hub-insights.php:648
 msgid "See what worked"
 msgstr ""
 
 #. translators: 1: post title, 2: number of likes
-#: includes/classes/class-wp-ulike-hub-insights.php:660
+#: includes/classes/class-wp-ulike-hub-insights.php:684
 msgid "“%1$s” just passed %2$s likes. Nice work!"
 msgstr ""
 
 #. translators: 1: post title, 2: number of votes
-#: includes/classes/class-wp-ulike-hub-insights.php:692
+#: includes/classes/class-wp-ulike-hub-insights.php:716
 msgid "“%1$s” is on a roll: %2$s votes in the last hour."
 msgstr ""
 
 #. translators: 1: post title, 2: number of likes
-#: includes/classes/class-wp-ulike-hub-insights.php:725
+#: includes/classes/class-wp-ulike-hub-insights.php:749
 msgid "“%1$s” is today’s most liked post, with %2$s like."
 msgid_plural "“%1$s” is today’s most liked post, with %2$s likes."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: votes this week, 2: percent
-#: includes/classes/class-wp-ulike-hub-insights.php:765
+#: includes/classes/class-wp-ulike-hub-insights.php:789
 msgid "%1$s votes so far this week, up %2$s%% on the same days last week."
 msgstr ""
 
 #. translators: 1: votes this week, 2: percent
-#: includes/classes/class-wp-ulike-hub-insights.php:771
+#: includes/classes/class-wp-ulike-hub-insights.php:795
 msgid "%1$s votes so far this week, down %2$s%% on the same days last week."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:776
+#: includes/classes/class-wp-ulike-hub-insights.php:800
 msgid "See why"
 msgstr ""
 
 #. translators: %s: total like count
-#: includes/classes/class-wp-ulike-hub-insights.php:801
+#: includes/classes/class-wp-ulike-hub-insights.php:825
 msgid "You’ve collected %s likes with WP ULike. If it’s been good to you, a quick 5-star review helps a lot."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:805
+#: includes/classes/class-wp-ulike-hub-insights.php:829
 #: includes/classes/class-wp-ulike-overview.php:413
 msgid "Leave a review"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:832
+#: includes/classes/class-wp-ulike-hub-insights.php:856
 msgid "Your products are getting likes. WP ULike Pro puts likes next to sales, so you can see which ones turn into orders."
 msgstr ""
 
 #. translators: %s: percent
-#: includes/classes/class-wp-ulike-hub-insights.php:840
+#: includes/classes/class-wp-ulike-hub-insights.php:864
 msgid "Engagement is up %s%% this week. WP ULike Pro shows likes per page view, so you know which posts really connect."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:848
+#: includes/classes/class-wp-ulike-hub-insights.php:872
 msgid "Most likes come from signed-in members. WP ULike Pro shows who liked each post and gives members profiles to show theirs."
 msgstr ""
 
 #. translators: %s: total like count
-#: includes/classes/class-wp-ulike-hub-insights.php:855
+#: includes/classes/class-wp-ulike-hub-insights.php:879
 msgid "%s likes so far. Let visitors say more with emoji reactions and star ratings in WP ULike Pro."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-hub-insights.php:874
+#: includes/classes/class-wp-ulike-hub-insights.php:898
 msgid "See what Pro adds"
 msgstr ""
 
@@ -5060,6 +5220,7 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: includes/classes/class-wp-ulike-hub.php:314
+#: includes/notifications/class-wp-ulike-notification-bell.php:189
 msgid "Loading…"
 msgstr ""
 
@@ -5076,6 +5237,7 @@ msgid "View logs"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-hub.php:322
+#: includes/notifications/class-wp-ulike-notification-bell.php:182
 msgid "Earlier"
 msgstr ""
 
@@ -5130,7 +5292,9 @@ msgid "%1$s liked a comment on %2$s"
 msgstr ""
 
 #. translators: 1: person, 2: post title
+#. translators: 1: person, 2: item title
 #: includes/classes/class-wp-ulike-hub.php:735
+#: includes/notifications/class-wp-ulike-notification-feed.php:231
 msgid "%1$s liked %2$s"
 msgstr ""
 
@@ -5694,8 +5858,8 @@ msgstr ""
 msgid "You publish a lot, and many visitors only browse lists."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-quick-settings.php:89
-#: includes/classes/class-wp-ulike-quick-settings.php:137
+#: includes/classes/class-wp-ulike-quick-settings.php:114
+#: includes/classes/class-wp-ulike-quick-settings.php:155
 msgid "Unknown setting."
 msgstr ""
 
@@ -5703,11 +5867,11 @@ msgstr ""
 msgid "Like Button"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setting-repo.php:332
+#: includes/classes/class-wp-ulike-setting-repo.php:336
 msgid "You need to login in order to like this post: "
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setting-repo.php:334
+#: includes/classes/class-wp-ulike-setting-repo.php:338
 msgid "click here"
 msgstr ""
 
@@ -5750,71 +5914,75 @@ msgid "names stay hidden"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-setup-wizard.php:224
-msgid "Open a matching page and try a like."
+msgid "Place your bell"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-setup-wizard.php:225
+msgid "Open a matching page and try a like."
+msgstr ""
+
+#: includes/classes/class-wp-ulike-setup-wizard.php:226
 msgid "%s style"
 msgstr ""
 
 #. translators: 1: places, 2: who can like, 3: likers visibility, 4: next step.
-#: includes/classes/class-wp-ulike-setup-wizard.php:226
+#: includes/classes/class-wp-ulike-setup-wizard.php:227
 msgid "Likes on %1$s. %2$s. %3$s. %4$s."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:228
+#: includes/classes/class-wp-ulike-setup-wizard.php:229
 msgid "posts"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:229
+#: includes/classes/class-wp-ulike-setup-wizard.php:230
 msgid "comments"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:230
+#: includes/classes/class-wp-ulike-setup-wizard.php:231
 msgid "the homepage"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:231
+#: includes/classes/class-wp-ulike-setup-wizard.php:232
 msgid "archives and categories"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:232
+#: includes/classes/class-wp-ulike-setup-wizard.php:233
 msgid "pages"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:233
+#: includes/classes/class-wp-ulike-setup-wizard.php:234
 msgid "products"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:234
+#: includes/classes/class-wp-ulike-setup-wizard.php:235
 msgid "activity"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:235
+#: includes/classes/class-wp-ulike-setup-wizard.php:236
 msgid "forums"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:238
+#: includes/classes/class-wp-ulike-setup-wizard.php:239
 msgid "unlike once, then lock"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:239
+#: includes/classes/class-wp-ulike-setup-wizard.php:240
 msgid "unlike anytime"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:240
+#: includes/classes/class-wp-ulike-setup-wizard.php:241
 msgid "first like stays"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:413
+#: includes/classes/class-wp-ulike-setup-wizard.php:417
 msgid "We pre-selected options for your WooCommerce shop."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:414
+#: includes/classes/class-wp-ulike-setup-wizard.php:418
 msgid "We pre-selected options for your community site."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:415
+#: includes/classes/class-wp-ulike-setup-wizard.php:419
 msgid "We pre-selected options for a news site."
 msgstr ""
 
@@ -5926,64 +6094,68 @@ msgstr ""
 msgid "Table info is empty."
 msgstr ""
 
-#: includes/functions/general.php:626
+#: includes/functions/general.php:627
 msgid "Charts, top content, and engagement reports."
 msgstr ""
 
-#: includes/functions/general.php:629
+#: includes/functions/general.php:630
 msgid "Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:633
+#: includes/functions/general.php:634
 msgid "Visual designer for button styles, colors, and templates, plus custom CSS and snippets. While off, designer styling is not applied. Custom CSS and snippets still work and stay editable there."
 msgstr ""
 
-#: includes/functions/general.php:638
+#: includes/functions/general.php:639
 msgid "Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:938
+#: includes/functions/general.php:645
+msgid "Shows members who liked their posts and comments."
+msgstr ""
+
+#: includes/functions/general.php:970
 msgid "Author page"
 msgstr ""
 
 #. translators: 1: list of template variables, 2: automatic profile variable, 3: author page variable.
-#: includes/functions/general.php:999
+#: includes/functions/general.php:1031
 msgid "Allowed Variables: %1$s. %2$s links to the profile from your profile plugin, or to the WordPress author page when you have none. %3$s always links to the author page. People with no published posts get no author page link."
 msgstr ""
 
-#: includes/functions/general.php:1680
+#: includes/functions/general.php:1712
 msgid "Unlimited votes"
 msgstr ""
 
-#: includes/functions/general.php:1681
+#: includes/functions/general.php:1713
 msgid "One vote per browser (cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1682
+#: includes/functions/general.php:1714
 msgid "One vote per person (user/IP)"
 msgstr ""
 
-#: includes/functions/general.php:1683
+#: includes/functions/general.php:1715
 msgid "Strict (user/IP + cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1696
+#: includes/functions/general.php:1728
 msgid "Allow unlike"
 msgstr ""
 
-#: includes/functions/general.php:1698
+#: includes/functions/general.php:1730
 msgid "Lock the vote"
 msgstr ""
 
-#: includes/functions/general.php:1725
+#: includes/functions/general.php:1757
 msgid "Top of Content"
 msgstr ""
 
-#: includes/functions/general.php:1726
+#: includes/functions/general.php:1758
 msgid "Bottom of Content"
 msgstr ""
 
-#: includes/functions/general.php:1727
+#: includes/functions/general.php:1759
 msgid "Top and Bottom"
 msgstr ""
 
@@ -6168,6 +6340,238 @@ msgstr ""
 msgid "Recent Comments Liked"
 msgstr ""
 
+#: includes/notifications/class-wp-ulike-notification-admin.php:44
+msgid "Show Who Liked"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:45
+msgid "Names and photos of the people who liked. Turn off to show only how many people did."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:51
+msgid "Do Not Notify About"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:52
+msgid "Authors hear about likes on everything they publish, except the types you pick here."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:60
+msgid "Panel Colors"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:61
+msgid "Automatic follows the background of your theme."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:63
+msgid "Automatic"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:72
+msgid "Keep Notifications For"
+msgstr ""
+
+#. translators: %s: number of notifications, for example 500
+#: includes/notifications/class-wp-ulike-notification-admin.php:76
+msgid "Older ones are deleted once a day, and each member keeps the newest %s at most. Likes and statistics are not affected."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:94
+msgid "Send Likes To"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:95
+msgid "Members get each like in one place only. Your community theme already shows the BuddyPress or BuddyBoss bell. The WP ULike bell groups likes and has more options, but you place it yourself."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:97
+msgid "Community bell"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:98
+msgid "WP ULike bell"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:228
+#: includes/notifications/class-wp-ulike-notification-admin.php:303
+#: includes/notifications/class-wp-ulike-notification-bell.php:81
+#: includes/notifications/class-wp-ulike-notification-bell.php:178
+#: includes/notifications/class-wp-ulike-notification-bell.php:325
+#: includes/blocks/bell/editor.js:23
+#: includes/blocks/bell/editor.js:44
+msgid "Notifications"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:308
+msgid "Only logged-in members see it. Add the CSS class show-label to print the name next to the icon."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-admin.php:311
+msgid "Add to Menu"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-ajax.php:230
+msgid "more than 99 unread"
+msgstr ""
+
+#. translators: %s: number of unread notifications
+#: includes/notifications/class-wp-ulike-notification-ajax.php:232
+msgid "%s unread"
+msgid_plural "%s unread"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:183
+msgid "Just now"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:184
+msgid "Mark all as read"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:185
+msgid "Mark as read"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:186
+msgid "Unread"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:187
+msgid "More options"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:190
+msgid "No notifications yet"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:191
+msgid "Likes on your posts and comments will show up here."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:192
+msgid "You are all caught up"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:193
+msgid "Notifications could not be loaded."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:194
+msgid "That could not be saved. Please try again."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:195
+msgid "Show older"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:196
+msgid "Try again"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-bell.php:197
+msgid "Log in again to see your notifications."
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-feed.php:119
+msgid "Your bell works! New likes on your posts and comments will show up here."
+msgstr ""
+
+#. translators: 2: comment excerpt, 4: number of people
+#: includes/notifications/class-wp-ulike-notification-feed.php:186
+msgid "%4$s person liked your comment: %2$s"
+msgid_plural "%4$s people liked your comment: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: person, 2: comment excerpt, 3: second person
+#: includes/notifications/class-wp-ulike-notification-feed.php:190
+msgid "%1$s and %3$s liked your comment: %2$s"
+msgstr ""
+
+#. translators: 1: person, 2: comment excerpt, 4: number of other people
+#: includes/notifications/class-wp-ulike-notification-feed.php:194
+msgid "%1$s and %4$s other liked your comment: %2$s"
+msgid_plural "%1$s and %4$s others liked your comment: %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: person, 2: comment excerpt
+#: includes/notifications/class-wp-ulike-notification-feed.php:197
+msgid "%1$s liked your comment: %2$s"
+msgstr ""
+
+#. translators: 2: post title, 4: number of people
+#: includes/notifications/class-wp-ulike-notification-feed.php:203
+msgid "%4$s person liked your post %2$s"
+msgid_plural "%4$s people liked your post %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: person, 2: post title, 3: second person
+#: includes/notifications/class-wp-ulike-notification-feed.php:207
+msgid "%1$s and %3$s liked your post %2$s"
+msgstr ""
+
+#. translators: 1: person, 2: post title, 4: number of other people
+#: includes/notifications/class-wp-ulike-notification-feed.php:211
+msgid "%1$s and %4$s other liked your post %2$s"
+msgid_plural "%1$s and %4$s others liked your post %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: person, 2: post title
+#: includes/notifications/class-wp-ulike-notification-feed.php:214
+msgid "%1$s liked your post %2$s"
+msgstr ""
+
+#. translators: 2: item title, 4: number of people
+#: includes/notifications/class-wp-ulike-notification-feed.php:220
+msgid "%4$s person liked %2$s"
+msgid_plural "%4$s people liked %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: 1: person, 2: item title, 3: second person
+#: includes/notifications/class-wp-ulike-notification-feed.php:224
+msgid "%1$s and %3$s liked %2$s"
+msgstr ""
+
+#. translators: 1: person, 2: item title, 4: number of other people
+#: includes/notifications/class-wp-ulike-notification-feed.php:228
+msgid "%1$s and %4$s other liked %2$s"
+msgid_plural "%1$s and %4$s others liked %2$s"
+msgstr[0] ""
+msgstr[1] ""
+
+#: includes/notifications/class-wp-ulike-notification-privacy.php:33
+#: includes/notifications/class-wp-ulike-notification-privacy.php:48
+#: includes/notifications/class-wp-ulike-notification-privacy.php:77
+msgid "WP ULike notifications"
+msgstr ""
+
+#. translators: %d: comment ID
+#: includes/notifications/class-wp-ulike-notification-privacy.php:72
+msgid "Comment #%d"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-privacy.php:81
+msgid "Type"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-privacy.php:85
+msgid "About"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notification-privacy.php:89
+msgid "People"
+msgstr ""
+
+#: includes/notifications/class-wp-ulike-notifications.php:160
+msgid "Test notification"
+msgstr ""
+
 #: includes/pro.php:106
 msgid "Go to Plugins"
 msgstr ""
@@ -6230,10 +6634,65 @@ msgstr ""
 msgid "WP ULike requires WordPress version %s+. Because you are using an earlier version, the plugin is currently NOT RUNNING."
 msgstr ""
 
+#: includes/blocks/bell/editor.js:33
+msgid "Bell"
+msgstr ""
+
+#: includes/blocks/bell/editor.js:35
+msgid "Show the label next to the icon"
+msgstr ""
+
+#: includes/blocks/bell/editor.js:42
+msgid "Always read by screen readers."
+msgstr ""
+
+#: includes/blocks/bell/editor.js:107
+msgid "Add the notification bell"
+msgstr ""
+
+#: includes/blocks/bell/editor.js:108
+msgid "Shown as the last menu item, to logged-in members only."
+msgstr ""
+
 #: includes/blocks/gallery-controls.js:35
 msgid "Show a like button on each image"
 msgstr ""
 
 #: includes/blocks/gallery-controls.js:36
 msgid "Each image has its own count. Turn this off to leave the gallery unchanged."
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block title"
+msgid "Notification Bell"
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block description"
+msgid "Shows members who liked their posts and comments. Hidden from logged-out visitors."
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block keyword"
+msgid "ulike"
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block keyword"
+msgid "notifications"
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block keyword"
+msgid "bell"
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block keyword"
+msgid "alerts"
+msgstr ""
+
+#: includes/blocks/bell/block.json
+msgctxt "block keyword"
+msgid "likes"
 msgstr ""

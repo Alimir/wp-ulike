@@ -6,7 +6,7 @@ Tags: like button, voting, engagement, popular posts, ai
 Requires PHP: 7.3.0
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 5.2.10
+Stable tag: 5.2.11
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -36,13 +36,19 @@ Pageviews tell you who showed up. Reactions tell you who cared. WP ULike ships a
 
 On WordPress 7.0 or newer, connect any AI provider under Settings > Connectors and Overview gains an **Ask AI** chat. Ask "How did last week go?", "What should I promote?" or "Where do I change this setting?" and get a short answer in your language, based on your real totals, top posts and setup. It keeps the conversation in your browser, lets you pick the model, and never changes anything on your site. With Pro, it also knows your views, countries, reactions and license. Everything is optional and off until you connect a provider.
 
+= A notification bell that brings members back =
+
+People come back when they know someone enjoyed their work. Turn on the **Notification Bell** and logged-in members see who liked their posts, comments and forum topics, just like on social networks: "Sara and 5 others liked your post".
+
+Likes on the same item are grouped, so a popular post is one line and not fifty. Add the bell to your header with one click, or use the menu item, the **Notification Bell** block or `[wp_ulike_bell]`. It works with page caching, dark themes, right-to-left languages and phones. On BuddyPress and BuddyBoss, likes go to the community bell your members already use. It is free, and off until you turn it on.
+
 = Built for =
 
 **Bloggers & publishers:** See which content earns appreciation, not just traffic.
 
 **Online stores:** Learn which products visitors value.
 
-**Communities:** Add voting to forums and activity feeds.
+**Communities:** Add voting to forums and activity feeds, and tell members when their posts are liked.
 
 **Agencies & developers:** Reliable on client sites, quick to deploy, straightforward to maintain.
 
@@ -57,6 +63,7 @@ Included with free:
 * **Statistics dashboard** with Overview, growth tips, engagement reports, publish-timing insights, vote logs, dark mode, and focus mode
 * **Button customizer** with real-time preview, four button styles, colors, icons, and RTL support
 * **Auto-display settings** for posts, comments, BuddyPress, bbPress, and WooCommerce
+* **Notification Bell** that tells members who liked their posts, comments and topics, as a menu item, block or `[wp_ulike_bell]` shortcode
 * **Weekly email summary** and **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
 * **Settings backup** (JSON export/import) and **Site Health** table check
 * **Privacy tools** for user-linked vote data and optional IP anonymization
@@ -76,6 +83,7 @@ https://www.youtube.com/watch?v=YAB-_dcvxLA
 * **Know what to publish next** with content intelligence, heatmaps, and top-country reports
 * **Compare likes to sales** with full WooCommerce store reports
 * **20 more button styles and Display Automation** to match your brand and place buttons without code
+* **More from the Notification Bell:** reactions, star ratings, milestones like "Your post reached 100 likes", a full history on member profiles, and an optional email summary
 * **Rating and FAQ schema** published as schema.org markup so search engines can read your ratings
 
 Need profiles, share buttons, bulk vote tools, Elementor widgets, or REST API? Pro includes those too. [Compare Free vs Pro](https://wpulike.com/upgrade/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) for the full list. [Browse templates](https://wpulike.com/templates/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) | [Documentation](https://docs.wpulike.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme)
@@ -168,6 +176,9 @@ Filters: `cat`, `tag`, `taxonomy`+`terms`, `exclude_cat`, `exclude_tag`, `exclud
 = Like buttons appear on my homepage, archive, or PostX block grid. How do I hide them? =
 Open **WP ULike → Configuration → Content Types → Posts → Automatic Display** and use **Show Buttons On**. Uncheck **Home**, **Archives**, **Categories**, **Search Results**, **Tags**, or **Author Page**. Checked places are where the button appears. For block grids (PostX, etc.), also check the **Plugin & theme conflicts** section on the **Help** screen.
 
+= Can members get notified when someone likes their content? =
+Yes, for free. Open **WP ULike → Overview**, turn on **Notification Bell** and add it to your header or menu. Members then see who liked their posts, comments and topics. Only logged-in members see the bell, and drafts, private and password-protected content is never listed. Prefer not to show names? One setting shows only how many people liked it. On BuddyPress and BuddyBoss, likes appear in the community bell instead, unless you choose otherwise.
+
 = Can visitors like images in a Gallery? =
 Select the Gallery block and open **WP ULike** in the block sidebar. Turn on **Show a like button on each image**. Each image has its own count. Galleries left off stay unchanged.
 
@@ -198,6 +209,11 @@ WP ULike stores all votes in your own database and keeps working without an inte
 **Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
 
 == Changelog ==
+
+= 5.2.11 =
+* Added: Notification Bell. Members see who liked their posts, comments and topics, grouped per post, with an unread count. Off by default: turn it on under Overview or in the setup wizard. Add it to your header with one click, or use the menu item, the block or the `[wp_ulike_bell]` shortcode.
+* Added: On BuddyPress and BuddyBoss sites likes go to the community bell by default, and you can pick the WP ULike bell instead. Nobody is told twice.
+* Added: After an update, administrators hear about useful new features once, on the Dashboard or Plugins screen, one at a time. Nothing is turned on without asking.
 
 = 5.2.10 =
 * Added: Crown and Confetti button templates. Their look grows as an item gets more likes.
