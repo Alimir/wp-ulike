@@ -377,9 +377,14 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 					$candidates = $result->getCandidates();
 					$cut        = ! empty( $candidates ) && 'length' === (string) $candidates[0]->getFinishReason();
 					$text       = $result->toText();
-					$model      = $result->getModelMetadata()->getId();
 				} catch ( \Throwable $e ) {
 					$text = '';
+				}
+				// A provider that does not name its model must not cost the answer.
+				try {
+					$model = $result->getModelMetadata()->getId();
+				} catch ( \Throwable $e ) {
+					$model = '';
 				}
 			}
 
