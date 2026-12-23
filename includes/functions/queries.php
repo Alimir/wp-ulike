@@ -371,7 +371,8 @@ if( ! function_exists( 'wp_ulike_get_likers_list_per_post' ) ){
 					$max_likers
 				);
 
-				$get_likers = ! empty( $user_ids ) ? implode( ',', $user_ids ) : '';
+				// Saved oldest first, the order in which new likers are added.
+				$get_likers = ! empty( $user_ids ) ? implode( ',', array_reverse( $user_ids ) ) : '';
 
 				WP_Ulike_Query_Cache::set( $logical_key, $get_likers );
 			}
@@ -381,6 +382,10 @@ if( ! function_exists( 'wp_ulike_get_likers_list_per_post' ) ){
 				$get_likers = explode( ',', $get_likers );
 				wp_ulike_update_meta_data( $item_ID, $item_type, 'likers_list', $get_likers );
 			} else {
+				// Liked by guests only: remember that, so the votes are not read again on every view.
+				if ( wp_ulike_meta_counter_value( $item_ID, $item_type, 'like' ) || wp_ulike_meta_counter_value( $item_ID, $item_type, 'dislike' ) ) {
+					wp_ulike_update_meta_data( $item_ID, $item_type, 'likers_list', '0' );
+				}
 				$get_likers = array();
 			}
 		}
@@ -412,6 +417,50 @@ if( ! function_exists( 'wp_ulike_get_likers_list_per_post' ) ){
 			: $get_likers;
 
 		return apply_filters( 'wp_ulike_get_likers_list', $output, $item_type, $item_ID );
+	}
+}
+
+if( ! function_exists( 'wp_ulike_has_unknown_likers' ) ){
+	/**
+	 * Whether any of these IDs is a guest or a deleted account.
+	 *
+	 * @param int[] $user_ids
+	 * @return bool
+	 */
+	function wp_ulike_has_unknown_likers( $user_ids ){
+		cache_users( $user_ids );
+
+		return count( array_filter( $user_ids, 'get_userdata' ) ) < count( $user_ids );
+	}
+}
+
+if( ! function_exists( 'wp_ulike_repair_likers_list' ) ){
+	/**
+	 * Take guests and deleted accounts out of a saved likers list.
+	 *
+	 * Lists saved before 5.3.0 could hold them, which left fewer faces to show.
+	 * Members already on the list always stay, even when their vote log is gone.
+	 *
+	 * @param string $table_name
+	 * @param string $column_name
+	 * @param int    $item_ID
+	 * @return void
+	 */
+	function wp_ulike_repair_likers_list( $table_name, $column_name, $item_ID ){
+		global $wpdb;
+
+		$item_type = wp_ulike_get_type_by_table( $table_name );
+		$saved     = wp_ulike_get_meta_data( $item_ID, $item_type, 'likers_list', true );
+		$saved     = array_filter( array_map( 'absint', is_array( $saved ) ? $saved : explode( ',', (string) $saved ) ) );
+		$voters    = array_map( 'absint', (array) WP_Ulike_Pulse_Query::rebuild_likers_list( $wpdb->prefix . $table_name, $column_name, $item_ID, 1000 ) );
+		$members   = array_diff( $saved, $voters );
+
+		if ( $members ) {
+			$members = array_intersect( $members, array_map( 'absint', get_users( array( 'include' => $members, 'fields' => 'ID', 'blog_id' => 0 ) ) ) );
+		}
+
+		$members = array_values( array_unique( array_merge( $members, array_reverse( $voters ) ) ) );
+		wp_ulike_update_meta_data( $item_ID, $item_type, 'likers_list', $members ? $members : '0' );
 	}
 }
 

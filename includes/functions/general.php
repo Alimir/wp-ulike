@@ -1106,7 +1106,12 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 
 		if( ! empty( $get_users ) ) {
 			// Limit array content
-			$get_users  = array_slice( $get_users, 0, $parsed_args['counter'] );
+			$shown = array_slice( $get_users, 0, $parsed_args['counter'] );
+			if ( count( $get_users ) > count( $shown ) && wp_ulike_has_unknown_likers( $shown ) ) {
+				wp_ulike_repair_likers_list( $table_name, $column_name, $item_ID );
+				$shown = array_slice( wp_ulike_get_likers_list_per_post( $table_name, $column_name, $item_ID, NULL ), 0, $parsed_args['counter'] );
+			}
+			$get_users = $shown;
 
 			// Get likers html template
  			$get_template   = ! empty( $parsed_args['template'] ) ?  $parsed_args['template'] : '<div class="wp-ulike-likers-list">%START_WHILE%<span class="wp-ulike-liker"><a href="%PROFILE_URL%" title="%USER_NAME%">%USER_AVATAR%</a></span>%END_WHILE%</div>' ;

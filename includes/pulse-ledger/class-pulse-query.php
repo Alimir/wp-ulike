@@ -1091,6 +1091,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 		public static function rebuild_likers_list( $table_name, $column_name, $item_id, $limit = 10 ) {
 			global $wpdb;
 
+			// Members only: guests have no name or face, and would use up the limit.
+			$users_table = esc_sql( $wpdb->users );
+
 			$item_id = absint( $item_id );
 			$type    = wp_ulike_get_type_by_table( str_replace( $wpdb->prefix, '', $table_name ) );
 			$mode    = self::read_mode();
@@ -1111,6 +1114,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 						WHERE item_id = %d AND item_type = %s AND engagement_kind = %s
 						GROUP BY user_id
 					) latest ON p.id = latest.max_id
+					INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 					WHERE p.status = %s
 					ORDER BY p.date_time DESC LIMIT %d",
 					$item_id,
@@ -1143,6 +1147,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 						WHERE `{$column}` = %d
 						GROUP BY user_id
 					) latest ON p.id = latest.max_id
+					INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 					WHERE {$active_status_sql}
 					ORDER BY p.date_time DESC
 					LIMIT %d",
@@ -2125,8 +2130,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 	private static function fetch_pulse_likers( $item_id, $type, $limit, $since = '' ) {
 		global $wpdb;
 
-		$table     = esc_sql( WP_Ulike_Pulse_Schema::table() );
-		$since_sql = $since ? $wpdb->prepare( ' AND date_time >= %s', $since ) : '';
+		$table       = esc_sql( WP_Ulike_Pulse_Schema::table() );
+		$users_table = esc_sql( $wpdb->users );
+		$since_sql   = $since ? $wpdb->prepare( ' AND date_time >= %s', $since ) : '';
 
 		// One entry per user, latest action wins: take the newest row per
 		// (user) within the candidate window, then keep only those whose
@@ -2143,6 +2149,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					WHERE item_id = %d AND item_type = %s AND engagement_kind = %s{$since_sql}
 					GROUP BY user_id
 				) latest ON p.id = latest.max_id
+				INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 				WHERE p.status = %s
 				ORDER BY p.date_time DESC
 				LIMIT %d",
