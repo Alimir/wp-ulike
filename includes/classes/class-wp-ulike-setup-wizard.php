@@ -544,7 +544,9 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			if ( 'yes' === $choice && ! $enabled ) {
 				WP_Ulike_Notifications::switch_on();
 
-				return WP_Ulike_Overview::get_about_url() . '#wp-ulike-bell-card';
+				// The extra argument makes the browser load the Overview again when the wizard
+				// is already on it. With only a new #hash it would stay on the old page.
+				return add_query_arg( 'bell', 'on', WP_Ulike_Overview::get_about_url() ) . '#wp-ulike-bell-card';
 			}
 
 			if ( 'no' === $choice ) {

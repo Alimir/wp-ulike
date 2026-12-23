@@ -230,9 +230,10 @@
 	// finishes the last step, so leaving never changes their settings. A fresh
 	// install is already seeded with working defaults, and a re-run keeps what it has.
 	function closeWizard() {
-		// After the last step the answers are already saved, so the close control only closes.
+		// The answers are saved, but the page behind still shows the old ones, and saving
+		// an old settings form would undo them.
 		if ( saved ) {
-			close();
+			window.location.reload();
 			return;
 		}
 
