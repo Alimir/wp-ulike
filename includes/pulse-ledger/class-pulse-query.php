@@ -1086,7 +1086,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 		 * @param string $column_name Item column.
 		 * @param int    $item_id     Item ID.
 		 * @param int    $limit       Limit.
-		 * @return array|null
+		 * @return array|null Newest first, or null when a query failed.
 		 */
 		public static function rebuild_likers_list( $table_name, $column_name, $item_id, $limit = 10 ) {
 			global $wpdb;
@@ -1104,7 +1104,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			// Pre-Pulse this list was `status IN ('like','dislike')`, i.e. every
 			// voter whose latest action was not an un-vote. Filtering to
 			// engagement_key='like' silently dropped dislikers from the box.
-			return $wpdb->get_col(
+			$users = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT p.user_id
 					FROM `{$table}` p
@@ -1124,6 +1124,8 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					absint( $limit )
 				)
 			);
+
+			return $wpdb->last_error ? null : $users;
 		}
 
 			$users  = array();
@@ -1155,6 +1157,12 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					absint( $limit )
 				)
 			);
+			if ( $wpdb->last_error ) {
+				return null;
+			}
+		} elseif ( $source && $wpdb->last_error ) {
+			// The check for the old table failed, so it may well be there.
+			return null;
 		}
 
 		if ( 'legacy' === $mode ) {
@@ -1167,6 +1175,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			$limit,
 			WP_Ulike_Pulse_Config::dual_since()
 		);
+		if ( $wpdb->last_error ) {
+			return null;
+		}
 
 		// Merged mode: a user may have liked pre-cutover (legacy status=like)
 		// then unliked post-cutover (pulse status=removed). The legacy list
@@ -1177,12 +1188,16 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 		// for the item (unbounded on a viral post with heavy like/unlike churn).
 		if ( ! empty( $users ) ) {
 			$removed_users = self::fetch_pulse_unlikers( $item_id, $type, WP_Ulike_Pulse_Config::dual_since(), (array) $users );
+			if ( $wpdb->last_error ) {
+				return null;
+			}
 			if ( ! empty( $removed_users ) ) {
 				$users = array_diff( (array) $users, $removed_users );
 			}
 		}
 
-		$merged = array_values( array_unique( array_merge( (array) $users, (array) $pulse_users ) ) );
+		// Newest first: votes since the cutoff come before the older ones.
+		$merged = array_values( array_unique( array_merge( (array) $pulse_users, (array) $users ) ) );
 		return $limit > 0 ? array_slice( $merged, 0, absint( $limit ) ) : $merged;
 	}
 

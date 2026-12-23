@@ -371,6 +371,11 @@ if( ! function_exists( 'wp_ulike_get_likers_list_per_post' ) ){
 					$max_likers
 				);
 
+				// A failed query says nothing about the likers: try again on the next view.
+				if ( null === $user_ids ) {
+					return array();
+				}
+
 				// Saved oldest first, the order in which new likers are added.
 				$get_likers = ! empty( $user_ids ) ? implode( ',', array_reverse( $user_ids ) ) : '';
 
@@ -452,11 +457,18 @@ if( ! function_exists( 'wp_ulike_repair_likers_list' ) ){
 		$item_type = wp_ulike_get_type_by_table( $table_name );
 		$saved     = wp_ulike_get_meta_data( $item_ID, $item_type, 'likers_list', true );
 		$saved     = array_filter( array_map( 'absint', is_array( $saved ) ? $saved : explode( ',', (string) $saved ) ) );
-		$voters    = array_map( 'absint', (array) WP_Ulike_Pulse_Query::rebuild_likers_list( $wpdb->prefix . $table_name, $column_name, $item_ID, 1000 ) );
-		$members   = array_diff( $saved, $voters );
+		$voters    = WP_Ulike_Pulse_Query::rebuild_likers_list( $wpdb->prefix . $table_name, $column_name, $item_ID, 1000 );
+		if ( null === $voters ) {
+			return;
+		}
 
+		$voters  = array_map( 'absint', $voters );
+		$members = array_diff( $saved, $voters );
 		if ( $members ) {
-			$members = array_intersect( $members, array_map( 'absint', get_users( array( 'include' => $members, 'fields' => 'ID', 'blog_id' => 0 ) ) ) );
+			$members = array_intersect( $members, array_map( 'absint', get_users( array( 'include' => $members, 'fields' => 'ID', 'blog_id' => 0, 'cache_results' => false ) ) ) );
+			if ( $wpdb->last_error ) {
+				return;
+			}
 		}
 
 		$members = array_values( array_unique( array_merge( $members, array_reverse( $voters ) ) ) );
