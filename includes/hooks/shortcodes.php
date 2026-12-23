@@ -218,6 +218,11 @@ if( ! function_exists( 'wp_ulike_likers_box_shortcode' ) ){
             return esc_html__( 'Error receiving input parameters', 'wp-ulike' );
         }
 
+        // Likers are hidden from logged-out visitors for this content type
+        if( wp_ulike_setting_repo::restrictLikersBox( $args['type'] ) ){
+            return '';
+        }
+
         if( ! empty( $args['template']  ) ){
             $args['template'] = wp_ulike_kses( $args['template'] );
         }

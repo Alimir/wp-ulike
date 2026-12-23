@@ -332,6 +332,37 @@ if ( ! function_exists( 'wp_ulike_is_item_token_valid' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_get_likers_token' ) ) {
+	/**
+	 * Proof that the site showed an item's likers, never expiring like the item token.
+	 *
+	 * @param string $type    Content type.
+	 * @param int    $item_ID Item ID.
+	 * @return string
+	 */
+	function wp_ulike_get_likers_token( $type, $item_ID ) {
+		return wp_ulike_get_item_token( 'likers|' . $type, $item_ID );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_can_show_likers' ) ) {
+	/**
+	 * Whether a request may read an item's likers.
+	 *
+	 * Allowed while the content type's likers box is on. When it is off, only for a
+	 * button the site itself printed with likers (shortcode, block or template).
+	 *
+	 * @param string $type    Content type.
+	 * @param int    $item_ID Item ID.
+	 * @param string $token   Token from the request.
+	 * @return bool
+	 */
+	function wp_ulike_can_show_likers( $type, $item_ID, $token ) {
+		return wp_ulike_setting_repo::isLikersBoxEnabled( $type )
+			|| hash_equals( wp_ulike_get_likers_token( $type, $item_ID ), (string) $token );
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_is_public_comment' ) ) {
 	/**
 	 * Whether a comment may appear on a public list.
@@ -1380,28 +1411,38 @@ if( ! function_exists('wp_ulike_get_the_id') ){
 
 if( ! function_exists('wp_ulike_acquire_lock') ){
 	/**
-	 *  Use mutex lock to prevent race condition.
+	 * Take turns when several people vote on one item at the same moment.
 	 *
 	 * @param string $item_type
 	 * @param integer $item_id
-	 * @return resource
+	 * @return resource|false False when the item stays busy.
 	 */
     function wp_ulike_acquire_lock( $item_type, $item_id ) {
         $lock_file = wp_ulike_lock_file( $item_type, $item_id );
-        // flock() needs a native handle; WP_Filesystem has no locking API.
-        $fp = fopen( $lock_file, 'w+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+        $give_up   = microtime( true ) + 3;
 
-        if ( ! $fp || ! flock( $fp, LOCK_EX | LOCK_NB ) ) {
-            if ( $fp ) {
-                fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+        do {
+            // flock() needs a native handle; WP_Filesystem has no locking API.
+            $fp = fopen( $lock_file, 'c' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+            if ( ! $fp ) {
+                return false;
             }
-            return false;
-        }
 
-        ftruncate( $fp, 0 );
-        fwrite( $fp, microtime( true ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+            if ( flock( $fp, LOCK_EX | LOCK_NB ) ) {
+                // The previous vote deletes its file, so make sure this one is still there.
+                clearstatcache( true, $lock_file );
+                $held    = fstat( $fp );
+                $current = @stat( $lock_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- It can go away at any moment.
+                if ( $held && $current && $held['ino'] === $current['ino'] ) {
+                    return $fp;
+                }
+            }
 
-        return $fp;
+            fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+            usleep( wp_rand( 10000, 30000 ) );
+        } while ( microtime( true ) < $give_up );
+
+        return false;
     }
 }
 
@@ -1416,13 +1457,10 @@ if( ! function_exists('wp_ulike_release_lock') ){
 	 */
     function wp_ulike_release_lock( $fp, $item_type, $item_id ) {
         if ( is_resource( $fp ) ) {
-            fflush( $fp );
+            // Delete before unlocking, so nobody locks a file that is about to go.
+            wp_delete_file( wp_ulike_lock_file( $item_type, $item_id ) );
             flock( $fp, LOCK_UN );
             fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-
-            $lock_file = wp_ulike_lock_file( $item_type, $item_id );
-
-            wp_delete_file( $lock_file );
 
             return true;
         }
@@ -1442,7 +1480,10 @@ if( ! function_exists('wp_ulike_lock_file') ){
 	function wp_ulike_lock_file( $item_type, $item_id ) {
 		// The type can come from a request: keep it to [a-z0-9_-] so it can never add
 		// directory separators or dot segments to the path.
-		$file_name = 'wp-ulike-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
+		// The site is part of the name, as servers and networks share one temp folder.
+		global $wpdb;
+		$site      = substr( md5( DB_HOST . DB_NAME . $wpdb->prefix ), 0, 12 );
+		$file_name = 'wp-ulike-' . $site . '-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
 
 		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . $file_name, $item_type, $item_id );
 	}

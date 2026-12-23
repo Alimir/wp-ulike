@@ -142,9 +142,10 @@
   function hueFromName(seed) {
     var hash = 5381;
     var text = String(seed || "").toLowerCase();
-    for (var i = 0; i < text.length; i++) {
-      hash = ((hash * 33) + text.charCodeAt(i)) >>> 0;
-    }
+    // Whole characters, like the PHP side, so a person keeps one color everywhere.
+    Array.from(text).forEach(function (letter) {
+      hash = ((hash * 33) + letter.codePointAt(0)) >>> 0;
+    });
     return hash % 360;
   }
 
@@ -154,9 +155,10 @@
       return "?";
     }
     var parts = cleaned.split(" ");
+    // Array.from keeps an emoji whole. The joiner keeps Arabic letters apart.
     var letters = parts.length > 1
-      ? parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
-      : cleaned.slice(0, 2);
+      ? Array.from(parts[0])[0] + "\u200C" + Array.from(parts[parts.length - 1])[0]
+      : Array.from(cleaned).slice(0, 2).join("");
     return letters.toUpperCase();
   }
 
