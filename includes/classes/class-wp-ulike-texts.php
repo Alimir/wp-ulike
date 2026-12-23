@@ -271,12 +271,20 @@ if ( ! class_exists( 'WP_Ulike_Texts' ) ) {
 		}
 
 		/**
-		 * The dashboard keeps its own wording. Emailed links open admin-post.php.
+		 * The dashboard keeps its own wording, also in what its pages load later
+		 * (wp_ulike_*_api). The Customizer preview shows what visitors read.
+		 * Emailed links open admin-post.php.
 		 *
 		 * @return bool
 		 */
 		private static function is_dashboard() {
-			return is_admin() && ! wp_doing_ajax() && ( ! isset( $GLOBALS['pagenow'] ) || 'admin-post.php' !== $GLOBALS['pagenow'] );
+			if ( wp_doing_ajax() ) {
+				// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Only picks the wording.
+				$action = isset( $_REQUEST['action'] ) ? sanitize_key( wp_unslash( $_REQUEST['action'] ) ) : '';
+				return 'wp_ulike_customizer_preview_api' !== $action && 1 === preg_match( '/^wp_ulike_\w+_api$|^wp_ulike_localization$/', $action );
+			}
+
+			return is_admin() && ( ! isset( $GLOBALS['pagenow'] ) || 'admin-post.php' !== $GLOBALS['pagenow'] );
 		}
 
 		/**
