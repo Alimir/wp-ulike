@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T13:00:59+00:00\n"
+"POT-Creation-Date: 2026-12-23T16:02:49+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: wp-ulike\n"
@@ -451,9 +451,9 @@ msgid "Status Filter"
 msgstr ""
 
 #: admin/admin-ajax.php:362
-#: admin/includes/templates/about.php:578
-#: admin/includes/templates/about.php:1018
-#: admin/includes/templates/about.php:1020
+#: admin/includes/templates/about.php:564
+#: admin/includes/templates/about.php:1004
+#: admin/includes/templates/about.php:1006
 #: includes/classes/class-wp-ulike-overview.php:326
 #: includes/hooks/privacy.php:98
 msgid "Status"
@@ -1286,7 +1286,7 @@ msgid "Impressions"
 msgstr ""
 
 #: admin/admin-ajax.php:592
-#: admin/includes/templates/about.php:951
+#: admin/includes/templates/about.php:937
 #: admin/includes/templates/activation-pointer-dialog.php:19
 #: includes/classes/class-wp-ulike-hub.php:324
 msgid "Dismiss"
@@ -1349,7 +1349,7 @@ msgid "Help"
 msgstr ""
 
 #: admin/admin-ajax.php:608
-#: admin/includes/templates/about.php:1011
+#: admin/includes/templates/about.php:997
 #: includes/classes/class-wp-ulike-overview.php:105
 msgid "Get Pro"
 msgstr ""
@@ -1914,7 +1914,7 @@ msgid "Metrics Dashboard"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:122
-#: admin/includes/templates/about.php:708
+#: admin/includes/templates/about.php:694
 #: includes/functions/general.php:662
 msgid "Customize"
 msgstr ""
@@ -2114,7 +2114,7 @@ msgid "Shows short messages from the WP ULike team in the Hub, such as new featu
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:193
-#: admin/includes/templates/about.php:662
+#: admin/includes/templates/about.php:648
 msgid "Weekly Email Summary"
 msgstr ""
 
@@ -3149,6 +3149,7 @@ msgstr ""
 
 #. translators: Short button text to save changes (compact toolbar)
 #: admin/classes/class-wp-ulike-settings-api.php:1166
+#: admin/includes/templates/about.php:302
 msgid "Save"
 msgstr ""
 
@@ -3159,8 +3160,8 @@ msgstr ""
 
 #. translators: Loading state text when saved successfully
 #: admin/classes/class-wp-ulike-settings-api.php:1170
-#: admin/includes/templates/about.php:802
-#: admin/includes/templates/about.php:851
+#: admin/includes/templates/about.php:788
+#: admin/includes/templates/about.php:837
 msgid "Saved"
 msgstr ""
 
@@ -3743,8 +3744,8 @@ msgstr ""
 
 #: admin/includes/templates/about.php:176
 #: admin/includes/templates/about.php:264
-#: includes/classes/class-wp-ulike-weekly-summary.php:631
-#: includes/classes/class-wp-ulike-weekly-summary.php:632
+#: includes/classes/class-wp-ulike-weekly-summary.php:633
+#: includes/classes/class-wp-ulike-weekly-summary.php:634
 msgid "like"
 msgid_plural "likes"
 msgstr[0] ""
@@ -3812,7 +3813,7 @@ msgstr ""
 
 #: admin/includes/templates/about.php:277
 #: admin/includes/templates/about.php:284
-#: admin/includes/templates/about.php:315
+#: admin/includes/templates/about.php:317
 msgid "Ask AI"
 msgstr ""
 
@@ -3840,141 +3841,143 @@ msgstr ""
 msgid "Clear conversation"
 msgstr ""
 
-#: admin/includes/templates/about.php:298
 #: admin/includes/templates/about.php:299
-msgid "Try another model"
+msgid "AI model for answers, translations and the weekly email"
 msgstr ""
 
 #: admin/includes/templates/about.php:300
-msgid "Save and retry"
+msgid "Search models…"
 msgstr ""
 
-#: admin/includes/templates/about.php:302
+#: admin/includes/templates/about.php:303
+msgid "Use automatic"
+msgstr ""
+
+#: admin/includes/templates/about.php:306
 msgid "Powered by the AI provider you connected in WordPress. Only totals, public post titles and your setup choices are shared."
 msgstr ""
 
 #. translators: %s: AI model name.
-#: admin/includes/templates/about.php:307
+#: admin/includes/templates/about.php:310
 msgid "Model: %s"
 msgstr ""
 
-#: admin/includes/templates/about.php:309
+#. translators: %s: AI model name.
+#: admin/includes/templates/about.php:310
+#: admin/includes/templates/about.php:339
+#: includes/notifications/class-wp-ulike-notification-admin.php:63
+msgid "Automatic"
+msgstr ""
+
+#: admin/includes/templates/about.php:312
 msgid "Change"
 msgstr ""
 
-#: admin/includes/templates/about.php:310
-msgid "Use automatic"
-msgstr ""
-
-#: admin/includes/templates/about.php:316
+#: admin/includes/templates/about.php:318
 msgid "Get a quick, practical answer about your likes and setup, written by the AI provider you connect in WordPress. Only totals, public post titles and your setup choices are shared."
 msgstr ""
 
-#: admin/includes/templates/about.php:317
-#: admin/includes/templates/about.php:682
-#: admin/includes/templates/texts-dialog.php:68
+#: admin/includes/templates/about.php:319
+#: admin/includes/templates/about.php:668
+#: admin/includes/templates/texts-dialog.php:69
 msgid "Connect an AI provider"
 msgstr ""
 
-#: admin/includes/templates/about.php:362
-msgid "Reading your numbers…"
-msgstr ""
-
-#: admin/includes/templates/about.php:362
-msgid "Asking your AI provider…"
-msgstr ""
-
-#: admin/includes/templates/about.php:362
-msgid "Writing your answer…"
-msgstr ""
-
-#: admin/includes/templates/about.php:409
-msgid "Other…"
-msgstr ""
-
-#: admin/includes/templates/about.php:498
+#: admin/includes/templates/about.php:336
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: admin/includes/templates/about.php:636
-#: admin/includes/templates/about.php:638
+#: admin/includes/templates/about.php:370
+msgid "Reading your numbers…"
+msgstr ""
+
+#: admin/includes/templates/about.php:370
+msgid "Asking your AI provider…"
+msgstr ""
+
+#: admin/includes/templates/about.php:370
+msgid "Writing your answer…"
+msgstr ""
+
+#: admin/includes/templates/about.php:622
+#: admin/includes/templates/about.php:624
 msgid "Quick actions"
 msgstr ""
 
-#: admin/includes/templates/about.php:648
-#: admin/includes/templates/about.php:724
+#: admin/includes/templates/about.php:634
+#: admin/includes/templates/about.php:710
 msgid "Suggested"
 msgstr ""
 
-#: admin/includes/templates/about.php:663
+#: admin/includes/templates/about.php:649
 msgid "One short email every Monday with last week's likes and your top posts."
 msgstr ""
 
-#: admin/includes/templates/about.php:677
+#: admin/includes/templates/about.php:663
 msgid "Write it with AI"
 msgstr ""
 
-#: admin/includes/templates/about.php:680
+#: admin/includes/templates/about.php:666
 msgid "Your connected AI provider writes the opening line. Only totals and public titles are sent."
 msgstr ""
 
-#: admin/includes/templates/about.php:696
+#: admin/includes/templates/about.php:682
 msgid "Setup wizard"
 msgstr ""
 
-#: admin/includes/templates/about.php:697
+#: admin/includes/templates/about.php:683
 msgid "Where buttons show, their style, and who can like."
 msgstr ""
 
-#: admin/includes/templates/about.php:699
+#: admin/includes/templates/about.php:685
 msgid "Run again"
 msgstr ""
 
-#: admin/includes/templates/about.php:705
+#: admin/includes/templates/about.php:691
 msgid "Button style"
 msgstr ""
 
-#: admin/includes/templates/about.php:706
+#: admin/includes/templates/about.php:692
 msgid "Pick colors and a template, and see it live."
 msgstr ""
 
-#: admin/includes/templates/about.php:714
+#: admin/includes/templates/about.php:700
 #: admin/includes/templates/backup-dialog.php:21
 msgid "Settings backup"
 msgstr ""
 
-#: admin/includes/templates/about.php:715
+#: admin/includes/templates/about.php:701
 msgid "Export your settings, or restore them from a file."
 msgstr ""
 
-#: admin/includes/templates/about.php:717
+#: admin/includes/templates/about.php:703
 #: admin/includes/templates/backup-dialog.php:29
 msgid "Back up"
 msgstr ""
 
-#: admin/includes/templates/about.php:722
+#: admin/includes/templates/about.php:708
 #: includes/classes/class-wp-ulike-texts.php:367
 msgid "Translate texts"
 msgstr ""
 
-#: admin/includes/templates/about.php:727
+#: admin/includes/templates/about.php:713
 msgid "Everything visitors read, in your language or your own words."
 msgstr ""
 
-#: admin/includes/templates/about.php:729
+#: admin/includes/templates/about.php:715
 msgid "Translate"
 msgstr ""
 
-#: admin/includes/templates/about.php:743
+#: admin/includes/templates/about.php:729
 msgid "Open"
 msgstr ""
 
 #. translators: %s: feature name
-#: admin/includes/templates/about.php:773
+#: admin/includes/templates/about.php:759
 msgid "%s is included in your license but switched off."
 msgstr ""
 
-#: admin/includes/templates/about.php:775
+#: admin/includes/templates/about.php:761
 #: admin/includes/templates/feature-pointer-dialog.php:25
 #: admin/includes/templates/notification-bell-card.php:41
 #: includes/classes/class-wp-ulike-hub-insights.php:423
@@ -3982,86 +3985,86 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
-#: admin/includes/templates/about.php:797
-#: admin/includes/templates/texts-dialog.php:86
+#: admin/includes/templates/about.php:783
+#: admin/includes/templates/texts-dialog.php:97
 #: includes/classes/class-wp-ulike-setup-wizard.php:215
 msgid "Saving…"
 msgstr ""
 
-#: admin/includes/templates/about.php:808
+#: admin/includes/templates/about.php:794
 #: includes/classes/class-wp-ulike-setup-wizard.php:216
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: admin/includes/templates/about.php:849
+#: admin/includes/templates/about.php:835
 msgid "Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:889
+#: admin/includes/templates/about.php:875
 msgid "Save Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:947
-#: admin/includes/templates/about.php:948
+#: admin/includes/templates/about.php:933
+#: admin/includes/templates/about.php:934
 #: includes/classes/class-wp-ulike-hub.php:326
 msgid "From the WP ULike team"
 msgstr ""
 
-#: admin/includes/templates/about.php:988
+#: admin/includes/templates/about.php:974
 #: includes/classes/class-wp-ulike-overview.php:103
 #: includes/classes/class-wp-ulike-overview.php:1269
 msgid "WP ULike Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:991
+#: admin/includes/templates/about.php:977
 msgid "Hide for a few days"
 msgstr ""
 
-#: admin/includes/templates/about.php:1013
+#: admin/includes/templates/about.php:999
 msgid "Compare free and Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:1021
+#: admin/includes/templates/about.php:1007
 #: includes/classes/class-wp-ulike-health.php:499
 #: includes/classes/class-wp-ulike-overview.php:288
 msgid "Needs attention"
 msgstr ""
 
-#: admin/includes/templates/about.php:1021
+#: admin/includes/templates/about.php:1007
 msgid "All good"
 msgstr ""
 
-#: admin/includes/templates/about.php:1038
+#: admin/includes/templates/about.php:1024
 msgid "Pro version"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1073
+#: admin/includes/templates/about.php:1059
 msgid "Show %s more"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1073
+#: admin/includes/templates/about.php:1059
 msgid "Show less"
 msgstr ""
 
 #. translators: %s: number of tips
-#: admin/includes/templates/about.php:1088
+#: admin/includes/templates/about.php:1074
 msgid "Troubleshooting tip (%s)"
 msgid_plural "Troubleshooting tips (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:1122
+#: admin/includes/templates/about.php:1108
 msgid "View on site"
 msgstr ""
 
-#: admin/includes/templates/about.php:1128
+#: admin/includes/templates/about.php:1114
 msgid "Refresh statistics cache"
 msgstr ""
 
-#: admin/includes/templates/about.php:1133
-#: admin/includes/templates/about.php:1134
+#: admin/includes/templates/about.php:1119
+#: admin/includes/templates/about.php:1120
 msgid "Help & resources"
 msgstr ""
 
@@ -4542,9 +4545,9 @@ msgstr ""
 msgid "With a file"
 msgstr ""
 
-#. translators: %s: language code such as de_DE.
+#. translators: %s: language, such as German.
 #: admin/includes/templates/texts-dialog.php:42
-msgid "Everything still in English is translated to the language of your site (%s). Texts you changed yourself stay as they are. Only these texts are sent to your AI provider."
+msgid "Everything still in English is translated to %s, the language of your site. Texts you changed yourself stay as they are. Only these texts are sent to your AI provider."
 msgstr ""
 
 #: admin/includes/templates/texts-dialog.php:44
@@ -4575,42 +4578,64 @@ msgstr ""
 msgid "Or paste the answer here"
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:63
+#: admin/includes/templates/texts-dialog.php:60
+msgid "Translation progress"
+msgstr ""
+
+#: admin/includes/templates/texts-dialog.php:64
 msgid "Edit single texts"
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:66
+#: admin/includes/templates/texts-dialog.php:67
 msgid "Translate now"
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:70
+#: admin/includes/templates/texts-dialog.php:71
 msgid "Import texts"
 msgstr ""
 
+#: admin/includes/templates/texts-dialog.php:72
+msgid "Done"
+msgstr ""
+
 #. translators: 1: texts done, 2: all texts.
-#: admin/includes/templates/texts-dialog.php:85
-msgid "Translating… %1$s of %2$s"
+#: admin/includes/templates/texts-dialog.php:91
+msgid "Translating… %1$s of %2$s. Keep this window open."
+msgstr ""
+
+#: admin/includes/templates/texts-dialog.php:92
+msgid "The AI provider is busy. Trying again in a moment…"
 msgstr ""
 
 #. translators: %s: number of texts.
-#: admin/includes/templates/texts-dialog.php:88
+#: admin/includes/templates/texts-dialog.php:94
+msgid "All done. Translated: %s. Read them once under \"Edit single texts\", because AI can miss the right tone."
+msgstr ""
+
+#. translators: 1: texts done, 2: all texts.
+#: admin/includes/templates/texts-dialog.php:96
+msgid "Translated: %1$s of %2$s. Press \"Translate now\" to try the rest again, or write them yourself under \"Edit single texts\"."
+msgstr ""
+
+#. translators: %s: number of texts.
+#: admin/includes/templates/texts-dialog.php:99
 msgid "Texts updated: %s."
 msgstr ""
 
 #. translators: %s: number of texts.
-#: admin/includes/templates/texts-dialog.php:90
+#: admin/includes/templates/texts-dialog.php:101
 msgid "Left as they were: %s."
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:91
+#: admin/includes/templates/texts-dialog.php:102
 msgid "Nothing to change: every text is up to date."
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:92
+#: admin/includes/templates/texts-dialog.php:103
 msgid "Choose a file or paste the texts first."
 msgstr ""
 
-#: admin/includes/templates/texts-dialog.php:93
+#: admin/includes/templates/texts-dialog.php:104
 msgid "That did not work. Please try again."
 msgstr ""
 
@@ -4671,40 +4696,44 @@ msgstr ""
 msgid "Is my setup a good fit?"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-assistant.php:222
-#: includes/classes/class-wp-ulike-assistant.php:262
-#: includes/classes/class-wp-ulike-assistant.php:280
+#: includes/classes/class-wp-ulike-assistant.php:218
+#: includes/classes/class-wp-ulike-assistant.php:290
+#: includes/classes/class-wp-ulike-assistant.php:315
 #: includes/classes/class-wp-ulike-quick-settings.php:104
 #: includes/classes/class-wp-ulike-texts-transfer.php:88
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-assistant.php:284
+#: includes/classes/class-wp-ulike-assistant.php:298
+msgid "Your AI provider does not offer this model. Pick one from the list."
+msgstr ""
+
+#: includes/classes/class-wp-ulike-assistant.php:319
 msgid "Connect an AI provider in WordPress first."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-assistant.php:297
+#: includes/classes/class-wp-ulike-assistant.php:332
 msgid "Pick a question first."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-assistant.php:303
+#: includes/classes/class-wp-ulike-assistant.php:338
 msgid "Please wait a few seconds and ask again."
 msgstr ""
 
 #. translators: %s: reason reported by the AI provider.
-#: includes/classes/class-wp-ulike-assistant.php:354
-#: includes/classes/class-wp-ulike-texts-transfer.php:332
-#: includes/classes/class-wp-ulike-weekly-summary.php:881
+#: includes/classes/class-wp-ulike-assistant.php:392
+#: includes/classes/class-wp-ulike-texts-transfer.php:377
+#: includes/classes/class-wp-ulike-weekly-summary.php:883
 msgid "Reason: %s"
 msgstr ""
 
 #. translators: %s: reason reported by the AI provider.
-#: includes/classes/class-wp-ulike-assistant.php:357
-#: includes/classes/class-wp-ulike-texts-transfer.php:332
+#: includes/classes/class-wp-ulike-assistant.php:395
+#: includes/classes/class-wp-ulike-texts-transfer.php:377
 msgid "The AI provider could not answer right now. Please try again later."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-assistant.php:367
+#: includes/classes/class-wp-ulike-assistant.php:404
 msgid "The AI answer was empty. Please try again."
 msgstr ""
 
@@ -6009,8 +6038,8 @@ msgid "click here"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-setup-wizard.php:70
-#: includes/classes/class-wp-ulike-weekly-summary.php:816
-#: includes/classes/class-wp-ulike-weekly-summary.php:850
+#: includes/classes/class-wp-ulike-weekly-summary.php:818
+#: includes/classes/class-wp-ulike-weekly-summary.php:852
 msgid "Sorry, you are not allowed to do this."
 msgstr ""
 
@@ -6119,12 +6148,12 @@ msgstr ""
 msgid "No texts were found. Paste everything from the first { to the last }."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts-transfer.php:315
+#: includes/classes/class-wp-ulike-texts-transfer.php:339
 msgid "Connect an AI provider first."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts-transfer.php:337
-#: includes/classes/class-wp-ulike-weekly-summary.php:596
+#: includes/classes/class-wp-ulike-texts-transfer.php:382
+#: includes/classes/class-wp-ulike-weekly-summary.php:598
 msgid "The AI answer was empty or incomplete."
 msgstr ""
 
@@ -6205,99 +6234,99 @@ msgstr ""
 msgid "Keep %s: it is filled in for you."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:240
+#: includes/classes/class-wp-ulike-weekly-summary.php:241
 msgid "(untitled)"
 msgstr ""
 
 #. translators: %s: day name.
-#: includes/classes/class-wp-ulike-weekly-summary.php:439
+#: includes/classes/class-wp-ulike-weekly-summary.php:440
 msgid "Your visitors like most on %s. Publish or share your next post that day."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:486
+#: includes/classes/class-wp-ulike-weekly-summary.php:487
 msgid "No new likes last week. A good week to share your best post."
 msgstr ""
 
 #. translators: %s: number of likes.
-#: includes/classes/class-wp-ulike-weekly-summary.php:491
+#: includes/classes/class-wp-ulike-weekly-summary.php:492
 msgid "Your content got %s like last week."
 msgid_plural "Your content got %s likes last week."
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: 1: number of likes, 2: percent.
-#: includes/classes/class-wp-ulike-weekly-summary.php:494
+#: includes/classes/class-wp-ulike-weekly-summary.php:495
 msgid "Your content got %1$s likes last week, %2$s%% more than the week before."
 msgstr ""
 
 #. translators: 1: number of likes, 2: percent.
-#: includes/classes/class-wp-ulike-weekly-summary.php:497
+#: includes/classes/class-wp-ulike-weekly-summary.php:498
 msgid "Your content got %1$s likes last week, %2$s%% fewer than the week before."
 msgstr ""
 
 #. translators: %s: post title.
-#: includes/classes/class-wp-ulike-weekly-summary.php:502
+#: includes/classes/class-wp-ulike-weekly-summary.php:503
 msgid "Most liked: %s."
 msgstr ""
 
 #. translators: %s: percent.
-#: includes/classes/class-wp-ulike-weekly-summary.php:625
+#: includes/classes/class-wp-ulike-weekly-summary.php:627
 msgid "%s%% vs the week before"
 msgstr ""
 
 #. translators: %s: number of likes.
-#: includes/classes/class-wp-ulike-weekly-summary.php:645
+#: includes/classes/class-wp-ulike-weekly-summary.php:647
 msgid "%s like"
 msgid_plural "%s likes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:646
-#: includes/classes/class-wp-ulike-weekly-summary.php:647
+#: includes/classes/class-wp-ulike-weekly-summary.php:648
+#: includes/classes/class-wp-ulike-weekly-summary.php:649
 msgid "Busiest day"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:678
-#: includes/classes/class-wp-ulike-weekly-summary.php:681
+#: includes/classes/class-wp-ulike-weekly-summary.php:680
+#: includes/classes/class-wp-ulike-weekly-summary.php:683
 msgid "Most liked last week"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:687
-#: includes/classes/class-wp-ulike-weekly-summary.php:688
+#: includes/classes/class-wp-ulike-weekly-summary.php:689
+#: includes/classes/class-wp-ulike-weekly-summary.php:690
 msgid "An idea for this week"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:695
-#: includes/classes/class-wp-ulike-weekly-summary.php:696
+#: includes/classes/class-wp-ulike-weekly-summary.php:697
+#: includes/classes/class-wp-ulike-weekly-summary.php:698
 msgid "Open Statistics"
 msgstr ""
 
 #. translators: 1: site name, 2: number of likes.
-#: includes/classes/class-wp-ulike-weekly-summary.php:727
+#: includes/classes/class-wp-ulike-weekly-summary.php:729
 msgid "%1$s: %2$s like last week"
 msgid_plural "%1$s: %2$s likes last week"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:742
+#: includes/classes/class-wp-ulike-weekly-summary.php:744
 msgid "You get this email because the weekly summary is on in WP ULike."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:745
-#: includes/classes/class-wp-ulike-weekly-summary.php:746
+#: includes/classes/class-wp-ulike-weekly-summary.php:747
+#: includes/classes/class-wp-ulike-weekly-summary.php:748
 msgid "Turn it off"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:876
+#: includes/classes/class-wp-ulike-weekly-summary.php:878
 msgid "Test email sent. Check your inbox."
 msgstr ""
 
 #. translators: %s: reason reported by the AI provider.
-#: includes/classes/class-wp-ulike-weekly-summary.php:881
+#: includes/classes/class-wp-ulike-weekly-summary.php:883
 msgid "Test email sent without the AI sentence, because the AI provider did not answer."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-weekly-summary.php:884
+#: includes/classes/class-wp-ulike-weekly-summary.php:886
 msgid "WordPress could not send the email. Check your site's email setup."
 msgstr ""
 
@@ -6565,10 +6594,6 @@ msgstr ""
 
 #: includes/notifications/class-wp-ulike-notification-admin.php:61
 msgid "Automatic follows the background of your theme."
-msgstr ""
-
-#: includes/notifications/class-wp-ulike-notification-admin.php:63
-msgid "Automatic"
 msgstr ""
 
 #: includes/notifications/class-wp-ulike-notification-admin.php:72

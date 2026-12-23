@@ -38,8 +38,8 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 				<p class="wp-ulike-setup__hint">
 					<?php
 					if ( $ai_ready ) {
-						/* translators: %s: language code such as de_DE. */
-						echo esc_html( sprintf( __( 'Everything still in English is translated to the language of your site (%s). Texts you changed yourself stay as they are. Only these texts are sent to your AI provider.', 'wp-ulike' ), get_locale() ) );
+						/* translators: %s: language, such as German. */
+						echo esc_html( sprintf( __( 'Everything still in English is translated to %s, the language of your site. Texts you changed yourself stay as they are. Only these texts are sent to your AI provider.', 'wp-ulike' ), WP_Ulike_Texts_Transfer::language() ) );
 					} else {
 						esc_html_e( 'Connect an AI provider in WordPress once, then come back and translate everything in one click.', 'wp-ulike' );
 					}
@@ -57,6 +57,7 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 			<textarea class="widefat code" rows="4" dir="ltr" spellcheck="false" aria-label="<?php esc_attr_e( 'Or paste the answer here', 'wp-ulike' ); ?>" placeholder="<?php esc_attr_e( 'Or paste the answer here', 'wp-ulike' ); ?>"></textarea>
 		</div>
 
+		<progress class="wp-ulike-setup__progress" max="1" value="0" aria-label="<?php esc_attr_e( 'Translation progress', 'wp-ulike' ); ?>" hidden></progress>
 		<p class="wp-ulike-setup__hint" role="status" data-texts-status></p>
 
 		<div class="wp-ulike-setup__footer">
@@ -68,6 +69,7 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 					<a class="button button-primary" data-dialog-panel="ai" href="<?php echo esc_url( WP_Ulike_Weekly_Summary::connectors_url() ); ?>"><?php esc_html_e( 'Connect an AI provider', 'wp-ulike' ); ?></a>
 				<?php endif; ?>
 				<button type="button" class="button button-primary" data-texts="import" data-dialog-panel="file"<?php echo $has_ai ? ' hidden' : ''; ?>><?php esc_html_e( 'Import texts', 'wp-ulike' ); ?></button>
+				<button type="button" class="button button-primary" data-close-dialog data-texts-finish hidden><?php esc_html_e( 'Done', 'wp-ulike' ); ?></button>
 			</div>
 		</div>
 	</div>
@@ -78,11 +80,20 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 		status = box.querySelector( '[data-texts-status]' ),
 		paste = box.querySelector( 'textarea' ),
 		file = box.querySelector( 'input[type="file"]' ),
+		bar = box.querySelector( 'progress' ),
+		finish = box.querySelector( '[data-texts-finish]' ),
+		changed = false,
+		closed = false,
 		words = <?php
 		echo WP_Ulike_Overview::js( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Encoded for script.
 			array(
 				/* translators: 1: texts done, 2: all texts. */
-				'busy'    => __( 'Translating… %1$s of %2$s', 'wp-ulike' ),
+				'busy'    => __( 'Translating… %1$s of %2$s. Keep this window open.', 'wp-ulike' ),
+				'waiting' => __( 'The AI provider is busy. Trying again in a moment…', 'wp-ulike' ),
+				/* translators: %s: number of texts. */
+				'ready'   => __( 'All done. Translated: %s. Read them once under "Edit single texts", because AI can miss the right tone.', 'wp-ulike' ),
+				/* translators: 1: texts done, 2: all texts. */
+				'partly'  => __( 'Translated: %1$s of %2$s. Press "Translate now" to try the rest again, or write them yourself under "Edit single texts".', 'wp-ulike' ),
 				'saving'  => __( 'Saving…', 'wp-ulike' ),
 				/* translators: %s: number of texts. */
 				'saved'   => __( 'Texts updated: %s.', 'wp-ulike' ),
@@ -97,7 +108,7 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 
 	function say( text ) { status.textContent = text; }
 	function lock( on ) {
-		box.querySelectorAll( '[data-texts]' ).forEach( function ( button ) { button.disabled = on; } );
+		box.querySelectorAll( '[data-texts], input[type="radio"]' ).forEach( function ( field ) { field.disabled = on; } );
 	}
 	function ask( task, data ) {
 		var body = new FormData();
@@ -110,30 +121,82 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 		return fetch( box.dataset.url, { method: 'POST', credentials: 'same-origin', body: body } )
 			.then( function ( response ) { return response.json(); } )
 			.then( function ( answer ) {
-				if ( ! answer || ! answer.success ) { throw new Error( answer && answer.data && answer.data.message || words.failed ); }
+				if ( ! answer || ! answer.success ) {
+					var problem = new Error( answer && answer.data && answer.data.message || words.failed );
+					problem.retry = !! ( answer && answer.data && answer.data.retry );
+					throw problem;
+				}
 				return answer.data;
-			}, function () { throw new Error( words.failed ); } );
+			}, function () {
+				// The connection dropped or the server gave up on a slow answer.
+				var problem = new Error( words.failed );
+				problem.retry = true;
+				throw problem;
+			} );
 	}
 	function summary( done ) {
 		if ( ! done.saved && ! done.skipped ) { return words.nothing; }
 		return words.saved.replace( '%s', done.saved ) + ( done.skipped ? ' ' + words.skipped.replace( '%s', done.skipped ) : '' );
 	}
-	function run( work ) {
+	function run( work, button ) {
 		lock( true );
-		work.catch( function ( error ) { say( error.message ); } ).then( function () { lock( false ); } );
+		work.catch( function ( error ) { bar.hidden = true; say( error.message ); } ).then( function () {
+			lock( false );
+			// A disabled button loses the keyboard; give it back unless "Done" has it.
+			if ( finish.hidden ) { button.focus(); }
+		} );
 	}
 
+	function wait( seconds ) {
+		return new Promise( function ( go ) { setTimeout( go, seconds * 1000 ); } );
+	}
+	function show( done, all ) {
+		bar.hidden = false;
+		bar.max = all;
+		bar.value = done;
+		say( words.busy.replace( '%1$s', done ).replace( '%2$s', all ) );
+	}
+	// Goes on until every text is translated. What a model leaves out is asked again in smaller
+	// parts, and a busy provider gets a few more chances before the rest is left for later.
 	function translate() {
-		var done = { saved: 0, skipped: 0 };
+		closed = false;
+		// Moves without a number until the first count arrives.
+		bar.removeAttribute( 'value' );
+		bar.hidden = false;
 		return ask( 'pending' ).then( function ( keys ) {
-			var all = keys.length;
+			var all = keys.length, size = <?php echo (int) WP_Ulike_Texts_Transfer::BATCH; ?>, saved = 0, fails = 0;
+
+			function end( reason ) {
+				var left = keys.length;
+				bar.hidden = true;
+				if ( ! all ) { say( words.nothing ); return; }
+				if ( reason && left === all ) { say( reason ); return; }
+				say( left ? words.partly.replace( '%1$s', all - left ).replace( '%2$s', all ) + ( reason ? ' ' + reason : '' ) : words.ready.replace( '%s', saved ) );
+				if ( ! left ) {
+					box.querySelector( '[data-texts="translate"]' ).hidden = true;
+					finish.hidden = false;
+					finish.focus();
+				}
+			}
 			function next() {
-				if ( ! keys.length ) { say( summary( done ) ); return; }
-				say( words.busy.replace( '%1$s', all - keys.length ).replace( '%2$s', all ) );
-				return ask( 'translate', { 'keys[]': keys.splice( 0, <?php echo (int) WP_Ulike_Texts_Transfer::BATCH; ?> ) } ).then( function ( part ) {
-					done.saved += part.saved;
-					done.skipped += part.skipped;
-					return next();
+				if ( closed || ! keys.length ) { end(); return; }
+				show( all - keys.length, all );
+				var part = keys.slice( 0, size );
+				return ask( 'translate', { 'keys[]': part } ).then( function ( result ) {
+					var left = part.filter( function ( key ) { return result.done.indexOf( key ) < 0; } );
+					saved += result.saved;
+					changed = changed || result.saved > 0;
+					// The ones left out go to the back, so one difficult text never holds up the others.
+					keys = keys.slice( part.length ).concat( left );
+					fails = result.done.length ? 0 : fails + 1;
+					if ( left.length ) { size = Math.max( 5, Math.ceil( size / 2 ) ); }
+					return fails > 3 ? end() : next();
+				}, function ( error ) {
+					fails++;
+					if ( ! error.retry || fails > 3 ) { end( error.message ); return; }
+					size = Math.max( 5, Math.ceil( size / 2 ) );
+					say( words.waiting );
+					return wait( fails * 3 ).then( next );
 				} );
 			}
 			return next();
@@ -142,18 +205,26 @@ $ai_ready          = $has_ai && WP_Ulike_Weekly_Summary::connector_ready();
 
 	box.addEventListener( 'click', function ( event ) {
 		var task = event.target.dataset && event.target.dataset.texts;
-		if ( 'translate' === task ) { run( translate() ); }
+		if ( 'translate' === task ) { run( translate(), event.target ); }
 		if ( 'import' === task ) {
 			if ( ! paste.value.trim() ) { say( words.empty ); return; }
 			say( words.saving );
-			run( ask( 'import', { texts: paste.value } ).then( function ( done ) { say( summary( done ) ); } ) );
+			run( ask( 'import', { texts: paste.value } ).then( function ( done ) { changed = changed || done.saved > 0; say( summary( done ) ); } ), event.target );
 		}
 	} );
 	file.addEventListener( 'change', function () {
 		if ( file.files[0] ) { file.files[0].text().then( function ( text ) { paste.value = text; } ); }
 	} );
 	box.addEventListener( 'change', function ( event ) {
-		if ( 'radio' === event.target.type ) { say( '' ); }
+		if ( 'radio' === event.target.type ) { say( '' ); finish.hidden = true; }
+	} );
+	// The page behind still shows the old state, such as the hint that texts are in English.
+	box.addEventListener( 'close', function () {
+		closed = true;
+		if ( changed ) {
+			window.history.replaceState( null, '', window.location.pathname + window.location.search );
+			window.location.reload();
+		}
 	} );
 	// The setup wizard comes first when both want to open.
 	if ( '#wp-ulike-texts-dialog' === window.location.hash && ! document.getElementById( 'wp-ulike-setup-wizard-root' ) ) { box.showModal(); }

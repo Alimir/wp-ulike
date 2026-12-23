@@ -1475,18 +1475,9 @@ hr.wp-ulike-about-card__body + hr,
 		}
 	}
 
-	.wp-ulike-about-ask__current[hidden] {
-		display: none;
-	}
-
 	.wp-ulike-about-ask__current .button-link {
 		margin-inline-start: 8px;
 		font-size: 12px;
-	}
-
-	.wp-ulike-about-ask__model select {
-		flex: 1;
-		min-width: 200px;
 	}
 
 	.wp-ulike-about-ask__model[hidden] {
@@ -1502,6 +1493,15 @@ hr.wp-ulike-about-card__body + hr,
 			width: 100%;
 			font-size: 12px;
 			color: #646970;
+		}
+
+		.wp-ulike-ov__hint {
+			width: 100%;
+			margin: 0;
+
+			&:empty {
+				display: none;
+			}
 		}
 	}
 

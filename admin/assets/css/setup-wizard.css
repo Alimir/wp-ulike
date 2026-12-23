@@ -504,6 +504,11 @@ html[dir="rtl"] .wp-ulike-setup__arrow {
 	height: 1px;
 }
 
+/* WordPress shows disabled fields half visible. */
+.wp-ulike-setup .wp-ulike-setup__pill input:disabled {
+	opacity: 0;
+}
+
 .wp-ulike-setup__pill span {
 	display: inline-flex;
 	align-items: center;
@@ -548,6 +553,18 @@ html[dir="rtl"] .wp-ulike-setup__arrow {
 	font-size: 12px;
 	line-height: 1.5;
 	color: var(--wpu-muted);
+}
+
+.wp-ulike-setup__progress {
+	display: block;
+	width: 100%;
+	height: 6px;
+	margin: 16px 0 0;
+	accent-color: var(--wpu-accent);
+}
+
+.wp-ulike-setup__progress[hidden] {
+	display: none;
 }
 
 .wp-ulike-setup__hint:empty {

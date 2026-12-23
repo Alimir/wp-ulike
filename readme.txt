@@ -244,6 +244,8 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Added: Change the wording of the bell, the Top List and dates yourself under Settings → Translations → Strings. The texts are ready for WPML too.
 * Improved: New sites start with the weekly email summary on. Existing sites keep their choice, and it can be turned off on the Overview.
 * Improved: On sites in another language, the Overview suggests translating texts visitors still read in English.
+* Improved: Choose the AI model from a searchable list in the Overview. It is used for Ask AI, translations and the weekly email.
+* Fixed: With "Automatic", AI features could pick a model your provider no longer offers. A small, quick one is used now.
 * Improved: Settings backup is easier to use: pick Back up or Restore.
 * Security: Likers of private, draft and password-protected content can no longer be requested by visitors.
 * Improved: Erasing a person's data also removes them from saved likers lists.
