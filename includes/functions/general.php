@@ -654,28 +654,22 @@ if( ! function_exists( 'wp_ulike_get_features' ) ){
 
 		$features = array(
 			'statistics' => array(
-				'label'       => __( 'Statistics', 'wp-ulike' ),
-				'description' => __( 'Charts, top content, and engagement reports.', 'wp-ulike' ),
-				'icon'        => 'chart-bar',
-				'url'         => admin_url( 'admin.php?page=wp-ulike-statistics' ),
-				'warning'     => __( 'Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?', 'wp-ulike' ),
+				'label'   => __( 'Statistics', 'wp-ulike' ),
+				'icon'    => 'chart-bar',
+				'warning' => __( 'Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?', 'wp-ulike' ),
 			),
 			'customize'  => array(
-				'label'       => __( 'Customize', 'wp-ulike' ),
-				'description' => __( 'Visual designer for button styles, colors, and templates, plus custom CSS and snippets. While off, designer styling is not applied. Custom CSS and snippets still work and stay editable there.', 'wp-ulike' ),
-				'icon'        => 'admin-appearance',
-				'url'         => admin_url( 'admin.php?page=wp-ulike-customize' ),
+				'label'   => __( 'Customize', 'wp-ulike' ),
+				'icon'    => 'admin-appearance',
 				// Nothing is deleted, but the site's buttons visibly change back
 				// to their default look, so this should not be a surprise.
-				'warning'     => __( 'Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?', 'wp-ulike' ),
+				'warning' => __( 'Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?', 'wp-ulike' ),
 			),
 		);
 
 		$features['notifications'] = array(
-			'label'       => __( 'Notification Bell', 'wp-ulike' ),
-			'description' => __( 'Shows members who liked their posts and comments.', 'wp-ulike' ),
-			'icon'        => 'bell',
-			'url'         => admin_url( 'admin.php?page=wp-ulike-settings&settings-page=notification-bell' ),
+			'label' => __( 'Notification Bell', 'wp-ulike' ),
+			'icon'  => 'bell',
 		);
 
 		$features = apply_filters( 'wp_ulike_features', $features );

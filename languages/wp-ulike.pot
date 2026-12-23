@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T12:28:11+00:00\n"
+"POT-Creation-Date: 2026-12-23T13:00:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: wp-ulike\n"
@@ -59,12 +59,12 @@ msgid "https://technowich.com/?utm_source=wp-plugins&utm_campaign=author-uri&utm
 msgstr ""
 
 #: admin/admin-ajax.php:23
-#: includes/classes/class-wp-ulike-overview.php:896
-#: includes/classes/class-wp-ulike-overview.php:961
-#: includes/classes/class-wp-ulike-overview.php:982
-#: includes/classes/class-wp-ulike-overview.php:1026
-#: includes/classes/class-wp-ulike-overview.php:1085
-#: includes/classes/class-wp-ulike-overview.php:1114
+#: includes/classes/class-wp-ulike-overview.php:895
+#: includes/classes/class-wp-ulike-overview.php:960
+#: includes/classes/class-wp-ulike-overview.php:981
+#: includes/classes/class-wp-ulike-overview.php:1025
+#: includes/classes/class-wp-ulike-overview.php:1081
+#: includes/classes/class-wp-ulike-overview.php:1110
 #: includes/classes/class-wp-ulike-voters-listener.php:41
 #: includes/notifications/class-wp-ulike-notification-admin.php:201
 msgid "Permission denied."
@@ -341,10 +341,10 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:354
 #: admin/classes/class-wp-ulike-admin-panel.php:388
 #: admin/classes/class-wp-ulike-customizer-api.php:189
-#: admin/includes/templates/about.php:163
+#: admin/includes/templates/about.php:159
 #: admin/includes/templates/setup-wizard-dialog.php:74
-#: includes/classes/class-wp-ulike-overview.php:750
-#: includes/classes/class-wp-ulike-overview.php:1285
+#: includes/classes/class-wp-ulike-overview.php:749
+#: includes/classes/class-wp-ulike-overview.php:1281
 #: includes/hooks/privacy.php:19
 #: includes/hooks/third-party.php:364
 msgid "Posts"
@@ -355,10 +355,10 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:355
 #: admin/classes/class-wp-ulike-admin-panel.php:401
 #: admin/classes/class-wp-ulike-customizer-api.php:190
-#: admin/includes/templates/about.php:164
+#: admin/includes/templates/about.php:160
 #: admin/includes/templates/setup-wizard-dialog.php:78
-#: includes/classes/class-wp-ulike-overview.php:756
-#: includes/classes/class-wp-ulike-overview.php:1286
+#: includes/classes/class-wp-ulike-overview.php:755
+#: includes/classes/class-wp-ulike-overview.php:1282
 #: includes/hooks/privacy.php:20
 #: includes/hooks/third-party.php:371
 #: includes/notifications/class-wp-ulike-notification-admin.php:122
@@ -369,8 +369,8 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:74
 #: admin/classes/class-wp-ulike-admin-panel.php:356
 #: admin/classes/class-wp-ulike-customizer-api.php:191
-#: admin/includes/templates/about.php:165
-#: includes/classes/class-wp-ulike-overview.php:762
+#: admin/includes/templates/about.php:161
+#: includes/classes/class-wp-ulike-overview.php:761
 #: includes/hooks/privacy.php:21
 #: includes/hooks/third-party.php:377
 msgid "Activities"
@@ -380,8 +380,8 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:75
 #: admin/classes/class-wp-ulike-admin-panel.php:357
 #: admin/classes/class-wp-ulike-customizer-api.php:192
-#: admin/includes/templates/about.php:166
-#: includes/classes/class-wp-ulike-overview.php:770
+#: admin/includes/templates/about.php:162
+#: includes/classes/class-wp-ulike-overview.php:769
 #: includes/hooks/privacy.php:22
 #: includes/hooks/third-party.php:385
 msgid "Topics"
@@ -451,10 +451,10 @@ msgid "Status Filter"
 msgstr ""
 
 #: admin/admin-ajax.php:362
-#: admin/includes/templates/about.php:582
-#: admin/includes/templates/about.php:1026
-#: admin/includes/templates/about.php:1028
-#: includes/classes/class-wp-ulike-overview.php:327
+#: admin/includes/templates/about.php:578
+#: admin/includes/templates/about.php:1018
+#: admin/includes/templates/about.php:1020
+#: includes/classes/class-wp-ulike-overview.php:326
 #: includes/hooks/privacy.php:98
 msgid "Status"
 msgstr ""
@@ -481,8 +481,8 @@ msgstr ""
 
 #: admin/admin-ajax.php:368
 #: admin/classes/class-wp-ulike-admin-panel.php:436
-#: includes/classes/class-wp-ulike-overview.php:496
-#: includes/classes/class-wp-ulike-overview.php:505
+#: includes/classes/class-wp-ulike-overview.php:495
+#: includes/classes/class-wp-ulike-overview.php:504
 msgid "Content Types"
 msgstr ""
 
@@ -533,8 +533,8 @@ msgid "Custom"
 msgstr ""
 
 #: admin/admin-ajax.php:383
-#: admin/includes/templates/about.php:158
-#: admin/includes/templates/about.php:160
+#: admin/includes/templates/about.php:154
+#: admin/includes/templates/about.php:156
 msgid "Last week"
 msgstr ""
 
@@ -1286,7 +1286,7 @@ msgid "Impressions"
 msgstr ""
 
 #: admin/admin-ajax.php:592
-#: admin/includes/templates/about.php:959
+#: admin/includes/templates/about.php:951
 #: admin/includes/templates/activation-pointer-dialog.php:19
 #: includes/classes/class-wp-ulike-hub.php:324
 msgid "Dismiss"
@@ -1349,8 +1349,8 @@ msgid "Help"
 msgstr ""
 
 #: admin/admin-ajax.php:608
-#: admin/includes/templates/about.php:1019
-#: includes/classes/class-wp-ulike-overview.php:106
+#: admin/includes/templates/about.php:1011
+#: includes/classes/class-wp-ulike-overview.php:105
 msgid "Get Pro"
 msgstr ""
 
@@ -1914,8 +1914,8 @@ msgid "Metrics Dashboard"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:122
-#: admin/includes/templates/about.php:712
-#: includes/functions/general.php:664
+#: admin/includes/templates/about.php:708
+#: includes/functions/general.php:662
 msgid "Customize"
 msgstr ""
 
@@ -1939,8 +1939,8 @@ msgstr ""
 #: admin/classes/class-wp-ulike-settings-api.php:1355
 #: includes/classes/class-wp-ulike-customizer.php:693
 #: includes/classes/class-wp-ulike-customizer.php:759
-#: includes/classes/class-wp-ulike-overview.php:514
-#: includes/classes/class-wp-ulike-overview.php:523
+#: includes/classes/class-wp-ulike-overview.php:513
+#: includes/classes/class-wp-ulike-overview.php:522
 msgid "General"
 msgstr ""
 
@@ -2029,7 +2029,7 @@ msgid "Stop saving user IP addresses in your database."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:146
-#: includes/classes/class-wp-ulike-overview.php:511
+#: includes/classes/class-wp-ulike-overview.php:510
 msgid "Site Uses Caching"
 msgstr ""
 
@@ -2088,7 +2088,7 @@ msgid "WooCommerce Pages"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:172
-#: includes/classes/class-wp-ulike-overview.php:520
+#: includes/classes/class-wp-ulike-overview.php:519
 msgid "Hide Plugin Admin Notices"
 msgstr ""
 
@@ -2114,7 +2114,7 @@ msgid "Shows short messages from the WP ULike team in the Hub, such as new featu
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:193
-#: admin/includes/templates/about.php:666
+#: admin/includes/templates/about.php:662
 msgid "Weekly Email Summary"
 msgstr ""
 
@@ -2552,7 +2552,7 @@ msgid "Where it shows"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:755
-#: includes/classes/class-wp-ulike-overview.php:502
+#: includes/classes/class-wp-ulike-overview.php:501
 msgid "Automatic Display"
 msgstr ""
 
@@ -2810,7 +2810,7 @@ msgstr ""
 #. translators: %s: feature name.
 #: admin/classes/class-wp-ulike-admin-panel.php:1267
 #: admin/classes/class-wp-ulike-admin-panel.php:1277
-#: includes/classes/class-wp-ulike-overview.php:169
+#: includes/classes/class-wp-ulike-overview.php:168
 msgid "User Profiles"
 msgstr ""
 
@@ -3159,7 +3159,8 @@ msgstr ""
 
 #. translators: Loading state text when saved successfully
 #: admin/classes/class-wp-ulike-settings-api.php:1170
-#: admin/includes/templates/about.php:806
+#: admin/includes/templates/about.php:802
+#: admin/includes/templates/about.php:851
 msgid "Saved"
 msgstr ""
 
@@ -3723,29 +3724,25 @@ msgstr ""
 msgid "Weekly summary settings saved."
 msgstr ""
 
-#: admin/includes/templates/about.php:91
-msgid "Features updated. Your settings were kept, so switching a feature back on restores it exactly as it was."
-msgstr ""
-
-#: admin/includes/templates/about.php:122
+#: admin/includes/templates/about.php:118
 msgid "Database tables need repair"
 msgstr ""
 
 #. translators: %s: comma-separated table labels
-#: admin/includes/templates/about.php:124
+#: admin/includes/templates/about.php:120
 msgid "Missing tables: %s."
 msgstr ""
 
-#: admin/includes/templates/about.php:126
+#: admin/includes/templates/about.php:122
 msgid "One or more WP ULike tables are missing."
 msgstr ""
 
-#: admin/includes/templates/about.php:130
+#: admin/includes/templates/about.php:126
 msgid "Repair database tables"
 msgstr ""
 
-#: admin/includes/templates/about.php:180
-#: admin/includes/templates/about.php:268
+#: admin/includes/templates/about.php:176
+#: admin/includes/templates/about.php:264
 #: includes/classes/class-wp-ulike-weekly-summary.php:631
 #: includes/classes/class-wp-ulike-weekly-summary.php:632
 msgid "like"
@@ -3753,232 +3750,231 @@ msgid_plural "likes"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:183
+#: admin/includes/templates/about.php:179
 msgid "vs the week before"
 msgstr ""
 
-#: admin/includes/templates/about.php:187
+#: admin/includes/templates/about.php:183
 msgid "Likes by kind of content"
 msgstr ""
 
 #. translators: %s: day name.
-#: admin/includes/templates/about.php:196
+#: admin/includes/templates/about.php:192
 msgid "Likes per day · busiest %s"
 msgstr ""
 
 #. translators: %s: day name.
-#: admin/includes/templates/about.php:196
+#: admin/includes/templates/about.php:192
 msgid "Likes per day"
 msgstr ""
 
 #. translators: %s: busiest day name and its likes.
-#: admin/includes/templates/about.php:197
+#: admin/includes/templates/about.php:193
 msgid "Likes per day last week. Busiest: %s"
 msgstr ""
 
 #. translators: %s: number of likes.
-#: admin/includes/templates/about.php:212
+#: admin/includes/templates/about.php:208
 msgid "%s like ahead of last week"
 msgid_plural "%s likes ahead of last week"
 msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %s: number of likes.
-#: admin/includes/templates/about.php:214
+#: admin/includes/templates/about.php:210
 msgid "%s like behind last week"
 msgid_plural "%s likes behind last week"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:216
+#: admin/includes/templates/about.php:212
 msgid "level with last week"
 msgstr ""
 
-#: admin/includes/templates/about.php:219
+#: admin/includes/templates/about.php:215
 msgid "Compared with the same days of last week, because this week is not over yet."
 msgstr ""
 
-#: admin/includes/templates/about.php:220
+#: admin/includes/templates/about.php:216
 msgid "This week so far"
 msgstr ""
 
 #. translators: 1: number of likes, 2: first day, 3: last day.
-#: admin/includes/templates/about.php:221
+#: admin/includes/templates/about.php:217
 msgid "%1$s like (%2$s – %3$s)"
 msgid_plural "%1$s likes (%2$s – %3$s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:276
+#: admin/includes/templates/about.php:272
 msgid "Try this"
 msgstr ""
 
-#: admin/includes/templates/about.php:281
-#: admin/includes/templates/about.php:288
-#: admin/includes/templates/about.php:319
+#: admin/includes/templates/about.php:277
+#: admin/includes/templates/about.php:284
+#: admin/includes/templates/about.php:315
 msgid "Ask AI"
 msgstr ""
 
-#: admin/includes/templates/about.php:282
+#: admin/includes/templates/about.php:278
 msgid "AI answers and the AI-written weekly email arrive with WordPress 7.0 and newer, using the provider you connect there."
 msgstr ""
 
-#: admin/includes/templates/about.php:296
+#: admin/includes/templates/about.php:292
 msgid "Your question"
 msgstr ""
 
-#: admin/includes/templates/about.php:297
+#: admin/includes/templates/about.php:293
 msgid "Or ask your own question…"
 msgstr ""
 
-#: admin/includes/templates/about.php:298
+#: admin/includes/templates/about.php:294
 msgid "Ask"
 msgstr ""
 
-#: admin/includes/templates/about.php:300
+#: admin/includes/templates/about.php:296
 msgid "Saved in this browser"
 msgstr ""
 
-#: admin/includes/templates/about.php:300
+#: admin/includes/templates/about.php:296
 msgid "Clear conversation"
 msgstr ""
 
-#: admin/includes/templates/about.php:302
-#: admin/includes/templates/about.php:303
+#: admin/includes/templates/about.php:298
+#: admin/includes/templates/about.php:299
 msgid "Try another model"
 msgstr ""
 
-#: admin/includes/templates/about.php:304
+#: admin/includes/templates/about.php:300
 msgid "Save and retry"
 msgstr ""
 
-#: admin/includes/templates/about.php:306
+#: admin/includes/templates/about.php:302
 msgid "Powered by the AI provider you connected in WordPress. Only totals, public post titles and your setup choices are shared."
 msgstr ""
 
 #. translators: %s: AI model name.
-#: admin/includes/templates/about.php:311
+#: admin/includes/templates/about.php:307
 msgid "Model: %s"
 msgstr ""
 
-#: admin/includes/templates/about.php:313
+#: admin/includes/templates/about.php:309
 msgid "Change"
 msgstr ""
 
-#: admin/includes/templates/about.php:314
+#: admin/includes/templates/about.php:310
 msgid "Use automatic"
 msgstr ""
 
-#: admin/includes/templates/about.php:320
+#: admin/includes/templates/about.php:316
 msgid "Get a quick, practical answer about your likes and setup, written by the AI provider you connect in WordPress. Only totals, public post titles and your setup choices are shared."
 msgstr ""
 
-#: admin/includes/templates/about.php:321
-#: admin/includes/templates/about.php:686
+#: admin/includes/templates/about.php:317
+#: admin/includes/templates/about.php:682
 #: admin/includes/templates/texts-dialog.php:68
 msgid "Connect an AI provider"
 msgstr ""
 
-#: admin/includes/templates/about.php:366
+#: admin/includes/templates/about.php:362
 msgid "Reading your numbers…"
 msgstr ""
 
-#: admin/includes/templates/about.php:366
+#: admin/includes/templates/about.php:362
 msgid "Asking your AI provider…"
 msgstr ""
 
-#: admin/includes/templates/about.php:366
+#: admin/includes/templates/about.php:362
 msgid "Writing your answer…"
 msgstr ""
 
-#: admin/includes/templates/about.php:413
+#: admin/includes/templates/about.php:409
 msgid "Other…"
 msgstr ""
 
-#: admin/includes/templates/about.php:502
+#: admin/includes/templates/about.php:498
 msgid "Something went wrong. Please try again."
 msgstr ""
 
-#: admin/includes/templates/about.php:640
-#: admin/includes/templates/about.php:642
+#: admin/includes/templates/about.php:636
+#: admin/includes/templates/about.php:638
 msgid "Quick actions"
 msgstr ""
 
-#: admin/includes/templates/about.php:652
-#: admin/includes/templates/about.php:728
+#: admin/includes/templates/about.php:648
+#: admin/includes/templates/about.php:724
 msgid "Suggested"
 msgstr ""
 
-#: admin/includes/templates/about.php:667
+#: admin/includes/templates/about.php:663
 msgid "One short email every Monday with last week's likes and your top posts."
 msgstr ""
 
-#: admin/includes/templates/about.php:681
+#: admin/includes/templates/about.php:677
 msgid "Write it with AI"
 msgstr ""
 
-#: admin/includes/templates/about.php:684
+#: admin/includes/templates/about.php:680
 msgid "Your connected AI provider writes the opening line. Only totals and public titles are sent."
 msgstr ""
 
-#: admin/includes/templates/about.php:700
+#: admin/includes/templates/about.php:696
 msgid "Setup wizard"
 msgstr ""
 
-#: admin/includes/templates/about.php:701
+#: admin/includes/templates/about.php:697
 msgid "Where buttons show, their style, and who can like."
 msgstr ""
 
-#: admin/includes/templates/about.php:703
+#: admin/includes/templates/about.php:699
 msgid "Run again"
 msgstr ""
 
-#: admin/includes/templates/about.php:709
+#: admin/includes/templates/about.php:705
 msgid "Button style"
 msgstr ""
 
-#: admin/includes/templates/about.php:710
+#: admin/includes/templates/about.php:706
 msgid "Pick colors and a template, and see it live."
 msgstr ""
 
-#: admin/includes/templates/about.php:718
+#: admin/includes/templates/about.php:714
 #: admin/includes/templates/backup-dialog.php:21
 msgid "Settings backup"
 msgstr ""
 
-#: admin/includes/templates/about.php:719
+#: admin/includes/templates/about.php:715
 msgid "Export your settings, or restore them from a file."
 msgstr ""
 
-#: admin/includes/templates/about.php:721
+#: admin/includes/templates/about.php:717
 #: admin/includes/templates/backup-dialog.php:29
 msgid "Back up"
 msgstr ""
 
-#: admin/includes/templates/about.php:726
+#: admin/includes/templates/about.php:722
 #: includes/classes/class-wp-ulike-texts.php:367
 msgid "Translate texts"
 msgstr ""
 
-#: admin/includes/templates/about.php:731
+#: admin/includes/templates/about.php:727
 msgid "Everything visitors read, in your language or your own words."
 msgstr ""
 
-#: admin/includes/templates/about.php:733
+#: admin/includes/templates/about.php:729
 msgid "Translate"
 msgstr ""
 
-#: admin/includes/templates/about.php:747
-#: admin/includes/templates/about.php:876
+#: admin/includes/templates/about.php:743
 msgid "Open"
 msgstr ""
 
 #. translators: %s: feature name
-#: admin/includes/templates/about.php:777
+#: admin/includes/templates/about.php:773
 msgid "%s is included in your license but switched off."
 msgstr ""
 
-#: admin/includes/templates/about.php:779
+#: admin/includes/templates/about.php:775
 #: admin/includes/templates/feature-pointer-dialog.php:25
 #: admin/includes/templates/notification-bell-card.php:41
 #: includes/classes/class-wp-ulike-hub-insights.php:423
@@ -3986,90 +3982,86 @@ msgstr ""
 msgid "Turn on"
 msgstr ""
 
-#: admin/includes/templates/about.php:801
+#: admin/includes/templates/about.php:797
 #: admin/includes/templates/texts-dialog.php:86
 #: includes/classes/class-wp-ulike-setup-wizard.php:215
 msgid "Saving…"
 msgstr ""
 
-#: admin/includes/templates/about.php:812
+#: admin/includes/templates/about.php:808
 #: includes/classes/class-wp-ulike-setup-wizard.php:216
 msgid "Could not save. Please try again."
 msgstr ""
 
-#: admin/includes/templates/about.php:853
+#: admin/includes/templates/about.php:849
 msgid "Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:856
-msgid "Switch off what you do not use — its settings and menu items disappear from WP ULike. Nothing is deleted, so switching a feature back on restores it exactly as you had it."
-msgstr ""
-
-#: admin/includes/templates/about.php:897
+#: admin/includes/templates/about.php:889
 msgid "Save Features"
 msgstr ""
 
-#: admin/includes/templates/about.php:955
-#: admin/includes/templates/about.php:956
+#: admin/includes/templates/about.php:947
+#: admin/includes/templates/about.php:948
 #: includes/classes/class-wp-ulike-hub.php:326
 msgid "From the WP ULike team"
 msgstr ""
 
-#: admin/includes/templates/about.php:996
+#: admin/includes/templates/about.php:988
 #: includes/classes/class-wp-ulike-overview.php:103
-#: includes/classes/class-wp-ulike-overview.php:1273
+#: includes/classes/class-wp-ulike-overview.php:1269
 msgid "WP ULike Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:999
+#: admin/includes/templates/about.php:991
 msgid "Hide for a few days"
 msgstr ""
 
-#: admin/includes/templates/about.php:1021
+#: admin/includes/templates/about.php:1013
 msgid "Compare free and Pro"
 msgstr ""
 
-#: admin/includes/templates/about.php:1029
+#: admin/includes/templates/about.php:1021
 #: includes/classes/class-wp-ulike-health.php:499
-#: includes/classes/class-wp-ulike-overview.php:289
+#: includes/classes/class-wp-ulike-overview.php:288
 msgid "Needs attention"
 msgstr ""
 
-#: admin/includes/templates/about.php:1029
+#: admin/includes/templates/about.php:1021
 msgid "All good"
 msgstr ""
 
-#: admin/includes/templates/about.php:1046
+#: admin/includes/templates/about.php:1038
 msgid "Pro version"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1081
+#: admin/includes/templates/about.php:1073
 msgid "Show %s more"
 msgstr ""
 
 #. translators: %s: number of hidden rows
-#: admin/includes/templates/about.php:1081
+#: admin/includes/templates/about.php:1073
 msgid "Show less"
 msgstr ""
 
 #. translators: %s: number of tips
-#: admin/includes/templates/about.php:1096
+#: admin/includes/templates/about.php:1088
 msgid "Troubleshooting tip (%s)"
 msgid_plural "Troubleshooting tips (%s)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/includes/templates/about.php:1130
+#: admin/includes/templates/about.php:1122
 msgid "View on site"
 msgstr ""
 
-#: admin/includes/templates/about.php:1136
+#: admin/includes/templates/about.php:1128
 msgid "Refresh statistics cache"
 msgstr ""
 
-#: admin/includes/templates/about.php:1141
-#: admin/includes/templates/about.php:1142
+#: admin/includes/templates/about.php:1133
+#: admin/includes/templates/about.php:1134
 msgid "Help & resources"
 msgstr ""
 
@@ -4109,7 +4101,7 @@ msgid "Got it"
 msgstr ""
 
 #: admin/includes/templates/backup-dialog.php:15
-#: includes/classes/class-wp-ulike-overview.php:472
+#: includes/classes/class-wp-ulike-overview.php:471
 msgid "Import will replace your current WP ULike settings and customizer values. Continue?"
 msgstr ""
 
@@ -4191,7 +4183,7 @@ msgstr ""
 #: admin/includes/templates/deactivation-feedback-dialog.php:81
 #: includes/classes/class-wp-ulike-health.php:171
 #: includes/classes/class-wp-ulike-health.php:252
-#: includes/classes/class-wp-ulike-overview.php:531
+#: includes/classes/class-wp-ulike-overview.php:530
 msgid "Open Overview"
 msgstr ""
 
@@ -4199,7 +4191,7 @@ msgstr ""
 #: admin/includes/templates/notification-bell-card.php:48
 #: admin/includes/templates/notification-bell-card.php:56
 #: includes/classes/class-wp-ulike-texts.php:80
-#: includes/functions/general.php:675
+#: includes/functions/general.php:671
 #: includes/notifications/class-wp-ulike-notification-admin.php:108
 #: includes/notifications/class-wp-ulike-notification-admin.php:300
 #: includes/notifications/class-wp-ulike-notification-bell.php:331
@@ -4455,7 +4447,7 @@ msgid "Undo a mis-click. Then the vote stays."
 msgstr ""
 
 #: admin/includes/templates/setup-wizard-dialog.php:192
-#: includes/functions/general.php:1770
+#: includes/functions/general.php:1764
 msgid "Unlike once, then lock"
 msgstr ""
 
@@ -5098,7 +5090,7 @@ msgstr ""
 
 #. translators: %s: comma-separated table labels
 #: includes/classes/class-wp-ulike-health.php:140
-#: includes/classes/class-wp-ulike-overview.php:294
+#: includes/classes/class-wp-ulike-overview.php:293
 msgid "Missing: %s"
 msgstr ""
 
@@ -5195,7 +5187,7 @@ msgid "Review cleanup"
 msgstr ""
 
 #: includes/classes/class-wp-ulike-health.php:507
-#: includes/classes/class-wp-ulike-overview.php:289
+#: includes/classes/class-wp-ulike-overview.php:288
 msgid "Ready"
 msgstr ""
 
@@ -5331,7 +5323,7 @@ msgid "You’ve collected %s likes with WP ULike. If it’s been good to you, a 
 msgstr ""
 
 #: includes/classes/class-wp-ulike-hub-insights.php:829
-#: includes/classes/class-wp-ulike-overview.php:413
+#: includes/classes/class-wp-ulike-overview.php:412
 msgid "Leave a review"
 msgstr ""
 
@@ -5621,369 +5613,365 @@ msgstr ""
 msgid "Need more than basic likes? Pro adds voter names, geography, placement presets, and schema stars in search."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:105
-msgid "One license unlocks deeper analytics, automation, and SEO tools across your site."
-msgstr ""
-
-#: includes/classes/class-wp-ulike-overview.php:110
-#: includes/classes/class-wp-ulike-overview.php:153
-#: includes/classes/class-wp-ulike-overview.php:178
+#: includes/classes/class-wp-ulike-overview.php:109
+#: includes/classes/class-wp-ulike-overview.php:152
+#: includes/classes/class-wp-ulike-overview.php:177
 msgid "Deeper statistics"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:111
+#: includes/classes/class-wp-ulike-overview.php:110
 msgid "See who liked each post, top countries, engagement rates, store reports, and CSV export."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:116
-#: includes/classes/class-wp-ulike-overview.php:161
-#: includes/classes/class-wp-ulike-overview.php:193
+#: includes/classes/class-wp-ulike-overview.php:115
+#: includes/classes/class-wp-ulike-overview.php:160
+#: includes/classes/class-wp-ulike-overview.php:192
 msgid "Display Automation"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:117
+#: includes/classes/class-wp-ulike-overview.php:116
 msgid "Quick Start presets and per-rule placement for posts, products, and custom hooks."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:121
-#: includes/classes/class-wp-ulike-overview.php:186
+#: includes/classes/class-wp-ulike-overview.php:120
+#: includes/classes/class-wp-ulike-overview.php:185
 msgid "Schema star ratings"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:122
+#: includes/classes/class-wp-ulike-overview.php:121
 msgid "Turn vote counts into star ratings in Google with Schema.org and FAQ markup."
 msgstr ""
 
 #. translators: 1: post title, 2: number of likes.
-#: includes/classes/class-wp-ulike-overview.php:151
+#: includes/classes/class-wp-ulike-overview.php:150
 msgid "\"%1$s\" got %2$s like last week. Who liked it?"
 msgid_plural "\"%1$s\" got %2$s likes last week. Who liked it?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: includes/classes/class-wp-ulike-overview.php:154
+#: includes/classes/class-wp-ulike-overview.php:153
 msgid "See who liked each post and from which countries, with engagement rates and CSV export."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:159
+#: includes/classes/class-wp-ulike-overview.php:158
 msgid "Show likes on every product, automatically"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:162
+#: includes/classes/class-wp-ulike-overview.php:161
 msgid "Place the button on products, shop pages and any theme hook with ready-made presets. No code, no shortcodes."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:167
+#: includes/classes/class-wp-ulike-overview.php:166
 msgid "Give your members a profile full of what they love"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:170
+#: includes/classes/class-wp-ulike-overview.php:169
 msgid "Public profile pages with each member's likes, plus login, signup and social sign-in."
 msgstr ""
 
 #. translators: %s: number of likes.
-#: includes/classes/class-wp-ulike-overview.php:176
+#: includes/classes/class-wp-ulike-overview.php:175
 msgid "You have %s likes. See who is behind them."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:179
+#: includes/classes/class-wp-ulike-overview.php:178
 msgid "Who liked each post, top countries and engagement rates, plus CSV export."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:184
+#: includes/classes/class-wp-ulike-overview.php:183
 msgid "Turn your likes into stars in Google"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:187
+#: includes/classes/class-wp-ulike-overview.php:186
 msgid "Rating stars in search results make your posts stand out and earn more clicks."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:191
+#: includes/classes/class-wp-ulike-overview.php:190
 msgid "Put the like button exactly where it works"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:194
+#: includes/classes/class-wp-ulike-overview.php:193
 msgid "Start from a preset, then place buttons on posts, pages and custom spots with simple rules."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:269
+#: includes/classes/class-wp-ulike-overview.php:268
 msgid "Votes today"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:275
+#: includes/classes/class-wp-ulike-overview.php:274
 msgid "New since last visit"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:281
+#: includes/classes/class-wp-ulike-overview.php:280
 msgid "Total votes"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:284
+#: includes/classes/class-wp-ulike-overview.php:283
 msgid "Snapshot only—open Statistics for charts."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:288
+#: includes/classes/class-wp-ulike-overview.php:287
 msgid "Database"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:310
+#: includes/classes/class-wp-ulike-overview.php:309
 msgid "Storage used"
 msgstr ""
 
 #. translators: %s: total number of stored votes
-#: includes/classes/class-wp-ulike-overview.php:315
+#: includes/classes/class-wp-ulike-overview.php:314
 msgid "Across %s stored votes, including indexes."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:338
+#: includes/classes/class-wp-ulike-overview.php:337
 msgid "Caching"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:339
+#: includes/classes/class-wp-ulike-overview.php:338
 msgid "Compatibility mode on"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:349
+#: includes/classes/class-wp-ulike-overview.php:348
 msgid "Like storage"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:365
+#: includes/classes/class-wp-ulike-overview.php:364
 msgid "Quick check"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:366
+#: includes/classes/class-wp-ulike-overview.php:365
 msgid "Test on a single post, not the homepage"
 msgstr ""
 
 #. translators: 1: template name, 2: button position
-#: includes/classes/class-wp-ulike-overview.php:371
+#: includes/classes/class-wp-ulike-overview.php:370
 msgid "Template: %1$s · Position: %2$s"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:381
-#: includes/classes/class-wp-ulike-overview.php:1323
+#: includes/classes/class-wp-ulike-overview.php:380
+#: includes/classes/class-wp-ulike-overview.php:1319
 #: includes/plugin.php:235
 msgid "Documentation"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:382
+#: includes/classes/class-wp-ulike-overview.php:381
 msgid "Setup, shortcodes, and developer hooks."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:387
+#: includes/classes/class-wp-ulike-overview.php:386
 msgid "Free vs Pro breakdown"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:388
+#: includes/classes/class-wp-ulike-overview.php:387
 msgid "Compare free and Pro features before you upgrade."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:400
+#: includes/classes/class-wp-ulike-overview.php:399
 msgid "Support"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:401
+#: includes/classes/class-wp-ulike-overview.php:400
 msgid "Get help from the WP ULike team."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:414
+#: includes/classes/class-wp-ulike-overview.php:413
 msgid "Share feedback on WordPress.org."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:468
+#: includes/classes/class-wp-ulike-overview.php:467
 msgid "Download your settings and customizer values as JSON."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:489
+#: includes/classes/class-wp-ulike-overview.php:488
 msgid "No votes yet? Open a published post (not the homepage) and click the like button once to confirm everything works."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:491
+#: includes/classes/class-wp-ulike-overview.php:490
 msgid "View sample post"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:494
+#: includes/classes/class-wp-ulike-overview.php:493
 msgid "Likes usually show on single posts, not on the homepage or archives. Test on a post or change display in Settings."
 msgstr ""
 
 #. translators: %s: Automatic Display setting label
-#: includes/classes/class-wp-ulike-overview.php:501
+#: includes/classes/class-wp-ulike-overview.php:500
 msgid "No button on the page? Add [wp_ulike] or the ULike block, or enable “%s” under Settings → Posts."
 msgstr ""
 
 #. translators: %s: Site Uses Caching setting label
-#: includes/classes/class-wp-ulike-overview.php:510
+#: includes/classes/class-wp-ulike-overview.php:509
 msgid "Stale vote counts with a cache plugin? Enable “%s” in Settings → General, then purge cache."
 msgstr ""
 
 #. translators: %s: Hide Plugin Admin Notices setting label
-#: includes/classes/class-wp-ulike-overview.php:519
+#: includes/classes/class-wp-ulike-overview.php:518
 msgid "Too many admin notices? Turn on “%s” in Settings → General."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:529
+#: includes/classes/class-wp-ulike-overview.php:528
 msgid "Database tables may be incomplete. Use “Repair database tables” on Overview, or deactivate and reactivate WP ULike once."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:752
+#: includes/classes/class-wp-ulike-overview.php:751
 msgid "Off / manual"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:758
-#: includes/classes/class-wp-ulike-overview.php:767
-#: includes/classes/class-wp-ulike-overview.php:773
+#: includes/classes/class-wp-ulike-overview.php:757
+#: includes/classes/class-wp-ulike-overview.php:766
+#: includes/classes/class-wp-ulike-overview.php:772
 msgid "Off"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:793
+#: includes/classes/class-wp-ulike-overview.php:792
 msgid "Auto-display on"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:825
+#: includes/classes/class-wp-ulike-overview.php:824
 msgid "Daily guest cleanup is on"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:826
+#: includes/classes/class-wp-ulike-overview.php:825
 msgid "Unused guest lookup rows are cleared once a day. Votes and totals stay as they are."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:829
+#: includes/classes/class-wp-ulike-overview.php:828
 msgid "Stop daily cleanup"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:846
+#: includes/classes/class-wp-ulike-overview.php:845
 msgid "Daily guest cleanup is off"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:847
+#: includes/classes/class-wp-ulike-overview.php:846
 msgid "Unused guest lookup rows stay until you turn this on again. Votes and totals stay as they are."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:848
+#: includes/classes/class-wp-ulike-overview.php:847
 msgid "Turn daily cleanup on"
 msgstr ""
 
 #. translators: %s: row count the estimate stopped at
-#: includes/classes/class-wp-ulike-overview.php:865
+#: includes/classes/class-wp-ulike-overview.php:864
 msgid "more than %s"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:875
+#: includes/classes/class-wp-ulike-overview.php:874
 msgid "Reclaim space from old guest records"
 msgstr ""
 
 #. translators: 1: row count, 2: number of days
-#: includes/classes/class-wp-ulike-overview.php:878
+#: includes/classes/class-wp-ulike-overview.php:877
 msgid "The likes lookup table has grown to about %1$s rows. Guest records unused for %2$s days can be removed. Votes, counts, and reports stay as they are."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:882
+#: includes/classes/class-wp-ulike-overview.php:881
 msgid "Clean up now"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:883
+#: includes/classes/class-wp-ulike-overview.php:882
 msgid "Clean up now and keep it tidy daily"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:884
+#: includes/classes/class-wp-ulike-overview.php:883
 msgid "No thanks, keep everything"
 msgstr ""
 
 #. translators: 1: vote count, 2: statistics admin URL
-#: includes/classes/class-wp-ulike-overview.php:1205
+#: includes/classes/class-wp-ulike-overview.php:1201
 msgid "You have <strong>%1$s</strong> new votes since your last visit to Statistics. <a href=\"%2$s\">Open Statistics</a> for charts and filters."
 msgstr ""
 
 #. translators: 1: votes today, 2: statistics admin URL
-#: includes/classes/class-wp-ulike-overview.php:1216
+#: includes/classes/class-wp-ulike-overview.php:1212
 msgid "<strong>%1$s</strong> votes today on your site. Numbers below are a quick snapshot—<a href=\"%2$s\">Statistics</a> has the full breakdown."
 msgstr ""
 
 #. translators: %s: total vote count
-#: includes/classes/class-wp-ulike-overview.php:1226
+#: includes/classes/class-wp-ulike-overview.php:1222
 msgid "Buttons are active on posts and you have %s total votes stored. Use Statistics when you need date ranges and detailed reports."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1232
+#: includes/classes/class-wp-ulike-overview.php:1228
 msgid "Like buttons are not on posts automatically yet. Turn on auto-display in Settings, or add the ULike block / shortcode where you want votes."
 msgstr ""
 
 #. translators: 1: sample post URL, 2: Content Types settings URL
-#: includes/classes/class-wp-ulike-overview.php:1243
+#: includes/classes/class-wp-ulike-overview.php:1239
 msgid "No votes recorded yet. Test the button on a <a href=\"%1$s\" target=\"_blank\" rel=\"noopener noreferrer\">single post</a> (not the homepage). Adjust display under <a href=\"%2$s\">Settings → Content Types → Posts</a>."
 msgstr ""
 
 #. translators: %s: Content Types settings URL
-#: includes/classes/class-wp-ulike-overview.php:1253
+#: includes/classes/class-wp-ulike-overview.php:1249
 msgid "No votes recorded yet. Buttons show on single posts by default, not on the homepage. Check display under <a href=\"%s\">Settings → Content Types → Posts</a>."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1259
+#: includes/classes/class-wp-ulike-overview.php:1255
 msgid "Your setup looks ready. Configure buttons below or open Statistics when you start receiving votes."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1271
+#: includes/classes/class-wp-ulike-overview.php:1267
 msgid "Engagement snapshot"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1272
+#: includes/classes/class-wp-ulike-overview.php:1268
 msgid "Site setup"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1316
+#: includes/classes/class-wp-ulike-overview.php:1312
 msgid "Caching helper"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1317
+#: includes/classes/class-wp-ulike-overview.php:1313
 msgid "On (Settings → General)"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1324
+#: includes/classes/class-wp-ulike-overview.php:1320
 msgid "Setup & hooks"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1368
+#: includes/classes/class-wp-ulike-overview.php:1364
 msgid "Manual (shortcode or block)"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1371
+#: includes/classes/class-wp-ulike-overview.php:1367
 msgid "Auto on posts"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1374
+#: includes/classes/class-wp-ulike-overview.php:1370
 msgid "homepage hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1375
+#: includes/classes/class-wp-ulike-overview.php:1371
 msgid "singular views filtered"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1376
+#: includes/classes/class-wp-ulike-overview.php:1372
 msgid "archives hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1377
+#: includes/classes/class-wp-ulike-overview.php:1373
 msgid "categories hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1378
+#: includes/classes/class-wp-ulike-overview.php:1374
 msgid "search hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1379
+#: includes/classes/class-wp-ulike-overview.php:1375
 msgid "tags hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1380
+#: includes/classes/class-wp-ulike-overview.php:1376
 msgid "author pages hidden"
 msgstr ""
 
 #. translators: %s: comma-separated post type slugs
-#: includes/classes/class-wp-ulike-overview.php:1393
+#: includes/classes/class-wp-ulike-overview.php:1389
 msgid "exceptions: %s"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-overview.php:1621
+#: includes/classes/class-wp-ulike-overview.php:1617
 msgid "Invalid settings file. Expected a JSON export from Help → Settings backup."
 msgstr ""
 
@@ -6066,68 +6054,64 @@ msgstr ""
 msgid "Open a matching page and try a like."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:226
-msgid "%s style"
-msgstr ""
-
 #. translators: 1: places, 2: who can like, 3: likers visibility, 4: next step.
-#: includes/classes/class-wp-ulike-setup-wizard.php:227
+#: includes/classes/class-wp-ulike-setup-wizard.php:226
 msgid "Likes on %1$s. %2$s. %3$s. %4$s."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:229
+#: includes/classes/class-wp-ulike-setup-wizard.php:228
 msgid "posts"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:230
+#: includes/classes/class-wp-ulike-setup-wizard.php:229
 msgid "comments"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:231
+#: includes/classes/class-wp-ulike-setup-wizard.php:230
 msgid "the homepage"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:232
+#: includes/classes/class-wp-ulike-setup-wizard.php:231
 msgid "archives and categories"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:233
+#: includes/classes/class-wp-ulike-setup-wizard.php:232
 msgid "pages"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:234
+#: includes/classes/class-wp-ulike-setup-wizard.php:233
 msgid "products"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:235
+#: includes/classes/class-wp-ulike-setup-wizard.php:234
 msgid "activity"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:236
+#: includes/classes/class-wp-ulike-setup-wizard.php:235
 msgid "forums"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:239
+#: includes/classes/class-wp-ulike-setup-wizard.php:238
 msgid "unlike once, then lock"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:240
+#: includes/classes/class-wp-ulike-setup-wizard.php:239
 msgid "unlike anytime"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:241
+#: includes/classes/class-wp-ulike-setup-wizard.php:240
 msgid "first like stays"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:417
+#: includes/classes/class-wp-ulike-setup-wizard.php:416
 msgid "We pre-selected options for your WooCommerce shop."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:418
+#: includes/classes/class-wp-ulike-setup-wizard.php:417
 msgid "We pre-selected options for your community site."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setup-wizard.php:419
+#: includes/classes/class-wp-ulike-setup-wizard.php:418
 msgid "We pre-selected options for a news site."
 msgstr ""
 
@@ -6325,68 +6309,56 @@ msgstr ""
 msgid "Table info is empty."
 msgstr ""
 
-#: includes/functions/general.php:658
-msgid "Charts, top content, and engagement reports."
-msgstr ""
-
-#: includes/functions/general.php:661
+#: includes/functions/general.php:659
 msgid "Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:665
-msgid "Visual designer for button styles, colors, and templates, plus custom CSS and snippets. While off, designer styling is not applied. Custom CSS and snippets still work and stay editable there."
-msgstr ""
-
-#: includes/functions/general.php:670
+#: includes/functions/general.php:666
 msgid "Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:676
-msgid "Shows members who liked their posts and comments."
-msgstr ""
-
-#: includes/functions/general.php:1001
+#: includes/functions/general.php:995
 msgid "Author page"
 msgstr ""
 
 #. translators: 1: list of template variables, 2: automatic profile variable, 3: author page variable.
-#: includes/functions/general.php:1062
+#: includes/functions/general.php:1056
 msgid "Allowed Variables: %1$s. %2$s links to the profile from your profile plugin, or to the WordPress author page when you have none. %3$s always links to the author page. People with no published posts get no author page link."
 msgstr ""
 
-#: includes/functions/general.php:1753
+#: includes/functions/general.php:1747
 msgid "Unlimited votes"
 msgstr ""
 
-#: includes/functions/general.php:1754
+#: includes/functions/general.php:1748
 msgid "One vote per browser (cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1755
+#: includes/functions/general.php:1749
 msgid "One vote per person (user/IP)"
 msgstr ""
 
-#: includes/functions/general.php:1756
+#: includes/functions/general.php:1750
 msgid "Strict (user/IP + cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1769
+#: includes/functions/general.php:1763
 msgid "Allow unlike"
 msgstr ""
 
-#: includes/functions/general.php:1771
+#: includes/functions/general.php:1765
 msgid "Lock the vote"
 msgstr ""
 
-#: includes/functions/general.php:1798
+#: includes/functions/general.php:1792
 msgid "Top of Content"
 msgstr ""
 
-#: includes/functions/general.php:1799
+#: includes/functions/general.php:1793
 msgid "Bottom of Content"
 msgstr ""
 
-#: includes/functions/general.php:1800
+#: includes/functions/general.php:1794
 msgid "Top and Bottom"
 msgstr ""
 

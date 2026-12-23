@@ -87,10 +87,6 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Weekly summary settings saved.', 'wp-ulike' ); ?></p></div>
 	<?php endif; ?>
 
-	<?php if ( 'saved' === $features_flash ) : ?>
-		<div class="notice wp-ulike-about-flash notice-success is-dismissible"><p><?php esc_html_e( 'Features updated. Your settings were kept, so switching a feature back on restores it exactly as it was.', 'wp-ulike' ); ?></p></div>
-	<?php endif; ?>
-
 	<div class="wp-ulike-about__layout">
 
 		<div class="wp-ulike-about__main">
@@ -848,12 +844,14 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			<!-- Features -->
 			<?php $features = isset( $data['features'] ) && is_array( $data['features'] ) ? $data['features'] : array(); ?>
 			<?php if ( ! empty( $features ) ) : ?>
-				<details class="wp-ulike-about-card wp-ulike-features wp-ulike-ov-fold" open>
+				<details class="wp-ulike-about-card wp-ulike-features wp-ulike-ov-fold" id="wp-ulike-features" open>
 					<summary class="wp-ulike-ov-fold__summary">
 						<span class="wp-ulike-about-card__title"><?php esc_html_e( 'Features', 'wp-ulike' ); ?></span>
+						<?php if ( 'saved' === $features_flash ) : ?>
+							<span class="wp-ulike-features__saved" role="status"><?php esc_html_e( 'Saved', 'wp-ulike' ); ?></span>
+						<?php endif; ?>
 						<span class="wp-ulike-ov-fold__state"><?php echo esc_html( number_format_i18n( count( array_filter( wp_list_pluck( $features, 'enabled' ) ) ) ) . ' / ' . number_format_i18n( count( $features ) ) ); ?></span>
 					</summary>
-					<p class="wp-ulike-features__intro"><?php esc_html_e( 'Switch off what you do not use — its settings and menu items disappear from WP ULike. Nothing is deleted, so switching a feature back on restores it exactly as you had it.', 'wp-ulike' ); ?></p>
 					<form id="wp-ulike-features-form" method="post" action="<?php echo esc_url( isset( $data['features_url'] ) ? $data['features_url'] : admin_url( 'admin-post.php' ) ); ?>">
 						<input type="hidden" name="action" value="wp_ulike_save_features" />
 						<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( isset( $data['features_nonce'] ) ? $data['features_nonce'] : '' ); ?>" />
@@ -869,12 +867,6 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 												<span class="wp-ulike-about__badge wp-ulike-about__badge--pro"><?php echo esc_html( $feature['badge'] ); ?></span>
 											<?php endif; ?>
 										</label>
-										<?php if ( ! empty( $feature['description'] ) ) : ?>
-											<span class="wp-ulike-features__desc"><?php echo esc_html( $feature['description'] ); ?></span>
-										<?php endif; ?>
-										<?php if ( ! empty( $feature['url'] ) ) : ?>
-											<a class="wp-ulike-features__link" href="<?php echo esc_url( $feature['url'] ); ?>"><?php esc_html_e( 'Open', 'wp-ulike' ); ?></a>
-										<?php endif; ?>
 									</span>
 									<span class="wp-ulike-features__switch">
 										<input

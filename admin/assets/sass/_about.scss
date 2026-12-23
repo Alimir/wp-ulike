@@ -689,11 +689,17 @@ hr.wp-ulike-about-card__body + hr,
 }
 
 .wp-ulike-features {
-	&__intro {
-		margin: 0 0 14px;
-		font-size: 13px;
-		line-height: 1.6;
-		color: #50575e;
+	// Saving returns here; keep the title clear of the admin bar.
+	scroll-margin-top: 48px;
+
+	&__saved {
+		margin-inline-start: auto;
+		font-size: 12px;
+		color: #00702c;
+	}
+
+	&__saved + .wp-ulike-ov-fold__state {
+		margin-inline-start: 0;
 	}
 
 	&__grid {
@@ -753,20 +759,6 @@ hr.wp-ulike-about-card__body + hr,
 		font-weight: 600;
 		color: #1d2327;
 		cursor: pointer;
-	}
-
-	&__desc {
-		display: block;
-		font-size: 12px;
-		line-height: 1.5;
-		color: #646970;
-	}
-
-	&__link {
-		display: inline-block;
-		margin-top: 6px;
-		font-size: 12px;
-		text-decoration: none;
 	}
 
 	&__switch {
@@ -1646,8 +1638,7 @@ hr.wp-ulike-about-card__body + hr,
 		margin-bottom: 20px;
 	}
 
-	> .wp-ulike-about-card__header,
-	> .wp-ulike-features__intro {
+	> .wp-ulike-about-card__header {
 		margin-top: 16px;
 	}
 }
@@ -1757,12 +1748,6 @@ hr.wp-ulike-about-card__body + hr,
 
 // Features: names and switches only. The Features card keeps one short line per item.
 .wp-ulike-ov-fold.wp-ulike-features {
-	.wp-ulike-features__intro,
-	.wp-ulike-features__desc,
-	.wp-ulike-features__link {
-		display: none;
-	}
-
 	.wp-ulike-features__grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -1772,8 +1757,13 @@ hr.wp-ulike-about-card__body + hr,
 
 	.wp-ulike-features__item {
 		align-items: center;
-		min-height: 0;
+		box-sizing: border-box;
+		min-height: 48px;
 		padding: 10px 12px;
+
+		> .dashicons {
+			margin-top: 0;
+		}
 	}
 }
 
@@ -1793,6 +1783,7 @@ hr.wp-ulike-about-card__body + hr,
 		align-items: center;
 		gap: 6px;
 		min-width: 0;
+		margin: 0;
 		white-space: nowrap;
 	}
 
