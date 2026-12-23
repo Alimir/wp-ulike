@@ -1343,8 +1343,8 @@ if ( ! class_exists( 'WP_Ulike_Top_Content_Renderer' ) ) {
 		 */
 		private static function get_status_label( $status ) {
 			$labels = array(
-				'like'    => __( 'Like', 'wp-ulike' ),
-				'dislike' => __( 'Dislike', 'wp-ulike' ),
+				'like'    => WP_Ulike_Texts::get( 'list_like', __( 'Like', 'wp-ulike' ) ),
+				'dislike' => WP_Ulike_Texts::get( 'list_dislike', __( 'Dislike', 'wp-ulike' ) ),
 			);
 
 			return isset( $labels[ $status ] ) ? $labels[ $status ] : $labels['like'];

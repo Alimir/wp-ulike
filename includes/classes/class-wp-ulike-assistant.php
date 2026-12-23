@@ -68,6 +68,7 @@ if ( ! class_exists( 'WP_Ulike_Assistant' ) ) {
 				'Settings are under WP ULike > Settings; the tabs cover posts, comments and general options such as the weekly email.',
 				'WP ULike > Customize designs the button (colors, templates, custom CSS); WP ULike > Statistics shows reports and top content.',
 				'The setup wizard can be run again from Overview > Quick actions > Setup wizard; Settings backup there exports and restores settings.',
+				'Overview > Quick actions > Translate texts translates everything visitors read with AI or a file; Settings > Translations > Strings changes single texts.',
 				'Place a button anywhere with the shortcode [wp_ulike], or the ULike Button block; show a most-liked list with [wp_ulike_top] or the Top List block.',
 			);
 

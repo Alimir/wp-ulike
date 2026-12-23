@@ -147,7 +147,7 @@ if ( ! class_exists( 'WP_Ulike_Notification_Admin' ) ) {
 			$card = array(
 				'enabled'    => $enabled,
 				'buddypress' => WP_Ulike_Notifications::uses_buddypress(),
-				'seen'       => (bool) get_option( WP_Ulike_Notification_Bell::SEEN_OPTION ),
+				'seen'       => get_option( WP_Ulike_Notification_Bell::SEEN_OPTION ) || get_option( WP_Ulike_Notification_Bell::HEADER_OPTION ),
 				'in_header'  => (bool) get_option( WP_Ulike_Notification_Bell::HEADER_OPTION ),
 				'can_header' => wp_is_block_theme() && function_exists( 'get_hooked_blocks' ),
 				'is_block'   => wp_is_block_theme(),

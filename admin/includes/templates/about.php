@@ -720,6 +720,18 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 							</span>
 							<button type="button" class="button button-secondary" data-open-dialog="wp-ulike-backup-dialog"><?php esc_html_e( 'Back up', 'wp-ulike' ); ?></button>
 						</li>
+						<li class="wp-ulike-about-tasks__item">
+							<span class="wp-ulike-about-tasks__body">
+								<span class="wp-ulike-about-tasks__title">
+									<?php esc_html_e( 'Translate texts', 'wp-ulike' ); ?>
+									<?php if ( WP_Ulike_Texts_Transfer::is_suggested() ) : ?>
+										<span class="wp-ulike-about-tasks__status wp-ulike-ov-quick__tag"><?php esc_html_e( 'Suggested', 'wp-ulike' ); ?></span>
+									<?php endif; ?>
+								</span>
+								<span class="wp-ulike-about-tasks__desc"><?php esc_html_e( 'Everything visitors read, in your language or your own words.', 'wp-ulike' ); ?></span>
+							</span>
+							<button type="button" class="button button-secondary" data-open-dialog="wp-ulike-texts-dialog"><?php esc_html_e( 'Translate', 'wp-ulike' ); ?></button>
+						</li>
 					<?php endif; ?>
 					<?php foreach ( $extra_actions as $action_row ) : ?>
 						<?php if ( empty( $action_row['title'] ) || empty( $action_row['url'] ) ) : ?>
@@ -820,7 +832,13 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					var btn = e.target.closest( '[data-open-dialog]' );
 					var dlg = btn && document.getElementById( btn.dataset.openDialog );
 					if ( dlg ) { if ( dlg.showModal ) { dlg.showModal(); } else { dlg.setAttribute( 'open', '' ); } }
-					if ( e.target.matches( '[data-close-dialog]' ) || e.target.classList.contains( 'wp-ulike-ov-dialog' ) ) { e.target.closest( 'dialog' ).close(); }
+					if ( e.target.matches( '[data-close-dialog]' ) ) { e.target.closest( 'dialog' ).close(); }
+				} );
+				// The answer picked in a dialog shows its own part and button.
+				document.addEventListener( 'change', function ( e ) {
+					var dlg = e.target.closest( 'dialog.wp-ulike-setup' );
+					if ( ! dlg || 'radio' !== e.target.type ) { return; }
+					dlg.querySelectorAll( '[data-dialog-panel]' ).forEach( function ( part ) { part.hidden = part.dataset.dialogPanel !== e.target.value; } );
 				} );
 			} )();
 			</script>
@@ -1144,30 +1162,12 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			</p>
 		</aside>
 
-			<dialog class="wp-ulike-ov-dialog" id="wp-ulike-backup-dialog"<?php echo $import_open ? ' data-open="1"' : ''; ?>>
-				<div class="wp-ulike-ov-dialog__card" id="wp-ulike-settings-backup">
-					<button type="button" class="wp-ulike-ov-dialog__close" data-close-dialog aria-label="<?php esc_attr_e( 'Close', 'wp-ulike' ); ?>">&times;</button>
-					<h2 class="wp-ulike-about-card__title"><?php esc_html_e( 'Settings backup', 'wp-ulike' ); ?></h2>
-				<div class="wp-ulike-about-backup__actions">
-					<p class="wp-ulike-about-backup__intro"><?php echo esc_html( $data['backup_intro'] ?? '' ); ?></p>
-					<a class="button button-secondary" href="<?php echo esc_url( $data['export_url'] ?? '#' ); ?>"><?php esc_html_e( 'Export', 'wp-ulike' ); ?></a>
-					<details class="wp-ulike-about-backup__import"<?php echo $import_open ? ' open' : ''; ?>>
-						<summary><?php esc_html_e( 'Import settings', 'wp-ulike' ); ?></summary>
-						<form class="wp-ulike-about-backup__form" method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data" onsubmit='return window.confirm(<?php echo WP_Ulike_Overview::js( $data['backup_import_confirm'] ?? __( 'Import will replace your current WP ULike settings and customizer values. Continue?', 'wp-ulike' ) ); ?>);'>
-							<input type="hidden" name="action" value="wp_ulike_import_settings" />
-							<input type="hidden" name="_wpnonce" value="<?php echo esc_attr( $data['import_nonce'] ?? '' ); ?>" />
-							<label class="wp-ulike-about-backup__label" for="wp-ulike-settings-file"><?php esc_html_e( 'JSON file', 'wp-ulike' ); ?></label>
-							<input id="wp-ulike-settings-file" class="wp-ulike-about-backup__file" type="file" name="settings_file" accept="application/json,.json" required />
-							<button type="submit" class="button button-secondary"><?php esc_html_e( 'Import settings', 'wp-ulike' ); ?></button>
-						</form>
-					</details>
-				</div>
-			
-				</div>
-			</dialog>
-			<?php if ( $import_open ) : ?>
-				<script>document.getElementById( 'wp-ulike-backup-dialog' ).showModal();</script>
-			<?php endif; ?>
+			<?php
+			if ( current_user_can( 'manage_options' ) ) {
+				include __DIR__ . '/backup-dialog.php';
+				include __DIR__ . '/texts-dialog.php';
+			}
+			?>
 
 	</div>
 </div>

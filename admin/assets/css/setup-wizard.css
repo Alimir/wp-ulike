@@ -27,6 +27,25 @@
 	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
 }
 
+/* The same card as a native dialog */
+dialog.wp-ulike-setup {
+	width: 100%;
+	max-width: none;
+	height: 100%;
+	max-height: none;
+	margin: 0;
+	background: none;
+	border: 0;
+}
+
+dialog.wp-ulike-setup:not([open]) {
+	display: none;
+}
+
+dialog.wp-ulike-setup::backdrop {
+	background: none;
+}
+
 .wp-ulike-setup [hidden] {
 	display: none !important;
 }

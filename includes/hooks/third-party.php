@@ -397,16 +397,20 @@ if( ! function_exists( 'wp_ulike_format_buddypress_notifications' ) ){
 
 			// Setup the output strings
 			if ( (int) $total_items > 1 ) {
-				$custom_text = sprintf(
+				$custom_text = WP_Ulike_Texts::fill(
 					wp_ulike_setting_repo::getBpMultipleLikesNotice(),
+					/* translators: 1: number of likes, 2: content type, for example Posts. */
+					__( 'You have %1$d new %2$s likes', 'wp-ulike' ),
 					(int) $total_items,
 					$action_type
 				);
 				$custom_link = add_query_arg( 'type', $action, bp_get_notifications_permalink() );
 			} else {
 				$user_fullname = bp_core_get_user_displayname( $user_ID );
-				$custom_text   = sprintf(
+				$custom_text   = WP_Ulike_Texts::fill(
 					wp_ulike_setting_repo::getBpSingleLikeNotice(),
+					/* translators: 1: user name, 2: content type. */
+					__( '%1$s liked one of your %2$s', 'wp-ulike' ),
 					$user_fullname,
 					$action_type
 				);

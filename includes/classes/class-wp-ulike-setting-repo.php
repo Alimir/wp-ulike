@@ -83,8 +83,9 @@ class wp_ulike_setting_repo {
 	 * @return string
 	 */
 	public static function getNoResultsNotice( $period = '' ){
-		$format = self::getOption( 'no_results_notice', /* translators: %s: period name, for example This week. */ __( 'No results were found in "%s" period', 'wp-ulike' ) );
-		return wp_ulike_kses( sprintf( $format, $period ) );
+		/* translators: %s: period name, for example This week. */
+		$default = __( 'No results were found in "%s" period', 'wp-ulike' );
+		return wp_ulike_kses( WP_Ulike_Texts::fill( self::getOption( 'no_results_notice', $default ), $default, $period ) );
 	}
 
 	/**
@@ -241,6 +242,16 @@ class wp_ulike_setting_repo {
 	public static function restrictLikersBox( $typeName ){
 		$hide_anonymous_users = self::getOption( self::getSettingKey( $typeName ) . '|hide_likers_for_anonymous_users', false );
 		return wp_ulike_is_true( $hide_anonymous_users ) && ! is_user_logged_in();
+	}
+
+	/**
+	 * Whether the likers box is on for a content type.
+	 *
+	 * @param string $typeName Content type.
+	 * @return boolean
+	 */
+	public static function isLikersBoxEnabled( $typeName ){
+		return wp_ulike_is_true( self::getOption( self::getSettingKey( $typeName ) . '|enable_likers_box', false ) );
 	}
 
 	/**
