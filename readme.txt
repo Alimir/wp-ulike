@@ -6,7 +6,7 @@ Tags: like button, voting, engagement, popular posts, ai
 Requires PHP: 7.3.0
 Requires at least: 6.0
 Tested up to: 7.2
-Stable tag: 5.2.10
+Stable tag: 5.3.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,9 +32,30 @@ Pageviews tell you who showed up. Reactions tell you who cared. WP ULike ships a
 
 **Pro** (optional) adds who liked each post, deeper audience and content reports, and full WooCommerce store insights.
 
+= Your likes in your inbox, every Monday =
+
+One short email tells you how last week went: your likes, how that compares with the week before, your busiest day and your most liked posts. It works without AI. Connect an AI provider and it can also write the opening and give you one idea for the week. New sites get it from the start, and one click turns it off. Sites without likes get no email.
+
 = Ask AI about your own numbers =
 
 On WordPress 7.0 or newer, connect any AI provider under Settings > Connectors and Overview gains an **Ask AI** chat. Ask "How did last week go?", "What should I promote?" or "Where do I change this setting?" and get a short answer in your language, based on your real totals, top posts and setup. It keeps the conversation in your browser, lets you pick the model, and never changes anything on your site. With Pro, it also knows your views, countries, reactions and license. Everything is optional and off until you connect a provider.
+
+= A notification bell, like the one people know from Instagram =
+
+Someone likes your member's post. A red badge appears on the bell. They open it and see faces, names and the post: "Sara and 5 others liked your post". That small moment is what brings people back, and now your site has it too.
+
+* **Feels familiar:** photos, names, a picture of the post, grouped into "New", "This week" and "Earlier", in a neat panel under the bell
+* **Never noisy:** likes on the same post become one line, so 50 likes are one notification and not fifty
+* **In your header with one click:** or use the menu item, the **Notification Bell** block or `[wp_ulike_bell]`
+* **Private by design:** each member sees only their own. Drafts, private and password-protected posts are never listed, and one setting hides names
+* **Fits your site:** page caching, dark themes, phones and right-to-left languages all work
+* **Plays well with communities:** on BuddyPress and BuddyBoss, likes go to the bell your members already use
+
+It is free, and off until you turn it on under **WP ULike → Overview**. Pro adds reactions, star ratings, milestones like "Your post reached 100 likes", a full history on member profiles and an email summary.
+
+= Speaks your language =
+
+Change every word visitors read, from "Thanks! You liked this" to the bell, under **Settings → Translations**. To translate everything at once, open **Overview → Translate texts**: your connected AI provider does it in one click, or download a file, give it to a translator or any AI chat, and import the result. Your own wording is never overwritten by AI, and the texts are ready for WPML.
 
 = Built for =
 
@@ -42,7 +63,7 @@ On WordPress 7.0 or newer, connect any AI provider under Settings > Connectors a
 
 **Online stores:** Learn which products visitors value.
 
-**Communities:** Add voting to forums and activity feeds.
+**Communities:** Add voting to forums and activity feeds, and tell members when their posts are liked.
 
 **Agencies & developers:** Reliable on client sites, quick to deploy, straightforward to maintain.
 
@@ -55,9 +76,12 @@ Included with free:
 * Like buttons on posts via auto-display, `[wp_ulike]` shortcodes, or the **ULike Button** block
 * **Top List** block and `[wp_ulike_top]` shortcode to showcase your most popular posts, comments, users, BuddyPress activities, and bbPress topics
 * **Statistics dashboard** with Overview, growth tips, engagement reports, publish-timing insights, vote logs, dark mode, and focus mode
-* **Button customizer** with real-time preview, four button styles, colors, icons, and RTL support
+* **Button customizer** with real-time preview, six button styles, colors, icons, and RTL support
 * **Auto-display settings** for posts, comments, BuddyPress, bbPress, and WooCommerce
-* **Weekly email summary** and **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
+* **Notification Bell** that tells members who liked their posts, comments and topics, as a menu item, block or `[wp_ulike_bell]` shortcode
+* **Your own words and language:** change or translate what visitors read, with AI, a file or by hand. Ready for WPML
+* **Weekly email summary** with your likes and most liked posts, every Monday
+* **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
 * **Settings backup** (JSON export/import) and **Site Health** table check
 * **Privacy tools** for user-linked vote data and optional IP anonymization
 
@@ -76,6 +100,7 @@ https://www.youtube.com/watch?v=YAB-_dcvxLA
 * **Know what to publish next** with content intelligence, heatmaps, and top-country reports
 * **Compare likes to sales** with full WooCommerce store reports
 * **20 more button styles and Display Automation** to match your brand and place buttons without code
+* **More from the Notification Bell:** reactions, star ratings, milestones like "Your post reached 100 likes", a full history on member profiles, and an optional email summary
 * **Rating and FAQ schema** published as schema.org markup so search engines can read your ratings
 
 Need profiles, share buttons, bulk vote tools, Elementor widgets, or REST API? Pro includes those too. [Compare Free vs Pro](https://wpulike.com/upgrade/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) for the full list. [Browse templates](https://wpulike.com/templates/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme) | [Documentation](https://docs.wpulike.com/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme)
@@ -103,17 +128,21 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 == Screenshots ==
 
-1. **Likes on posts and comments:** one click, no sign-up, and the count updates instantly.
+1. **Like button:** one tap on posts, comments, and products, no sign-up needed. The count and the faces of recent likers update instantly.
 
-2. **Top List block:** show your most liked posts on any page with the block or the `[wp_ulike_top]` shortcode.
+2. **Notification bell:** members see who liked their posts and comments, grouped, on desktop and phone.
 
-3. **Overview:** last week's likes, the busiest day, top posts, a plain tip, and Ask AI for quick answers, inside WordPress.
+3. **Top List block:** show your most liked posts and products on any page with the block or the `[wp_ulike_top]` shortcode.
 
-4. **Live customizer:** pick a button style and change colors, icons, and spacing with a real-time preview.
+4. **Overview with Ask AI:** last week's likes, the busiest day, your top posts, a plain tip, and answers to your questions, inside WordPress.
 
-5. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
+5. **AI features:** ask what to share next, get a Monday email with one idea for the week, and translate every visitor text in one click.
 
-6. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
+6. **Statistics:** trends, totals, top content, and your most active members, inside WordPress.
+
+7. **Live customizer:** pick a button style and change colors, sizes, and spacing with a real-time preview.
+
+8. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
 
 == Frequently Asked Questions ==
 
@@ -145,7 +174,7 @@ Editing PHP snippets requires an account that can post unfiltered HTML and edit 
 Yes. Each site gets its own settings and stats.
 
 = Can I customize the button appearance? =
-Yes. Use the built-in customizer with real-time preview to change colors, icons, and spacing. No code required. Free ships 4 button styles, and Pro adds 20 more plus emoji reactions and star ratings, for 26 in total.
+Yes. Use the built-in customizer with real-time preview to change colors, icons, and spacing. No code required. Free ships 6 button styles, and Pro adds 20 more plus emoji reactions and star ratings, for 28 in total.
 
 = Where do like buttons appear by default? =
 On single posts. Use blocks, shortcodes, or auto-display settings to place buttons elsewhere.
@@ -168,14 +197,20 @@ Filters: `cat`, `tag`, `taxonomy`+`terms`, `exclude_cat`, `exclude_tag`, `exclud
 = Like buttons appear on my homepage, archive, or PostX block grid. How do I hide them? =
 Open **WP ULike → Configuration → Content Types → Posts → Automatic Display** and use **Show Buttons On**. Uncheck **Home**, **Archives**, **Categories**, **Search Results**, **Tags**, or **Author Page**. Checked places are where the button appears. For block grids (PostX, etc.), also check the **Plugin & theme conflicts** section on the **Help** screen.
 
+= Can members get notified when someone likes their content? =
+Yes, for free. Open **WP ULike → Overview**, turn on **Notification Bell** and add it to your header or menu. Members then see who liked their posts, comments and topics. Only logged-in members see the bell, and drafts, private and password-protected content is never listed. Prefer not to show names? One setting shows only how many people liked it. On BuddyPress and BuddyBoss, likes appear in the community bell instead, unless you choose otherwise.
+
+= How do I translate WP ULike into my language? =
+Open **WP ULike → Overview → Translate texts**. With an AI provider connected (WordPress 7.0 or newer), one click translates everything visitors read that is still in English. Without one, download the texts, translate them yourself or in any AI chat, and import the result. Single texts can be changed under **Settings → Translations → Strings**.
+
 = Can visitors like images in a Gallery? =
 Select the Gallery block and open **WP ULike** in the block sidebar. Turn on **Show a like button on each image**. Each image has its own count. Galleries left off stay unchanged.
 
 = Can I use emoji reactions or star ratings instead of like buttons? =
-Yes, with Pro. The free plugin ships 4 like-button styles. Pro adds emoji reactions and 5-star ratings as their own reaction types, so you can pick what fits each page. [Browse the templates](https://wpulike.com/templates/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme).
+Yes, with Pro. The free plugin ships 6 like-button styles. Pro adds emoji reactions and 5-star ratings as their own reaction types, so you can pick what fits each page. [Browse the templates](https://wpulike.com/templates/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme).
 
 = Does it support dislike or down votes? =
-Two-way voting uses a Pro template. The free plugin ships 4 like-button styles, and Pro adds up/down, arrow, thumb, and Positive/Negative templates when you want both signals.
+Two-way voting uses a Pro template. The free plugin ships 6 like-button styles, and Pro adds up/down, arrow, thumb, and Positive/Negative templates when you want both signals.
 
 = What's the difference between WP ULike Free and Pro? =
 Free includes like buttons, a full statistics dashboard (Overview, reports, when-to-publish insights, logs, and tips), blocks, customizer, auto-display settings in Settings, backup, and privacy tools, with no vote limits. Pro adds emoji reactions and star ratings, who liked each post, engagement rates vs page views, full geography and content intelligence, WooCommerce sales comparisons, 20 more button styles, Display Automation, profiles, share buttons, and more. [See the full comparison](https://wpulike.com/upgrade/?utm_source=wp-repo&utm_medium=link&utm_campaign=readme). Both plugins stay active together.
@@ -197,7 +232,28 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 **Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
 
+**Translate texts with AI (optional).** Only when an administrator clicks "Translate now" on Overview, WP ULike sends its own interface texts that are still in English, and the language code of your site, to the AI provider you connected under Settings > Connectors. No content, visitor or member details are sent.
+
 == Changelog ==
+
+= 5.3.0 =
+* Added: Notification Bell. Members see who liked their posts, comments and topics, grouped per post, with an unread count. Off by default: turn it on under Overview or in the setup wizard. Add it to your header with one click, or use the menu item, the block or the `[wp_ulike_bell]` shortcode.
+* Added: On BuddyPress and BuddyBoss sites likes go to the community bell by default, and you can pick the WP ULike bell instead. Nobody is told twice.
+* Added: After an update, administrators hear about useful new features once, on the Dashboard or Plugins screen, one at a time. Nothing is turned on without asking.
+* Added: Translate texts in the Overview. Translate everything visitors read with your AI provider in one click, or download the texts, change them anywhere and import them again.
+* Added: Change the wording of the bell, the Top List and dates yourself under Settings → Translations → Strings. The texts are ready for WPML too.
+* Improved: New sites start with the weekly email summary on. Existing sites keep their choice, and it can be turned off on the Overview.
+* Improved: On sites in another language, the Overview suggests translating texts visitors still read in English.
+* Improved: Choose the AI model from a searchable list in the Overview. It is used for Ask AI, translations and the weekly email.
+* Fixed: With "Automatic", AI features could pick a model your provider no longer offers. A small, quick one is used now.
+* Improved: Settings backup is easier to use: pick Back up or Restore.
+* Security: Likers of private, draft and password-protected content can no longer be requested by visitors.
+* Improved: Erasing a person's data also removes them from saved likers lists.
+* Fixed: On sites where guests can like, the likers box could show too few faces, or the oldest likers first. It shows your latest members again.
+* Fixed: When several people like the same item at the same moment, every like is saved. Before, some of them could get an error on busy sites.
+* Fixed: Initials of likers show correctly for names that start with an emoji, and for Persian and Arabic names.
+* Fixed: Likes given while votes move to the new storage keep their latest state.
+* Fixed: The Top Topics and Top Activities widgets leave out hidden items.
 
 = 5.2.10 =
 * Added: Crown and Confetti button templates. Their look grows as an item gets more likes.
@@ -374,6 +430,9 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Fixed: Stability fixes across the 5.0 release.
 
 == Upgrade Notice ==
+= 5.3.0 =
+New: a Notification Bell that shows members who liked their posts, and one-click translation of all texts. Using WP ULike Pro? Update WP ULike first, then Pro to 2.4.0. If you use a page cache, clear it after updating.
+
 = 5.2.7 =
 Security update. Please update now, then purge your page cache if you use a full-page cache plugin. If guest votes behave differently afterwards, see the FAQ.
 

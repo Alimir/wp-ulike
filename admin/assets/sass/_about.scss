@@ -634,88 +634,6 @@
 	}
 }
 
-.wp-ulike-about-backup {
-	.wp-ulike-about-card__title {
-		margin-bottom: 8px;
-	}
-
-	&__intro {
-		margin: 0;
-		font-size: 12px;
-		line-height: 1.55;
-		color: #646970;
-	}
-
-	&__actions {
-		display: flex;
-		flex-direction: column;
-		gap: 10px;
-
-		.button {
-			width: 100%;
-			justify-content: center;
-			text-align: center;
-		}
-	}
-
-	&__import {
-		margin-top: 0;
-		padding-top: 12px;
-		border-top: 1px solid #dcdcde;
-
-		summary {
-			cursor: pointer;
-			font-size: 13px;
-			font-weight: 600;
-			color: var(--wp-admin-theme-color, #2271b1);
-			list-style: none;
-
-			&::-webkit-details-marker {
-				display: none;
-			}
-
-			&::before {
-				content: '▸';
-				display: inline-block;
-				margin-inline-end: 6px;
-				transition: transform 0.15s ease;
-			}
-		}
-
-		&[open] summary::before {
-			transform: rotate(90deg);
-		}
-	}
-
-	&__form {
-		display: flex;
-		flex-direction: column;
-		gap: 8px;
-		margin-top: 10px;
-		padding-top: 0;
-		border-top: 0;
-	}
-
-	&__label {
-		margin: 0;
-		font-size: 12px;
-		font-weight: 600;
-		color: #50575e;
-	}
-
-	&__file {
-		width: 100%;
-		max-width: 100%;
-		font-size: 12px;
-	}
-
-	.button {
-		width: 100%;
-		justify-content: center;
-		text-align: center;
-	}
-}
-
 .wp-ulike-about-transfer {
 	&__title {
 		margin: 0 0 8px;
@@ -771,11 +689,17 @@ hr.wp-ulike-about-card__body + hr,
 }
 
 .wp-ulike-features {
-	&__intro {
-		margin: 0 0 14px;
-		font-size: 13px;
-		line-height: 1.6;
-		color: #50575e;
+	// Saving returns here; keep the title clear of the admin bar.
+	scroll-margin-top: 48px;
+
+	&__saved {
+		margin-inline-start: auto;
+		font-size: 12px;
+		color: #00702c;
+	}
+
+	&__saved + .wp-ulike-ov-fold__state {
+		margin-inline-start: 0;
 	}
 
 	&__grid {
@@ -835,20 +759,6 @@ hr.wp-ulike-about-card__body + hr,
 		font-weight: 600;
 		color: #1d2327;
 		cursor: pointer;
-	}
-
-	&__desc {
-		display: block;
-		font-size: 12px;
-		line-height: 1.5;
-		color: #646970;
-	}
-
-	&__link {
-		display: inline-block;
-		margin-top: 6px;
-		font-size: 12px;
-		text-decoration: none;
 	}
 
 	&__switch {
@@ -918,16 +828,12 @@ hr.wp-ulike-about-card__body + hr,
 
 // Details chevrons: mirror closed state in RTL; open state stays downward.
 [dir='rtl'] .wp-ulike-about-card--details summary::before,
-.rtl .wp-ulike-about-card--details summary::before,
-[dir='rtl'] .wp-ulike-about-backup__import summary::before,
-.rtl .wp-ulike-about-backup__import summary::before {
+.rtl .wp-ulike-about-card--details summary::before {
 	transform: scaleX(-1);
 }
 
 [dir='rtl'] .wp-ulike-about-card--details[open] summary::before,
-.rtl .wp-ulike-about-card--details[open] summary::before,
-[dir='rtl'] .wp-ulike-about-backup__import[open] summary::before,
-.rtl .wp-ulike-about-backup__import[open] summary::before {
+.rtl .wp-ulike-about-card--details[open] summary::before {
 	transform: rotate(90deg);
 }
 
@@ -1569,18 +1475,9 @@ hr.wp-ulike-about-card__body + hr,
 		}
 	}
 
-	.wp-ulike-about-ask__current[hidden] {
-		display: none;
-	}
-
 	.wp-ulike-about-ask__current .button-link {
 		margin-inline-start: 8px;
 		font-size: 12px;
-	}
-
-	.wp-ulike-about-ask__model select {
-		flex: 1;
-		min-width: 200px;
 	}
 
 	.wp-ulike-about-ask__model[hidden] {
@@ -1596,6 +1493,63 @@ hr.wp-ulike-about-card__body + hr,
 			width: 100%;
 			font-size: 12px;
 			color: #646970;
+		}
+
+		.wp-ulike-about-ask__models {
+			position: relative;
+			width: 100%;
+			max-height: 216px;
+			margin: 0;
+			padding: 4px;
+			box-sizing: border-box;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			border: 1px solid #dcdcde;
+
+			&[hidden] {
+				display: none;
+			}
+
+			li {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 12px;
+				margin: 0;
+				padding: 7px 10px;
+				font-size: 13px;
+				line-height: 1.4;
+				cursor: pointer;
+
+				&.is-active {
+					background: rgba(var(--wpu-accent-rgb), 0.08);
+				}
+			}
+
+			bdi {
+				min-width: 0;
+				overflow-wrap: anywhere;
+			}
+
+			span {
+				flex: none;
+				font-size: 12px;
+				color: #646970;
+			}
+
+			[aria-selected='true'] bdi {
+				font-weight: 600;
+				color: var(--wpu-accent);
+			}
+		}
+
+		.wp-ulike-ov__hint {
+			width: 100%;
+			margin: 0;
+
+			&:empty {
+				display: none;
+			}
 		}
 	}
 
@@ -1732,8 +1686,7 @@ hr.wp-ulike-about-card__body + hr,
 		margin-bottom: 20px;
 	}
 
-	> .wp-ulike-about-card__header,
-	> .wp-ulike-features__intro {
+	> .wp-ulike-about-card__header {
 		margin-top: 16px;
 	}
 }
@@ -1843,12 +1796,6 @@ hr.wp-ulike-about-card__body + hr,
 
 // Features: names and switches only. The Features card keeps one short line per item.
 .wp-ulike-ov-fold.wp-ulike-features {
-	.wp-ulike-features__intro,
-	.wp-ulike-features__desc,
-	.wp-ulike-features__link {
-		display: none;
-	}
-
 	.wp-ulike-features__grid {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -1858,8 +1805,13 @@ hr.wp-ulike-about-card__body + hr,
 
 	.wp-ulike-features__item {
 		align-items: center;
-		min-height: 0;
+		box-sizing: border-box;
+		min-height: 48px;
 		padding: 10px 12px;
+
+		> .dashicons {
+			margin-top: 0;
+		}
 	}
 }
 
@@ -1879,6 +1831,7 @@ hr.wp-ulike-about-card__body + hr,
 		align-items: center;
 		gap: 6px;
 		min-width: 0;
+		margin: 0;
 		white-space: nowrap;
 	}
 
@@ -2499,4 +2452,80 @@ hr.wp-ulike-about-card__body + hr,
 @keyframes wpu-word {
 	from { opacity: 0; transform: translateY(3px); }
 	to { opacity: 1; transform: none; }
+}
+
+// Overview: the notification bell, suggested or being set up.
+.wp-ulike-ov-bell {
+	scroll-margin-top: 48px;
+
+	form {
+		margin: 0;
+		margin-inline-start: auto;
+	}
+
+	&__intro {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+
+		p {
+			margin: 4px 0 0;
+			color: #50575e;
+		}
+	}
+
+	&__icon {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: rgba(201, 72, 74, 0.1);
+		color: #c9484a;
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	&__new {
+		margin-inline-start: 6px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: #c9484a;
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
+		vertical-align: 1px;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-top: 14px;
+		padding-inline-start: 58px;
+
+		form {
+			margin-inline-start: 0;
+		}
+	}
+
+	&__text {
+		margin: 0;
+		color: #50575e;
+	}
+
+	&__live {
+		flex: none;
+		color: #1d2327;
+		font-size: 16px;
+	}
+
+	&__try > .button {
+		margin-inline-start: auto;
+	}
 }

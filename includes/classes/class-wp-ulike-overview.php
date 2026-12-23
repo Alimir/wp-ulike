@@ -102,7 +102,6 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 			$content = array(
 				'headline'  => esc_html__( 'WP ULike Pro', 'wp-ulike' ),
 				'intro'     => $intro,
-				'footnote'  => esc_html__( 'One license unlocks deeper analytics, automation, and SEO tools across your site.', 'wp-ulike' ),
 				'cta_label' => esc_html__( 'Get Pro', 'wp-ulike' ),
 				'features'  => array(
 					array(
@@ -1059,7 +1058,6 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 				$features[] = array(
 					'key'         => $key,
 					'label'       => isset( $feature['label'] ) ? $feature['label'] : $key,
-					'description' => isset( $feature['description'] ) ? $feature['description'] : '',
 					'icon'        => isset( $feature['icon'] ) ? $feature['icon'] : 'admin-generic',
 					'badge'       => isset( $feature['badge'] ) ? $feature['badge'] : '',
 					'enabled'     => $enabled,
@@ -1067,8 +1065,6 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 					// off transition, and there is nothing to warn about when
 					// the module is already off.
 					'warning'     => $enabled && ! empty( $feature['warning'] ) ? $feature['warning'] : '',
-					// A link to somewhere that no longer exists is worse than none.
-					'url'         => $enabled && ! empty( $feature['url'] ) ? $feature['url'] : '',
 				);
 			}
 
@@ -1099,7 +1095,7 @@ if ( ! class_exists( 'WP_Ulike_Overview' ) ) {
 					'wp_ulike_features',
 					'saved',
 					self::get_about_url()
-				)
+				) . '#wp-ulike-features'
 			);
 			exit;
 		}

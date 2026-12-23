@@ -1,0 +1,37 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "wp-ulike/bell",
+	"title": "Notification Bell",
+	"category": "wp-ulike",
+	"icon": "bell",
+	"description": "Shows members who liked their posts and comments. Hidden from logged-out visitors.",
+	"keywords": [ "ulike", "notifications", "bell", "alerts", "likes" ],
+	"textdomain": "wp-ulike",
+	"editorScript": "wp-ulike-bell-editor",
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"example": {}
+}

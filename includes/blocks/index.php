@@ -84,6 +84,14 @@ function wp_ulike_register_blocks() {
 		$block_args = array();
 		$render_file = $block_dir . '/render.php';
 
+		if ( 'wp-ulike/bell' === $block_name ) {
+			wp_ulike_register_bell_editor_script( $block_dir );
+			// Existing bells stay valid in the editor while the feature is off.
+			if ( ! WP_Ulike_Notifications::is_enabled() ) {
+				$block_args['supports'] = array( 'inserter' => false, 'html' => false );
+			}
+		}
+
 		if ( file_exists( $render_file ) ) {
 		$block_args['render_callback'] = function( $attributes, $content, $block = null ) use ( $render_file, $block_name ) {
 			return wp_ulike_block_render_callback( $attributes, $content, $block, $render_file, $block_name );
@@ -94,6 +102,23 @@ function wp_ulike_register_blocks() {
 	}
 }
 add_action( 'init', 'wp_ulike_register_blocks' );
+
+/**
+ * Editor script of the Notification Bell block, which needs no build step.
+ *
+ * @param string $block_dir Block directory.
+ * @return void
+ */
+function wp_ulike_register_bell_editor_script( $block_dir ) {
+	wp_register_script(
+		'wp-ulike-bell-editor',
+		WP_ULIKE_INC_URL . '/blocks/' . basename( $block_dir ) . '/editor.js',
+		array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-compose', 'wp-element', 'wp-hooks', 'wp-i18n' ),
+		WP_ULIKE_VERSION,
+		true
+	);
+	wp_set_script_translations( 'wp-ulike-bell-editor', 'wp-ulike' );
+}
 
 /**
  * Enqueue WP ULike frontend styles
@@ -438,7 +463,7 @@ function wp_ulike_block_render_callback( $attributes, $content = '', $block = nu
 		return '';
 	}
 
-	if ( 'wp-ulike/top-content' === $block_name ) {
+	if ( in_array( $block_name, array( 'wp-ulike/top-content', 'wp-ulike/bell' ), true ) ) {
 		$render_context = array(
 			'attributes'   => is_array( $attributes ) ? $attributes : array(),
 			'wrapperClass' => $wrapper_class,

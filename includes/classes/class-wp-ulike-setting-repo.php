@@ -83,8 +83,9 @@ class wp_ulike_setting_repo {
 	 * @return string
 	 */
 	public static function getNoResultsNotice( $period = '' ){
-		$format = self::getOption( 'no_results_notice', /* translators: %s: period name, for example This week. */ __( 'No results were found in "%s" period', 'wp-ulike' ) );
-		return wp_ulike_kses( sprintf( $format, $period ) );
+		/* translators: %s: period name, for example This week. */
+		$default = __( 'No results were found in "%s" period', 'wp-ulike' );
+		return wp_ulike_kses( WP_Ulike_Texts::fill( self::getOption( 'no_results_notice', $default ), $default, $period ) );
 	}
 
 	/**
@@ -244,6 +245,16 @@ class wp_ulike_setting_repo {
 	}
 
 	/**
+	 * Whether the likers box is on for a content type.
+	 *
+	 * @param string $typeName Content type.
+	 * @return boolean
+	 */
+	public static function isLikersBoxEnabled( $typeName ){
+		return wp_ulike_is_true( self::getOption( self::getSettingKey( $typeName ) . '|enable_likers_box', false ) );
+	}
+
+	/**
 	 * Check counter value visibility
 	 *
 	 * @return boolean
@@ -283,7 +294,11 @@ class wp_ulike_setting_repo {
 	 * @return boolean
 	 */
 	public static function hasNotification( $typeName ){
-		$enable_notice = self::getOption( 'buddypress_group|enable_add_notification', false );
+		// The WP ULike bell tells members about everything except activities. Never notify twice.
+		if ( 'activity' !== $typeName && WP_Ulike_Notifications::is_enabled() ) {
+			return false;
+		}
+		$enable_notice = self::getOption( 'buddypress_group|enable_add_notification', false ) || WP_Ulike_Notifications::uses_buddypress();
 		$filter_notice = self::getOption( 'buddypress_group|filter_user_notification_types', array() );
 		// Ensure filter_notice is always an array to prevent in_array() errors
 		if ( ! is_array( $filter_notice ) ) {

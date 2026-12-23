@@ -272,6 +272,26 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Writer' ) ) {
 		}
 
 		/**
+		 * Whether this member's one-per-item row was written after dual mode began.
+		 *
+		 * @param array<string,mixed> $payload Imported vote.
+		 * @param string              $since   When dual mode began (UTC).
+		 * @return bool
+		 */
+		private static function has_live_vote( array $payload, $since ) {
+			global $wpdb;
+
+			$token = WP_Ulike_Pulse_Schema::dedupe_token( $payload['item_id'], $payload['item_type'], $payload['user_id'], WP_Ulike_Pulse_Registry::KIND_VOTE, '', (string) $payload['fingerprint'] );
+			if ( ! $token ) {
+				return false;
+			}
+
+			$table = esc_sql( self::table() );
+
+			return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT 1 FROM `{$table}` WHERE dedupe_token = UNHEX(%s) AND date_time >= %s", bin2hex( $token ), $since ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
+
+		/**
 		 * Import legacy row during migration (idempotent via dedupe when possible).
 		 *
 		 * @param array<string,mixed> $source Legacy source config.
@@ -325,6 +345,11 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Writer' ) ) {
 		}
 
 			if ( $is_distinct ) {
+				// The member voted again since dual mode began: that newer vote stays.
+				if ( $since && self::has_live_vote( $payload, $since ) ) {
+					return 'skipped';
+				}
+
 				self::$migrating = true;
 				try {
 					return self::upsert( $payload );

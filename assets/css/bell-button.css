@@ -1,0 +1,82 @@
+html:not(.wp-ulike-has-member) .wp-ulike-bell:not(.is-preview),
+html:not(.wp-ulike-has-member) .wp-ulike-bell-item,
+html:not(.wp-ulike-has-member) a[href$="#wp-ulike-notifications"] {
+  display: none !important;
+}
+
+.wp-ulike-bell {
+  display: inline-flex;
+  vertical-align: middle;
+}
+.wp-ulike-bell.wp-block-wp-ulike-bell {
+  display: flex;
+}
+.wp-ulike-bell .wp-ulike-bell__button:not(#_) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5em;
+  width: auto;
+  min-width: 40px;
+  height: auto;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  border-radius: 999px;
+  outline: 0;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-transform: inherit;
+  transform: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.wp-ulike-bell .wp-ulike-bell__button:hover:not(#_) {
+  opacity: 0.75;
+}
+.wp-ulike-bell .wp-ulike-bell__button:focus-visible:not(#_) {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+.wp-ulike-bell .wp-ulike-bell__icon {
+  position: relative;
+  display: inline-flex;
+}
+.wp-ulike-bell .wp-ulike-bell__icon svg {
+  display: block;
+  width: var(--wp-ulike-bell-size, clamp(20px, 1.4em, 32px));
+  height: var(--wp-ulike-bell-size, clamp(20px, 1.4em, 32px));
+  fill: none;
+  stroke: currentColor;
+}
+.wp-ulike-bell .wp-ulike-bell__badge {
+  position: absolute;
+  top: -6px;
+  inset-inline-start: 50%;
+  box-sizing: border-box;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: #c9484a;
+  color: #fff;
+  font: 600 11px/18px system-ui, sans-serif;
+  letter-spacing: 0;
+  text-align: center;
+  white-space: nowrap;
+}
+.wp-ulike-bell .wp-ulike-bell__badge[hidden] {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .wp-ulike-bell .wp-ulike-bell__button:not(#_) {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

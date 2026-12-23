@@ -209,6 +209,18 @@ $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_o
 						</label>
 					</div>
 					<p class="wp-ulike-setup__hint" data-setup-hint="show_likers" aria-live="polite"></p>
+					<p class="wp-ulike-setup__block-title"><?php esc_html_e( 'Notify members when they get likes?', 'wp-ulike' ); ?></p>
+					<div class="wp-ulike-setup__pills" role="radiogroup" aria-label="<?php esc_attr_e( 'Notify members when they get likes?', 'wp-ulike' ); ?>">
+						<label class="wp-ulike-setup__pill">
+							<input type="radio" name="bell" value="yes" data-hint="<?php echo esc_attr( __( 'A notification bell for logged-in members. You choose where it goes next.', 'wp-ulike' ) ); ?>">
+							<span><?php esc_html_e( 'Yes, with a bell', 'wp-ulike' ); ?></span>
+						</label>
+						<label class="wp-ulike-setup__pill">
+							<input type="radio" name="bell" value="no" checked data-hint="<?php echo esc_attr( __( 'You can turn it on later in Overview.', 'wp-ulike' ) ); ?>">
+							<span><?php esc_html_e( 'Not now', 'wp-ulike' ); ?></span>
+						</label>
+					</div>
+					<p class="wp-ulike-setup__hint" data-setup-hint="bell" aria-live="polite"></p>
 				</section>
 			</form>
 
@@ -218,6 +230,9 @@ $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_o
 				<span class="wp-ulike-setup__tick" aria-hidden="true">&#10003;</span>
 				<h3 class="wp-ulike-setup__panel-title"><?php esc_html_e( 'You are set', 'wp-ulike' ); ?></h3>
 				<p class="wp-ulike-setup__panel-desc" data-setup-success-text></p>
+				<?php if ( WP_Ulike_Weekly_Summary::is_enabled() ) : ?>
+					<p class="wp-ulike-setup__hint"><?php esc_html_e( 'Every Monday you get one short email with your likes. You can turn it off on the Overview.', 'wp-ulike' ); ?></p>
+				<?php endif; ?>
 				<div class="wp-ulike-setup__success-actions" data-setup-success-actions hidden>
 					<a class="button button-primary" href="#" data-setup-open-settings><?php esc_html_e( 'Open settings', 'wp-ulike' ); ?></a>
 					<a class="button" href="#" target="_blank" rel="noopener" data-setup-view-site><?php esc_html_e( 'See it on your site', 'wp-ulike' ); ?></a>

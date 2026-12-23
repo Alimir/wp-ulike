@@ -180,6 +180,15 @@ if ( ! class_exists( 'wp_ulike_cta_template' ) ) {
 
 			$final_template = call_user_func( $func_name, $wp_ulike_template );
 
+			// This button shows likers although the setting is off: give it the token that proves it.
+			if( ! empty( $wp_ulike_template['display_likers'] ) && ! wp_ulike_setting_repo::isLikersBoxEnabled( $this->args['slug'] ) ){
+				$final_template = str_replace(
+					sprintf( 'data-ulike-display-likers="%s"', esc_attr( $wp_ulike_template['display_likers'] ) ),
+					sprintf( 'data-ulike-display-likers="%s"', esc_attr( wp_ulike_get_likers_token( $this->args['slug'], $this->args['id'] ) ) ),
+					$final_template
+				);
+			}
+
 			return apply_filters( 'wp_ulike_return_final_templates', preg_replace( '~>\s*\n\s*<~', '><', $final_template ), $wp_ulike_template );
 
 		}

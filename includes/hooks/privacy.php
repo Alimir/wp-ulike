@@ -141,6 +141,63 @@ function wp_ulike_privacy_exporter( $email_address, $page = 1 ) {
 }
 
 /**
+ * Take a member out of the saved likers lists, and delete their saved vote states.
+ *
+ * @param int $user_id User ID.
+ * @return void
+ */
+function wp_ulike_privacy_forget_liker( $user_id ) {
+	global $wpdb;
+
+	$meta_table = esc_sql( $wpdb->prefix . 'ulike_meta' );
+	$items      = array();
+
+	if ( WP_Ulike_Pulse_Schema::table_exists() ) {
+		$table = esc_sql( WP_Ulike_Pulse_Schema::table() );
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		foreach ( (array) $wpdb->get_results( $wpdb->prepare( "SELECT DISTINCT item_type, item_id FROM `{$table}` WHERE user_id = %s", (string) $user_id ) ) as $row ) {
+			$items[ $row->item_type ][] = (int) $row->item_id;
+		}
+	}
+
+	foreach ( WP_Ulike_Pulse_Registry::legacy_sources() as $source ) {
+		if ( ! WP_Ulike_Pulse_Registry::table_exists( $source['table'] ) ) {
+			continue;
+		}
+		$table  = esc_sql( $source['table'] );
+		$column = esc_sql( $source['column'] );
+		$type   = $source['item_type'];
+		// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$ids            = array_map( 'intval', (array) $wpdb->get_col( $wpdb->prepare( "SELECT DISTINCT `{$column}` FROM `{$table}` WHERE user_id = %s", (string) $user_id ) ) );
+		$items[ $type ] = array_merge( isset( $items[ $type ] ) ? $items[ $type ] : array(), $ids );
+	}
+
+	foreach ( $items as $type => $ids ) {
+		foreach ( array_chunk( array_unique( $ids ), 500 ) as $chunk ) {
+			$in = implode( ',', $chunk );
+			// phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Integers.
+			$lists = $wpdb->get_results( $wpdb->prepare( "SELECT item_id, meta_value FROM `{$meta_table}` WHERE meta_group = %s AND meta_key = 'likers_list' AND item_id IN ({$in})", $type ) );
+			foreach ( (array) $lists as $list ) {
+				$likers = maybe_unserialize( $list->meta_value );
+				$likers = is_array( $likers ) ? $likers : explode( ',', (string) $likers );
+				$kept   = array_values( array_diff( $likers, array( $user_id ) ) );
+				if ( count( $kept ) === count( $likers ) ) {
+					continue;
+				}
+				if ( $kept ) {
+					wp_ulike_update_meta_data( (int) $list->item_id, $type, 'likers_list', $kept );
+				} else {
+					wp_ulike_delete_meta_data( $type, (int) $list->item_id, 'likers_list' );
+				}
+			}
+		}
+	}
+
+	$wpdb->delete( $wpdb->prefix . 'ulike_meta', array( 'meta_group' => 'user', 'item_id' => $user_id ), array( '%s', '%d' ) );
+	wp_cache_delete( $user_id, 'wp_ulike_user_meta' );
+}
+
+/**
  * @param string $email_address User email.
  * @param int    $page          Page (unused; single pass).
  * @return array{items_removed: bool, items_retained: bool, messages: string[], done: bool}
@@ -161,6 +218,9 @@ function wp_ulike_privacy_eraser( $email_address, $page = 1 ) {
 	$uid    = (string) (int) $user->ID;
 	$total  = 0;
 
+	// While the votes still say which items they liked.
+	wp_ulike_privacy_forget_liker( (int) $user->ID );
+
 	if ( wp_ulike_use_pulse_queries() ) {
 		$total = WP_Ulike_Pulse_Log_Bridge::erase_user_logs( $uid );
 	} else {
@@ -175,6 +235,8 @@ function wp_ulike_privacy_eraser( $email_address, $page = 1 ) {
 			}
 		}
 	}
+
+	WP_Ulike_Query_Cache::bump();
 
 	$messages = array();
 	if ( $total > 0 ) {

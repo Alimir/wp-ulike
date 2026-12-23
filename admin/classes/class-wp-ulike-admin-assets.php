@@ -76,6 +76,16 @@ if ( ! class_exists( 'wp_ulike_admin_assets' ) ) {
 				array(),
 				WP_ULIKE_VERSION
 			);
+
+			// The Translate texts dialog on Overview shares the look of the setup wizard.
+			if ( strpos( $this->hook, 'wp-ulike-about' ) !== false ) {
+				wp_enqueue_style(
+					WP_Ulike_Setup_Wizard::STYLE_HANDLE,
+					WP_ULIKE_ADMIN_URL . '/assets/css/setup-wizard.css',
+					array(),
+					WP_ULIKE_VERSION
+				);
+			}
 		}
 
 

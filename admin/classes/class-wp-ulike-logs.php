@@ -120,17 +120,24 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		/**
 		 * get SQL results
 		 *
+		 * @param bool $with_source Keep which vote table each row came from, in `_src`.
 		 * @return object
 		 */
-		public function get_results(){
+		public function get_results( $with_source = false ){
 			if ( wp_ulike_use_pulse_queries() ) {
-				return WP_Ulike_Pulse_Log_Bridge::get_log_rows(
+				$rows = WP_Ulike_Pulse_Log_Bridge::get_log_rows(
 					$this->identifier,
 					$this->page,
 					$this->per_page,
 					$this->sort,
 					$this->search
 				);
+				if ( ! $with_source ) {
+					foreach ( $rows as $row ) {
+						unset( $row->_src );
+					}
+				}
+				return $rows;
 			}
 
 			$table = $this->legacy_table_sql();
@@ -186,6 +193,36 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		}
 
 		/**
+		 * Item and voter of the rows being removed, read only when something listens.
+		 *
+		 * @param string $table Escaped legacy table name.
+		 * @param int[]  $ids   Row IDs.
+		 * @return object[]
+		 */
+		private function rows_about_to_go( $table, array $ids ) {
+			$source = WP_Ulike_Pulse_Registry::legacy_source_for_type( $this->identifier );
+			if ( ! $source || ! has_action( 'wp_ulike_log_deleted' ) ) {
+				return array();
+			}
+
+			$column = esc_sql( $source['column'] );
+			$in     = implode( ',', array_map( 'absint', $ids ) );
+
+			return (array) $this->wpdb->get_results( "SELECT `{$column}` AS item_id, user_id FROM `{$table}` WHERE id IN({$in})" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Identifiers from the type registry; IDs are integers.
+		}
+
+		/**
+		 * @param object[] $rows Rows from rows_about_to_go().
+		 * @return void
+		 */
+		private function announce_deleted( array $rows ) {
+			$source = WP_Ulike_Pulse_Registry::legacy_source_for_type( $this->identifier );
+			foreach ( $rows as $row ) {
+				do_action( 'wp_ulike_log_deleted', (int) $row->item_id, $source['item_type'], (int) $row->user_id, 'vote' );
+			}
+		}
+
+		/**
 		 * Delete selected rows
 		 *
 		 * @param array $items
@@ -196,7 +233,7 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 				$selected_ids = array();
 				foreach ( $items as $item ) {
 					if ( ! empty( $item['id'] ) ) {
-						$selected_ids[] = absint( $item['id'] );
+						$selected_ids[] = (int) $item['id'];
 					}
 				}
 				if ( ! empty( $selected_ids ) ) {
@@ -216,7 +253,9 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 			if( ! empty( $selectedIds ) ){
 				$placeholders = implode( ',', array_fill( 0, count( $selectedIds ), '%d' ) );
 				$wpdb = $this->wpdb;
+				$gone = $this->rows_about_to_go( $table, $selectedIds );
 				$wpdb->query( $wpdb->prepare( "DELETE FROM `{$table}` WHERE `id` IN({$placeholders})", $selectedIds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Table and column names come from the type registry; the search clause is prepared.
+				$this->announce_deleted( $gone );
 			}
 		}
 
@@ -234,11 +273,17 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 			$table   = $this->legacy_table_sql();
 			$item_id = absint( $item_id );
 
-			return $this->wpdb->delete(
+			$gone    = $this->rows_about_to_go( $table, array( $item_id ) );
+			$deleted = $this->wpdb->delete(
 				$table,
 				array( 'id' => $item_id ),
 				array( '%d' )
 			);
+			if ( $deleted ) {
+				$this->announce_deleted( $gone );
+			}
+
+			return $deleted;
 		}
 
 		/**
@@ -275,7 +320,14 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		 * @return object
 		 */
 		private function get_trnasformed_rows(){
-			$dataset = $this->get_results();
+			$dataset = $this->get_results( true );
+			foreach ( $dataset as $row ) {
+				// The screen sends this ID back to delete the row (see WP_Ulike_Pulse_Log_Bridge::delete_log_row()).
+				if ( isset( $row->_src ) && 'legacy' === $row->_src ) {
+					$row->id = -absint( $row->id );
+				}
+				unset( $row->_src );
+			}
 			return $this->get_formatted_data( $dataset );
 		}
 

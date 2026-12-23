@@ -62,8 +62,7 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			$posts = wp_ulike_get_most_liked_posts( $numberOf, '', 'post', $period );
 
 			if( empty( $posts ) ){
-				$period_info = is_array( $period ) ? esc_html( implode( ' - ', $period ) ) : esc_html( $period );
-				return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( $period_info ) . '</li>';
+				return $this->empty_message( $period );
 			}
 
 			foreach ($posts as $post) {
@@ -130,8 +129,7 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			 $comments = wp_ulike_get_most_liked_comments( $numberOf, '', $period );
 
 			if( empty( $comments ) ){
-				$period_info = is_array( $period ) ? esc_html( implode( ' - ', $period ) ) : esc_html( $period );
-				return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( $period_info ) . '</li>';
+				return $this->empty_message( $period );
 			}
 
 			foreach ($comments as $comment) {
@@ -158,8 +156,7 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			}
 
 			if ( '' === $result ) {
-				$period_info = is_array( $period ) ? esc_html( implode( ' - ', $period ) ) : esc_html( $period );
-				return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( $period_info ) . '</li>';
+				return $this->empty_message( $period );
 			}
 
 			return $result;
@@ -294,11 +291,15 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			$posts = wp_ulike_get_most_liked_posts( $numberOf, array( 'topic', 'reply' ), 'topic', $period );
 
 			if( empty( $posts ) ){
-				$period_info = is_array( $period ) ? esc_html( implode( ' - ', $period ) ) : esc_html( $period );
-				return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( $period_info ) . '</li>';
+				return $this->empty_message( $period );
 			}
 
 			foreach ($posts as $post) {
+				// Private, held and password-protected topics stay off the list
+				if ( ! wp_ulike_is_item_viewable( $post->ID, 'topic', false ) ) {
+					continue;
+				}
+
 				$post_title = function_exists('bbp_get_forum_title') ? bbp_get_forum_title( $post->ID ) : $post->post_title;
 				$permalink  = 'topic' === get_post_type( $post->ID ) ? bbp_get_topic_permalink( $post->ID ) : bbp_get_reply_url( $post->ID );
 				$post_count = $this->get_counter_value($post->ID, 'topic', 'like', $period);
@@ -368,11 +369,15 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			$activities = wp_ulike_get_most_liked_activities( $numberOf, $period );
 
 			if( empty( $activities ) ){
-				$period_info = is_array( $period ) ? esc_html( implode( ' - ', $period ) ) : esc_html( $period );
-				return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( $period_info ) . '</li>';
+				return $this->empty_message( $period );
 			}
 
 			foreach ($activities as $activity) {
+				// Activity from private groups and spam stay off the list
+				if ( ! wp_ulike_is_item_viewable( $activity->id, 'activity', false ) ) {
+					continue;
+				}
+
 				$activity_permalink = function_exists('bp_activity_get_permalink') ? bp_activity_get_permalink( $activity->id ) : '';
 				$activity_action    = ! empty( $activity->content ) ? $activity->content : $activity->action;
 				$post_count         = $this->get_counter_value( $activity->id, 'activity', 'like', $period );
@@ -437,7 +442,7 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 				$get_likes_count    = $liker->SumUser;
 				$return_profile_url = wp_ulike_get_user_profile_url( $liker->user_id, $profile_url );
 				$return_profile_url = '' !== $return_profile_url ? $return_profile_url : '#';
-				$echo_likes_count   = $show_count ? ' (' . absint( $get_likes_count ) . ' ' . esc_html__('Like','wp-ulike').')' : '';
+				$echo_likes_count   = $show_count ? ' (' . absint( $get_likes_count ) . ' ' . esc_html( WP_Ulike_Texts::get( 'list_like', __( 'Like', 'wp-ulike' ) ) ) . ')' : '';
 
 				if( ! empty( $get_user_info ) ){
 					$result .= $before_item;
@@ -463,6 +468,21 @@ if ( ! class_exists( 'wp_ulike_widget' ) ) {
 			} else {
 				return '<img src="'.WP_ULIKE_ASSETS_URL.'/img/no-thumbnail.png" class="wp_ulike_thumbnail" alt="no-thumbnail" width="'.esc_attr($sizeOf).'"/>';
 			}
+		}
+
+		/**
+		 * Shown when a list has nothing in it, with the period in words.
+		 *
+		 * @param string|array $period Period of the list.
+		 * @return string
+		 */
+		private function empty_message( $period ) {
+			require_once WP_ULIKE_INC_DIR . '/blocks/top-content/class-top-content-renderer.php';
+
+			$labels = wp_list_pluck( WP_Ulike_Top_Content_Renderer::get_period_presets(), 'label', 'value' );
+			$label  = is_array( $period ) ? implode( ' - ', $period ) : ( isset( $labels[ $period ] ) ? $labels[ $period ] : $period );
+
+			return '<li>' . wp_ulike_setting_repo::getNoResultsNotice( esc_html( $label ) ) . '</li>';
 		}
 
 		/**

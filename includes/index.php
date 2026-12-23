@@ -43,3 +43,13 @@ require_once __DIR__ . '/classes/class-wp-ulike-quick-settings.php';
 WP_Ulike_Weekly_Summary::init();
 WP_Ulike_Assistant::init();
 WP_Ulike_Quick_Settings::init();
+
+// Member notifications (off until an administrator switches the feature on).
+require_once __DIR__ . '/notifications/class-wp-ulike-notifications.php';
+WP_Ulike_Notifications::init();
+
+// Texts reworded in Settings > Translations > Strings.
+WP_Ulike_Texts::init();
+if ( is_admin() ) {
+	WP_Ulike_Texts_Transfer::init();
+}

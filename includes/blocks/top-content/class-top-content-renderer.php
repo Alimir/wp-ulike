@@ -1260,6 +1260,10 @@ if ( ! class_exists( 'WP_Ulike_Top_Content_Renderer' ) ) {
 
 			$max_visible = 4;
 			$user_ids  = wp_ulike_get_likers_list_per_post( $config[0], $config[1], (int) $item['item_id'], $max_visible + 1 );
+			if ( count( $user_ids ) > $max_visible && wp_ulike_has_unknown_likers( $user_ids ) ) {
+				wp_ulike_repair_likers_list( $config[0], $config[1], (int) $item['item_id'] );
+				$user_ids = wp_ulike_get_likers_list_per_post( $config[0], $config[1], (int) $item['item_id'], $max_visible + 1 );
+			}
 
 			if ( empty( $user_ids ) ) {
 				return '';
@@ -1343,8 +1347,8 @@ if ( ! class_exists( 'WP_Ulike_Top_Content_Renderer' ) ) {
 		 */
 		private static function get_status_label( $status ) {
 			$labels = array(
-				'like'    => __( 'Like', 'wp-ulike' ),
-				'dislike' => __( 'Dislike', 'wp-ulike' ),
+				'like'    => WP_Ulike_Texts::get( 'list_like', __( 'Like', 'wp-ulike' ) ),
+				'dislike' => WP_Ulike_Texts::get( 'list_dislike', __( 'Dislike', 'wp-ulike' ) ),
 			);
 
 			return isset( $labels[ $status ] ) ? $labels[ $status ] : $labels['like'];

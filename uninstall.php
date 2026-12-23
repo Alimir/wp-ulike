@@ -115,6 +115,7 @@ class wp_ulike_uninstall {
 			'wp_ulike_hub_refresh_facts',
 			'wp_ulike_hub_refresh_news',
 			'wp_ulike_weekly_summary',
+			'wp_ulike_notifications_cleanup',
 		);
 
 		foreach ( $hooks as $hook ) {
@@ -139,7 +140,9 @@ class wp_ulike_uninstall {
 			{$wpdb->prefix}ulike_activities,
 			{$wpdb->prefix}ulike_forums,
 			{$wpdb->prefix}ulike_meta,
-			{$wpdb->prefix}ulike_pulse"
+			{$wpdb->prefix}ulike_pulse,
+			{$wpdb->prefix}ulike_notices,
+			{$wpdb->prefix}ulike_notice_actors"
 		);
 
 	}

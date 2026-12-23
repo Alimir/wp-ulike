@@ -191,7 +191,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                         'id'      => 'weekly_summary',
                         'type'    => 'switcher',
                         'title'   => esc_html__( 'Weekly Email Summary', 'wp-ulike' ),
-                        'desc'    => esc_html__( 'Get one short email every Monday with last week\'s likes and your most liked posts. Nothing is sent until you turn this on.', 'wp-ulike' ),
+                        'desc'    => esc_html__( 'Get one short email every Monday with last week\'s likes and your most liked posts. Nothing is sent while your site gets no likes.', 'wp-ulike' ),
                         'default' => false,
                     ),
                     array(
@@ -437,6 +437,12 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                 'icon'   => 'squares-2x2',
                 'fields' => $content_types_fields
             );
+
+            // Notification bell, while the feature is on.
+            $notifications = WP_Ulike_Notification_Admin::settings_section();
+            if ( $notifications ) {
+                $sections[] = $notifications;
+            }
 
             // Pro: keep real settings tabs. Free: one teaser page after enough likes.
             $is_pro_active     = defined( 'WP_ULIKE_PRO_VERSION' );
@@ -1159,6 +1165,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
             $child_order = array(
                 'content-types',
                 'general',
+                'notification-bell',
                 'pro-features',
                 'profiles',
                 'login-signup',

@@ -15,22 +15,29 @@
 		return ( root || document ).querySelector( selector );
 	}
 
-	function dismissPointer() {
+	function send( data ) {
 		if ( ! cfg.ajaxUrl || ! cfg.nonce ) {
 			return;
 		}
 
-		var body = new URLSearchParams( {
-			action: cfg.action,
-			nonce: cfg.nonce,
-		} );
+		var body = new URLSearchParams( data || {} );
+		body.set( 'action', cfg.action );
+		body.set( 'nonce', cfg.nonce );
 
 		fetch( cfg.ajaxUrl, {
 			method: 'POST',
 			credentials: 'same-origin',
+			keepalive: true,
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
 			body: body.toString(),
 		} );
+	}
+
+	// Closing or accepting a suggestion is an answer. The welcome only needs to be seen.
+	function answer() {
+		if ( cfg.answer ) {
+			send( cfg.answer );
+		}
 	}
 
 	function closePointer() {
@@ -46,7 +53,7 @@
 
 	function onKeydown( event ) {
 		if ( event.key === 'Escape' ) {
-			dismissPointer();
+			answer();
 			closePointer();
 		}
 	}
@@ -91,10 +98,15 @@
 		dismissButtons.forEach( function ( button ) {
 			button.addEventListener( 'click', function ( event ) {
 				event.preventDefault();
-				dismissPointer();
+				answer();
 				closePointer();
 			} );
 		} );
+
+		var form = qs( 'form', root );
+		if ( form ) {
+			form.addEventListener( 'submit', answer );
+		}
 	}
 
 	function openPointer() {
@@ -102,6 +114,12 @@
 		var source = qs( '#wp-ulike-activation-pointer-template .wp-ulike-activation-pointer__panel' );
 
 		if ( ! menu || ! source ) {
+			return;
+		}
+
+		// A suggestion waits for another visit when the menu is folded away on a
+		// phone, or when another plugin is already pointing at something.
+		if ( cfg.polite && ( ! menu.getClientRects().length || qs( '.wp-pointer' ) ) ) {
 			return;
 		}
 
@@ -127,13 +145,22 @@
 		bindDismiss( popover );
 		positionPointer();
 
+		// Once per person: seeing it is enough, whatever they do next.
+		send( cfg.seen );
+
 		document.addEventListener( 'keydown', onKeydown );
 		window.addEventListener( 'resize', positionPointer );
 	}
 
 	function init() {
+		// A tab opened in the background has not been seen yet.
+		if ( document.hidden ) {
+			document.addEventListener( 'visibilitychange', init, { once: true } );
+			return;
+		}
+
 		// Wait for the admin menu markup (folded menus, async paint).
-		window.setTimeout( openPointer, 150 );
+		window.setTimeout( openPointer, cfg.polite ? 1000 : 150 );
 	}
 
 	if ( document.readyState === 'loading' ) {

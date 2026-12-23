@@ -1086,10 +1086,13 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 		 * @param string $column_name Item column.
 		 * @param int    $item_id     Item ID.
 		 * @param int    $limit       Limit.
-		 * @return array|null
+		 * @return array|null Newest first, or null when a query failed.
 		 */
 		public static function rebuild_likers_list( $table_name, $column_name, $item_id, $limit = 10 ) {
 			global $wpdb;
+
+			// Members only: guests have no name or face, and would use up the limit.
+			$users_table = esc_sql( $wpdb->users );
 
 			$item_id = absint( $item_id );
 			$type    = wp_ulike_get_type_by_table( str_replace( $wpdb->prefix, '', $table_name ) );
@@ -1101,7 +1104,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			// Pre-Pulse this list was `status IN ('like','dislike')`, i.e. every
 			// voter whose latest action was not an un-vote. Filtering to
 			// engagement_key='like' silently dropped dislikers from the box.
-			return $wpdb->get_col(
+			$users = $wpdb->get_col(
 				$wpdb->prepare(
 					"SELECT p.user_id
 					FROM `{$table}` p
@@ -1111,6 +1114,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 						WHERE item_id = %d AND item_type = %s AND engagement_kind = %s
 						GROUP BY user_id
 					) latest ON p.id = latest.max_id
+					INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 					WHERE p.status = %s
 					ORDER BY p.date_time DESC LIMIT %d",
 					$item_id,
@@ -1120,6 +1124,8 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					absint( $limit )
 				)
 			);
+
+			return $wpdb->last_error ? null : $users;
 		}
 
 			$users  = array();
@@ -1143,6 +1149,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 						WHERE `{$column}` = %d
 						GROUP BY user_id
 					) latest ON p.id = latest.max_id
+					INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 					WHERE {$active_status_sql}
 					ORDER BY p.date_time DESC
 					LIMIT %d",
@@ -1150,6 +1157,12 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					absint( $limit )
 				)
 			);
+			if ( $wpdb->last_error ) {
+				return null;
+			}
+		} elseif ( $source && $wpdb->last_error ) {
+			// The check for the old table failed, so it may well be there.
+			return null;
 		}
 
 		if ( 'legacy' === $mode ) {
@@ -1162,6 +1175,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			$limit,
 			WP_Ulike_Pulse_Config::dual_since()
 		);
+		if ( $wpdb->last_error ) {
+			return null;
+		}
 
 		// Merged mode: a user may have liked pre-cutover (legacy status=like)
 		// then unliked post-cutover (pulse status=removed). The legacy list
@@ -1172,12 +1188,16 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 		// for the item (unbounded on a viral post with heavy like/unlike churn).
 		if ( ! empty( $users ) ) {
 			$removed_users = self::fetch_pulse_unlikers( $item_id, $type, WP_Ulike_Pulse_Config::dual_since(), (array) $users );
+			if ( $wpdb->last_error ) {
+				return null;
+			}
 			if ( ! empty( $removed_users ) ) {
 				$users = array_diff( (array) $users, $removed_users );
 			}
 		}
 
-		$merged = array_values( array_unique( array_merge( (array) $users, (array) $pulse_users ) ) );
+		// Newest first: votes since the cutoff come before the older ones.
+		$merged = array_values( array_unique( array_merge( (array) $pulse_users, (array) $users ) ) );
 		return $limit > 0 ? array_slice( $merged, 0, absint( $limit ) ) : $merged;
 	}
 
@@ -1252,7 +1272,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			$item_id      = absint( $item_id );
 
 			if ( 'all' === $status ) {
-				$legacy_status = self::legacy_active_status_sql( 'l.status' );
+				$legacy_status = self::legacy_active_status_sql( 'l`.`status' );
 				$eng_status    = "e.engagement_key IN ('like','dislike') AND e.status = 'active'";
 			} else {
 				$legacy_status = $wpdb->prepare( 'l.status = %s', $status );
@@ -2125,8 +2145,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 	private static function fetch_pulse_likers( $item_id, $type, $limit, $since = '' ) {
 		global $wpdb;
 
-		$table     = esc_sql( WP_Ulike_Pulse_Schema::table() );
-		$since_sql = $since ? $wpdb->prepare( ' AND date_time >= %s', $since ) : '';
+		$table       = esc_sql( WP_Ulike_Pulse_Schema::table() );
+		$users_table = esc_sql( $wpdb->users );
+		$since_sql   = $since ? $wpdb->prepare( ' AND date_time >= %s', $since ) : '';
 
 		// One entry per user, latest action wins: take the newest row per
 		// (user) within the candidate window, then keep only those whose
@@ -2143,6 +2164,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 					WHERE item_id = %d AND item_type = %s AND engagement_kind = %s{$since_sql}
 					GROUP BY user_id
 				) latest ON p.id = latest.max_id
+				INNER JOIN `{$users_table}` u ON u.ID = CAST(p.user_id AS UNSIGNED)
 				WHERE p.status = %s
 				ORDER BY p.date_time DESC
 				LIMIT %d",

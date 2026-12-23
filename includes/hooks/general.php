@@ -683,8 +683,8 @@ if( ! function_exists( 'wp_ulike_delete_post_votes' ) ){
 	 * @return void
 	 */
 	function wp_ulike_delete_post_votes( $ID ) {
-		global $wpdb, $post_type;
-		$type = in_array( $post_type, array('forum','topic','reply') ) ? 'topic' : 'post';
+		global $wpdb;
+		$type = in_array( get_post_type( $ID ), array('forum','topic','reply'), true ) ? 'topic' : 'post';
 
 		// delete post votes
 		wp_ulike_delete_vote_data( $ID, $type );

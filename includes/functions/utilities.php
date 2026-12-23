@@ -962,7 +962,8 @@ if ( ! function_exists( 'wp_ulike_get_name_initials' ) ) {
 		}
 
 		if ( count( $parts ) >= 2 ) {
-			$letters = mb_substr( $parts[0], 0, 1 ) . mb_substr( $parts[ count( $parts ) - 1 ], 0, 1 );
+			// The joiner keeps Persian and Arabic letters from merging into one shape.
+			$letters = mb_substr( $parts[0], 0, 1 ) . "\u{200C}" . mb_substr( $parts[ count( $parts ) - 1 ], 0, 1 );
 		} else {
 			$letters = mb_substr( $parts[0], 0, 2 );
 		}
@@ -1237,7 +1238,7 @@ if ( ! function_exists( 'wp_ulike_get_liker_avatar' ) ) {
 	 *
 	 * @param mixed $id_or_email User id, email, or user object.
 	 * @param int   $size        Avatar size in pixels.
-	 * @param array $args        Optional `class` and `name`.
+	 * @param array $args        Optional `class`, `name` and `title` (shown on hover).
 	 * @return string
 	 */
 	function wp_ulike_get_liker_avatar( $id_or_email, $size = 64, $args = array() ) {
@@ -1285,12 +1286,13 @@ if ( ! function_exists( 'wp_ulike_get_liker_avatar' ) ) {
 		}
 
 		$html = sprintf(
-			'<span class="%1$s" style="%2$s" role="img" aria-label="%3$s">%4$s%5$s</span>',
+			'<span class="%1$s" style="%2$s" role="img" aria-label="%3$s"%6$s>%4$s%5$s</span>',
 			esc_attr( implode( ' ', $classes ) ),
 			esc_attr( $style ),
 			esc_attr( '' !== $identity['name'] ? $identity['name'] : $initials ),
 			$image,
-			$letters
+			$letters,
+			! empty( $args['title'] ) ? ' title="' . esc_attr( $args['title'] ) . '"' : ''
 		);
 
 		return apply_filters( 'wp_ulike_liker_avatar_html', $html, $id_or_email, $size, $args );

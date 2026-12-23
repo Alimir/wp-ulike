@@ -332,6 +332,37 @@ if ( ! function_exists( 'wp_ulike_is_item_token_valid' ) ) {
 	}
 }
 
+if ( ! function_exists( 'wp_ulike_get_likers_token' ) ) {
+	/**
+	 * Proof that the site showed an item's likers, never expiring like the item token.
+	 *
+	 * @param string $type    Content type.
+	 * @param int    $item_ID Item ID.
+	 * @return string
+	 */
+	function wp_ulike_get_likers_token( $type, $item_ID ) {
+		return wp_ulike_get_item_token( 'likers|' . $type, $item_ID );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_can_show_likers' ) ) {
+	/**
+	 * Whether a request may read an item's likers.
+	 *
+	 * Allowed while the content type's likers box is on. When it is off, only for a
+	 * button the site itself printed with likers (shortcode, block or template).
+	 *
+	 * @param string $type    Content type.
+	 * @param int    $item_ID Item ID.
+	 * @param string $token   Token from the request.
+	 * @return bool
+	 */
+	function wp_ulike_can_show_likers( $type, $item_ID, $token ) {
+		return wp_ulike_setting_repo::isLikersBoxEnabled( $type )
+			|| hash_equals( wp_ulike_get_likers_token( $type, $item_ID ), (string) $token );
+	}
+}
+
 if ( ! function_exists( 'wp_ulike_is_public_comment' ) ) {
 	/**
 	 * Whether a comment may appear on a public list.
@@ -570,6 +601,7 @@ if( ! function_exists( 'wp_ulike_get_scheduled_hooks' ) ){
 			'wp_ulike_hub_refresh_facts',
 			'wp_ulike_hub_refresh_news',
 			'wp_ulike_weekly_summary',
+			'wp_ulike_notifications_cleanup',
 		);
 	}
 }
@@ -605,7 +637,7 @@ if( ! function_exists( 'wp_ulike_get_features' ) ){
 	 *                               recorded or URLs stop resolving.
 	 *
 	 * A switch records whether the site uses a feature at all, and every feature
-	 * starts on. It must not be wired to a setting that records whether the
+	 * starts on unless it is listed by wp_ulike_get_opt_in_features(). It must not be wired to a setting that records whether the
 	 * feature is *configured* — that would read as off on a site that has simply
 	 * not set the feature up yet, and then hide the settings needed to set it up.
 	 *
@@ -622,21 +654,22 @@ if( ! function_exists( 'wp_ulike_get_features' ) ){
 
 		$features = array(
 			'statistics' => array(
-				'label'       => __( 'Statistics', 'wp-ulike' ),
-				'description' => __( 'Charts, top content, and engagement reports.', 'wp-ulike' ),
-				'icon'        => 'chart-bar',
-				'url'         => admin_url( 'admin.php?page=wp-ulike-statistics' ),
-				'warning'     => __( 'Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?', 'wp-ulike' ),
+				'label'   => __( 'Statistics', 'wp-ulike' ),
+				'icon'    => 'chart-bar',
+				'warning' => __( 'Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?', 'wp-ulike' ),
 			),
 			'customize'  => array(
-				'label'       => __( 'Customize', 'wp-ulike' ),
-				'description' => __( 'Visual designer for button styles, colors, and templates, plus custom CSS and snippets. While off, designer styling is not applied. Custom CSS and snippets still work and stay editable there.', 'wp-ulike' ),
-				'icon'        => 'admin-appearance',
-				'url'         => admin_url( 'admin.php?page=wp-ulike-customize' ),
+				'label'   => __( 'Customize', 'wp-ulike' ),
+				'icon'    => 'admin-appearance',
 				// Nothing is deleted, but the site's buttons visibly change back
 				// to their default look, so this should not be a surprise.
-				'warning'     => __( 'Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?', 'wp-ulike' ),
+				'warning' => __( 'Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?', 'wp-ulike' ),
 			),
+		);
+
+		$features['notifications'] = array(
+			'label' => __( 'Notification Bell', 'wp-ulike' ),
+			'icon'  => 'bell',
 		);
 
 		$features = apply_filters( 'wp_ulike_features', $features );
@@ -678,6 +711,18 @@ if( ! function_exists( 'wp_ulike_update_disabled_features' ) ){
 	}
 }
 
+if( ! function_exists( 'wp_ulike_get_opt_in_features' ) ){
+	/**
+	 * Features that stay off until an administrator switches them on, so an
+	 * update never changes what a site's visitors see.
+	 *
+	 * @return string[]
+	 */
+	function wp_ulike_get_opt_in_features(){
+		return (array) apply_filters( 'wp_ulike_opt_in_features', array( 'notifications' ) );
+	}
+}
+
 if( ! function_exists( 'wp_ulike_is_feature_enabled' ) ){
 	/**
 	 * Whether a feature is switched on.
@@ -689,7 +734,11 @@ if( ! function_exists( 'wp_ulike_is_feature_enabled' ) ){
 	 * @return boolean
 	 */
 	function wp_ulike_is_feature_enabled( $key ){
-		$enabled = ! in_array( $key, wp_ulike_get_disabled_features(), true );
+		if( in_array( $key, wp_ulike_get_opt_in_features(), true ) ){
+			$enabled = in_array( $key, (array) get_option( 'wp_ulike_opted_in_features', array() ), true );
+		} else {
+			$enabled = ! in_array( $key, wp_ulike_get_disabled_features(), true );
+		}
 
 		return (bool) apply_filters( 'wp_ulike_is_feature_enabled', $enabled, $key );
 	}
@@ -727,6 +776,8 @@ if( ! function_exists( 'wp_ulike_save_feature_states' ) ){
 		$enabled_keys = is_array( $enabled_keys ) ? $enabled_keys : array();
 		$disabled     = wp_ulike_get_disabled_features();
 		$changed      = array();
+		$opt_in       = wp_ulike_get_opt_in_features();
+		$opted_in     = (array) get_option( 'wp_ulike_opted_in_features', array() );
 
 		foreach( wp_ulike_get_features() as $key => $feature ){
 			$was     = wp_ulike_is_feature_enabled( $key );
@@ -738,12 +789,18 @@ if( ! function_exists( 'wp_ulike_save_feature_states' ) ){
 
 			$disabled = array_diff( $disabled, array( $key ) );
 
-			if( ! $enabled ){
+			if( in_array( $key, $opt_in, true ) ){
+				$opted_in = array_diff( $opted_in, array( $key ) );
+				if( $enabled ){
+					$opted_in[] = $key;
+				}
+			} elseif( ! $enabled ){
 				$disabled[] = $key;
 			}
 		}
 
 		wp_ulike_update_disabled_features( $disabled );
+		update_option( 'wp_ulike_opted_in_features', array_values( $opted_in ), true );
 
 		/**
 		 * Fires after feature switches are saved.
@@ -1049,7 +1106,12 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 
 		if( ! empty( $get_users ) ) {
 			// Limit array content
-			$get_users  = array_slice( $get_users, 0, $parsed_args['counter'] );
+			$shown = array_slice( $get_users, 0, $parsed_args['counter'] );
+			if ( count( $get_users ) > count( $shown ) && wp_ulike_has_unknown_likers( $shown ) ) {
+				wp_ulike_repair_likers_list( $table_name, $column_name, $item_ID );
+				$shown = array_slice( wp_ulike_get_likers_list_per_post( $table_name, $column_name, $item_ID, NULL ), 0, $parsed_args['counter'] );
+			}
+			$get_users = $shown;
 
 			// Get likers html template
  			$get_template   = ! empty( $parsed_args['template'] ) ?  $parsed_args['template'] : '<div class="wp-ulike-likers-list">%START_WHILE%<span class="wp-ulike-liker"><a href="%PROFILE_URL%" title="%USER_NAME%">%USER_AVATAR%</a></span>%END_WHILE%</div>' ;
@@ -1348,28 +1410,38 @@ if( ! function_exists('wp_ulike_get_the_id') ){
 
 if( ! function_exists('wp_ulike_acquire_lock') ){
 	/**
-	 *  Use mutex lock to prevent race condition.
+	 * Take turns when several people vote on one item at the same moment.
 	 *
 	 * @param string $item_type
 	 * @param integer $item_id
-	 * @return resource
+	 * @return resource|false False when the item stays busy.
 	 */
     function wp_ulike_acquire_lock( $item_type, $item_id ) {
         $lock_file = wp_ulike_lock_file( $item_type, $item_id );
-        // flock() needs a native handle; WP_Filesystem has no locking API.
-        $fp = fopen( $lock_file, 'w+' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+        $give_up   = microtime( true ) + 3;
 
-        if ( ! $fp || ! flock( $fp, LOCK_EX | LOCK_NB ) ) {
-            if ( $fp ) {
-                fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+        do {
+            // flock() needs a native handle; WP_Filesystem has no locking API.
+            $fp = fopen( $lock_file, 'c' ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fopen
+            if ( ! $fp ) {
+                return false;
             }
-            return false;
-        }
 
-        ftruncate( $fp, 0 );
-        fwrite( $fp, microtime( true ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fwrite
+            if ( flock( $fp, LOCK_EX | LOCK_NB ) ) {
+                // The previous vote deletes its file, so make sure this one is still there.
+                clearstatcache( true, $lock_file );
+                $held    = fstat( $fp );
+                $current = @stat( $lock_file ); // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- It can go away at any moment.
+                if ( $held && $current && $held['ino'] === $current['ino'] ) {
+                    return $fp;
+                }
+            }
 
-        return $fp;
+            fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
+            usleep( wp_rand( 10000, 30000 ) );
+        } while ( microtime( true ) < $give_up );
+
+        return false;
     }
 }
 
@@ -1384,13 +1456,10 @@ if( ! function_exists('wp_ulike_release_lock') ){
 	 */
     function wp_ulike_release_lock( $fp, $item_type, $item_id ) {
         if ( is_resource( $fp ) ) {
-            fflush( $fp );
+            // Delete before unlocking, so nobody locks a file that is about to go.
+            wp_delete_file( wp_ulike_lock_file( $item_type, $item_id ) );
             flock( $fp, LOCK_UN );
             fclose( $fp ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
-
-            $lock_file = wp_ulike_lock_file( $item_type, $item_id );
-
-            wp_delete_file( $lock_file );
 
             return true;
         }
@@ -1410,7 +1479,10 @@ if( ! function_exists('wp_ulike_lock_file') ){
 	function wp_ulike_lock_file( $item_type, $item_id ) {
 		// The type can come from a request: keep it to [a-z0-9_-] so it can never add
 		// directory separators or dot segments to the path.
-		$file_name = 'wp-ulike-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
+		// The site is part of the name, as servers and networks share one temp folder.
+		global $wpdb;
+		$site      = substr( md5( DB_HOST . DB_NAME . $wpdb->prefix ), 0, 12 );
+		$file_name = 'wp-ulike-' . $site . '-' . sanitize_key( (string) $item_type ) . '-' . absint( $item_id ) . '.lock';
 
 		return apply_filters( 'wp_ulike_lock_file', get_temp_dir() . $file_name, $item_type, $item_id );
 	}

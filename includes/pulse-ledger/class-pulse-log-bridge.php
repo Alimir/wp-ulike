@@ -167,7 +167,8 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 
 			$output = array();
 			foreach ( $rows as $row ) {
-				if ( isset( $row->_kind ) && 'vote' !== $row->_kind ) {
+				$row->_src = isset( $row->_kind ) && 'legacy' === $row->_kind ? 'legacy' : 'pulse';
+				if ( isset( $row->_kind ) && ! in_array( $row->_kind, array( 'vote', 'legacy' ), true ) ) {
 					if ( isset( $row->_val ) && null !== $row->_val && '' !== $row->_val ) {
 						$row->value = (int) $row->_val;
 					}
@@ -271,7 +272,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 					{$fp_sql},
 					CONVERT(status USING utf8mb4) AS status,
 					`{$column}`,
-					CONVERT('vote' USING utf8mb4) AS _kind,
+					CONVERT('legacy' USING utf8mb4) AS _kind,
 					NULL AS _val
 					FROM `{$table}`";
 				// This arm has no WHERE clause of its own (the legacy table is
@@ -416,6 +417,8 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 		}
 
 		/**
+		 * Both vote tables count rows from 1, so a row of the older table is named by a negative ID.
+		 *
 		 * @param string $table_suffix Legacy table suffix.
 		 * @param int    $row_id       Row ID.
 		 * @return int|false
@@ -423,14 +426,18 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 		public static function delete_log_row( $table_suffix, $row_id ) {
 			global $wpdb;
 
-			$row_id = absint( $row_id );
+			$is_legacy = (int) $row_id < 0;
+			$row_id    = absint( $row_id );
 			$source = self::source_for_suffix( $table_suffix );
 			if ( ! $row_id || ! $source ) {
 				return false;
 			}
 
-			if ( WP_Ulike_Pulse_Schema::table_exists() ) {
+			if ( ! $is_legacy && WP_Ulike_Pulse_Schema::table_exists() ) {
 				$pulse_table = esc_sql( WP_Ulike_Pulse_Schema::table() );
+				$gone        = has_action( 'wp_ulike_log_deleted' )
+					? $wpdb->get_row( $wpdb->prepare( "SELECT item_id, user_id, engagement_kind FROM `{$pulse_table}` WHERE id = %d AND item_type = %s", $row_id, $source['item_type'] ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					: null;
 				$removed     = $wpdb->delete(
 					WP_Ulike_Pulse_Schema::table(),
 					array(
@@ -440,13 +447,22 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 					array( '%d', '%s' )
 				);
 				if ( $removed ) {
+					if ( $gone ) {
+						do_action( 'wp_ulike_log_deleted', (int) $gone->item_id, $source['item_type'], (int) $gone->user_id, $gone->engagement_kind );
+					}
 					return $removed;
 				}
 			}
 
 			if ( WP_Ulike_Pulse_Registry::table_exists( $source['table'] ) ) {
-				$table = esc_sql( $source['table'] );
-				return $wpdb->delete( $source['table'], array( 'id' => $row_id ), array( '%d' ) );
+				$table   = esc_sql( $source['table'] );
+				$column  = esc_sql( $source['column'] );
+				$gone    = $wpdb->get_row( $wpdb->prepare( "SELECT `{$column}` AS item_id, user_id FROM `{$table}` WHERE id = %d", $row_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$removed = $wpdb->delete( $source['table'], array( 'id' => $row_id ), array( '%d' ) );
+				if ( $removed && $gone ) {
+					do_action( 'wp_ulike_log_deleted', (int) $gone->item_id, $source['item_type'], (int) $gone->user_id, 'vote' );
+				}
+				return $removed;
 			}
 
 			return false;
