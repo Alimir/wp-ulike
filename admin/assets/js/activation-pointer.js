@@ -20,14 +20,14 @@
 			return;
 		}
 
-		var body = new URLSearchParams( {
-			action: cfg.action,
-			nonce: cfg.nonce,
-		} );
+		var body = new URLSearchParams( cfg.data || {} );
+		body.set( 'action', cfg.action );
+		body.set( 'nonce', cfg.nonce );
 
 		fetch( cfg.ajaxUrl, {
 			method: 'POST',
 			credentials: 'same-origin',
+			keepalive: true,
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8' },
 			body: body.toString(),
 		} );
@@ -95,6 +95,12 @@
 				closePointer();
 			} );
 		} );
+
+		// Accepting is an answer too.
+		var form = qs( 'form', root );
+		if ( form ) {
+			form.addEventListener( 'submit', dismissPointer );
+		}
 	}
 
 	function openPointer() {
@@ -102,6 +108,12 @@
 		var source = qs( '#wp-ulike-activation-pointer-template .wp-ulike-activation-pointer__panel' );
 
 		if ( ! menu || ! source ) {
+			return;
+		}
+
+		// A suggestion waits for another visit when the menu is folded away on a
+		// phone, or when another plugin is already pointing at something.
+		if ( cfg.polite && ( ! menu.getClientRects().length || qs( '.wp-pointer' ) ) ) {
 			return;
 		}
 
@@ -133,7 +145,7 @@
 
 	function init() {
 		// Wait for the admin menu markup (folded menus, async paint).
-		window.setTimeout( openPointer, 150 );
+		window.setTimeout( openPointer, cfg.polite ? 1000 : 150 );
 	}
 
 	if ( document.readyState === 'loading' ) {

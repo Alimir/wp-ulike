@@ -2500,3 +2500,79 @@ hr.wp-ulike-about-card__body + hr,
 	from { opacity: 0; transform: translateY(3px); }
 	to { opacity: 1; transform: none; }
 }
+
+// Overview: the notification bell, suggested or being set up.
+.wp-ulike-ov-bell {
+	scroll-margin-top: 48px;
+
+	form {
+		margin: 0;
+		margin-inline-start: auto;
+	}
+
+	&__intro {
+		display: flex;
+		align-items: flex-start;
+		gap: 14px;
+
+		p {
+			margin: 4px 0 0;
+			color: #50575e;
+		}
+	}
+
+	&__icon {
+		display: flex;
+		flex: none;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		border-radius: 50%;
+		background: rgba(201, 72, 74, 0.1);
+		color: #c9484a;
+
+		svg {
+			width: 24px;
+			height: 24px;
+		}
+	}
+
+	&__new {
+		margin-inline-start: 6px;
+		padding: 2px 8px;
+		border-radius: 999px;
+		background: #c9484a;
+		color: #fff;
+		font-size: 11px;
+		font-weight: 600;
+		vertical-align: 1px;
+	}
+
+	&__actions {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-top: 14px;
+		padding-inline-start: 58px;
+
+		form {
+			margin-inline-start: 0;
+		}
+	}
+
+	&__text {
+		margin: 0;
+		color: #50575e;
+	}
+
+	&__live {
+		flex: none;
+		color: #1d2327;
+		font-size: 16px;
+	}
+
+	&__try > .button {
+		margin-inline-start: auto;
+	}
+}

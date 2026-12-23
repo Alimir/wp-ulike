@@ -371,6 +371,7 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 			$hints[] = self::trend_hint( $live, $trend );
 
 			if ( $is_admin ) {
+				$hints[] = self::notifications_hint();
 				$hints[] = self::summary_hint();
 				$hints[] = self::review_hint( $live );
 			}
@@ -490,6 +491,29 @@ if ( ! class_exists( 'WP_Ulike_Hub_Insights' ) ) {
 				'action'   => array(
 					'label' => __( 'Turn on', 'wp-ulike' ),
 					'url'   => admin_url( 'admin.php?page=wp-ulike-settings&settings-page=general' ),
+				),
+			);
+		}
+
+		/**
+		 * Tell administrators of sites with members about the notification bell
+		 * once. It never turns itself on. Dismissing it is permanent.
+		 *
+		 * @return array<string, mixed>|null
+		 */
+		protected static function notifications_hint() {
+			if ( ! WP_Ulike_Notifications::is_suggested() ) {
+				return null;
+			}
+
+			return array(
+				'id'       => WP_Ulike_Notifications::HINT,
+				'priority' => 54,
+				'icon'     => 'tip',
+				'text'     => __( 'New: a notification bell that shows members who liked their posts and comments.', 'wp-ulike' ),
+				'action'   => array(
+					'label' => __( 'Take a look', 'wp-ulike' ),
+					'url'   => WP_Ulike_Overview::get_about_url() . '#wp-ulike-bell-card',
 				),
 			);
 		}

@@ -90,7 +90,7 @@
 			input.checked = initial.surfaces.indexOf( input.value ) !== -1;
 		} );
 
-		[ [ 'who_can_vote', initial.who_can_vote ], [ 'unlike_rule', initial.unlike_rule ], [ 'show_likers', initial.show_likers ], [ 'template', initial.template ] ].forEach( function ( pair ) {
+		[ [ 'who_can_vote', initial.who_can_vote ], [ 'unlike_rule', initial.unlike_rule ], [ 'show_likers', initial.show_likers ], [ 'template', initial.template ], [ 'bell', initial.bell ] ].forEach( function ( pair ) {
 			var input = pair[ 1 ] ? qs( 'input[name="' + pair[ 0 ] + '"][value="' + pair[ 1 ] + '"]', dialog ) : null;
 			if ( input ) {
 				input.checked = true;
@@ -219,6 +219,7 @@
 		body.set( 'unlike_rule', selectedValue( 'unlike_rule' ) || 'allow' );
 		body.set( 'show_likers', selectedValue( 'show_likers' ) || 'no' );
 		body.set( 'template', selectedValue( 'template' ) );
+		body.set( 'bell', selectedValue( 'bell' ) || 'no' );
 		getSurfaces().forEach( function ( value ) {
 			body.append( 'surfaces[]', value );
 		} );
@@ -335,7 +336,10 @@
 				var actions = qs( '[data-setup-success-actions]', dialog );
 				var settingsLink = qs( '[data-setup-open-settings]', dialog );
 				var viewLink = qs( '[data-setup-view-site]', dialog );
-				if ( settingsLink ) {
+				if ( settingsLink && data.data && data.data.bellUrl ) {
+					settingsLink.setAttribute( 'href', data.data.bellUrl );
+					settingsLink.textContent = cfg.i18n.placeBell;
+				} else if ( settingsLink ) {
 					settingsLink.setAttribute( 'href', cfg.afterUrl );
 				}
 				if ( viewLink ) {

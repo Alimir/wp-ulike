@@ -431,6 +431,9 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 
 			if ( WP_Ulike_Pulse_Schema::table_exists() ) {
 				$pulse_table = esc_sql( WP_Ulike_Pulse_Schema::table() );
+				$gone        = has_action( 'wp_ulike_log_deleted' )
+					? $wpdb->get_row( $wpdb->prepare( "SELECT item_id, user_id, engagement_kind FROM `{$pulse_table}` WHERE id = %d AND item_type = %s", $row_id, $source['item_type'] ) ) // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					: null;
 				$removed     = $wpdb->delete(
 					WP_Ulike_Pulse_Schema::table(),
 					array(
@@ -440,13 +443,22 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Log_Bridge' ) ) {
 					array( '%d', '%s' )
 				);
 				if ( $removed ) {
+					if ( $gone ) {
+						do_action( 'wp_ulike_log_deleted', (int) $gone->item_id, $source['item_type'], (int) $gone->user_id, $gone->engagement_kind );
+					}
 					return $removed;
 				}
 			}
 
 			if ( WP_Ulike_Pulse_Registry::table_exists( $source['table'] ) ) {
-				$table = esc_sql( $source['table'] );
-				return $wpdb->delete( $source['table'], array( 'id' => $row_id ), array( '%d' ) );
+				$table   = esc_sql( $source['table'] );
+				$column  = esc_sql( $source['column'] );
+				$gone    = $wpdb->get_row( $wpdb->prepare( "SELECT `{$column}` AS item_id, user_id FROM `{$table}` WHERE id = %d", $row_id ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$removed = $wpdb->delete( $source['table'], array( 'id' => $row_id ), array( '%d' ) );
+				if ( $removed && $gone ) {
+					do_action( 'wp_ulike_log_deleted', (int) $gone->item_id, $source['item_type'], (int) $gone->user_id, 'vote' );
+				}
+				return $removed;
 			}
 
 			return false;

@@ -1,0 +1,97 @@
+// Notification bell button. Printed inline with the first bell on a page, so keep it tiny.
+// Nothing shows until the page knows a member is signed in.
+html:not(.wp-ulike-has-member) {
+	.wp-ulike-bell:not(.is-preview),
+	.wp-ulike-bell-item,
+	a[href$="#wp-ulike-notifications"] {
+		display: none !important;
+	}
+}
+
+.wp-ulike-bell {
+	display: inline-flex;
+	vertical-align: middle;
+
+	// The block lines up like any other block.
+	&.wp-block-wp-ulike-bell {
+		display: flex;
+	}
+
+	// Themes style every button. ":not(#_)" outranks them and stays free of !important.
+	.wp-ulike-bell__button:not(#_) {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.5em;
+		width: auto;
+		min-width: 40px;
+		height: auto;
+		min-height: 40px;
+		margin: 0;
+		padding: 8px;
+		border: 0;
+		border-radius: 999px;
+		// Themes outline what was clicked. Only the keyboard gets a ring, below.
+		outline: 0;
+		background: transparent;
+		box-shadow: none;
+		color: inherit;
+		font: inherit;
+		letter-spacing: inherit;
+		text-decoration: none;
+		text-transform: inherit;
+		transform: none;
+		cursor: pointer;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.wp-ulike-bell__button:hover:not(#_) {
+		opacity: 0.75;
+	}
+
+	.wp-ulike-bell__button:focus-visible:not(#_) {
+		outline: 2px solid currentColor;
+		outline-offset: 1px;
+	}
+
+	.wp-ulike-bell__icon {
+		position: relative;
+		display: inline-flex;
+
+		svg {
+			display: block;
+			width: var(--wp-ulike-bell-size, clamp(20px, 1.4em, 32px));
+			height: var(--wp-ulike-bell-size, clamp(20px, 1.4em, 32px));
+			fill: none;
+			stroke: currentColor;
+		}
+	}
+
+	.wp-ulike-bell__badge {
+		position: absolute;
+		top: -6px;
+		inset-inline-start: 50%;
+		box-sizing: border-box;
+		min-width: 18px;
+		height: 18px;
+		padding: 0 5px;
+		border-radius: 9px;
+		background: #c9484a;
+		color: #fff;
+		font: 600 11px/18px system-ui, sans-serif;
+		letter-spacing: 0;
+		text-align: center;
+		white-space: nowrap;
+
+		&[hidden] {
+			display: none;
+		}
+	}
+}
+
+@media (pointer: coarse) {
+	.wp-ulike-bell .wp-ulike-bell__button:not(#_) {
+		min-width: 44px;
+		min-height: 44px;
+	}
+}

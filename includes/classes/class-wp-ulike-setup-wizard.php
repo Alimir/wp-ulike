@@ -221,6 +221,7 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 						'whoLoggedIn' => __( 'members only', 'wp-ulike' ),
 						'likersOn'    => __( 'show who liked', 'wp-ulike' ),
 						'likersOff'   => __( 'names stay hidden', 'wp-ulike' ),
+						'placeBell'   => __( 'Place your bell', 'wp-ulike' ),
 						'tryNext'     => __( 'Open a matching page and try a like.', 'wp-ulike' ),
 						'styleLabel'  => __( '%s style', 'wp-ulike' ),
 						'recap'       => /* translators: 1: places, 2: who can like, 3: likers visibility, 4: next step. */ __( 'Likes on %1$s. %2$s. %3$s. %4$s.', 'wp-ulike' ),
@@ -333,6 +334,9 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			$presets = self::presets();
 			$key     = self::default_preset();
 			$choices = isset( $presets[ $key ] ) ? $presets[ $key ] : array();
+
+			// Never on unless someone asks for it.
+			$choices['bell'] = wp_ulike_is_feature_enabled( WP_Ulike_Notifications::FEATURE ) ? 'yes' : 'no';
 
 			if ( self::is_rerun() ) {
 				$current = self::current_choices();
@@ -522,9 +526,37 @@ if ( ! class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
 			}
 
 			self::persist_choices( $surfaces, $who_can_vote, $unlike_rule, $show_likers, $template, $template_overrides );
+			$bell_url = self::save_bell_choice( isset( $_POST['bell'] ) ? sanitize_key( wp_unslash( $_POST['bell'] ) ) : '' );
 			self::clear_pending();
 
-			wp_send_json_success();
+			wp_send_json_success( $bell_url ? array( 'bellUrl' => $bell_url ) : null );
+		}
+
+		/**
+		 * Follow the answer about the notification bell.
+		 *
+		 * @param string $choice yes or no; anything else changes nothing.
+		 * @return string Where to place a bell that was just turned on, or an empty string.
+		 */
+		protected static function save_bell_choice( $choice ) {
+			$enabled = wp_ulike_is_feature_enabled( WP_Ulike_Notifications::FEATURE );
+
+			if ( 'yes' === $choice && ! $enabled ) {
+				WP_Ulike_Notifications::switch_on();
+
+				return WP_Ulike_Overview::get_about_url() . '#wp-ulike-bell-card';
+			}
+
+			if ( 'no' === $choice ) {
+				// Asked and answered, so the admin screens do not suggest it again.
+				WP_Ulike_Quick_Settings::dismiss( WP_Ulike_Notifications::HINT );
+
+				if ( $enabled ) {
+					WP_Ulike_Notifications::switch_off();
+				}
+			}
+
+			return '';
 		}
 
 		/**

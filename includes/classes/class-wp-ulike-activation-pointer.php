@@ -71,7 +71,7 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 		 * @param int $user_id User ID.
 		 * @return bool
 		 */
-		protected static function is_pointer_pending( $user_id = 0 ) {
+		public static function is_pending( $user_id = 0 ) {
 			if ( ! $user_id ) {
 				$user_id = get_current_user_id();
 			}
@@ -91,7 +91,7 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 				return false;
 			}
 
-			if ( ! self::is_pointer_pending() || ! self::user_has_menu_capability() ) {
+			if ( ! self::is_pending() || ! self::user_has_menu_capability() ) {
 				return false;
 			}
 
@@ -109,6 +109,22 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 				return;
 			}
 
+			self::enqueue(
+				array(
+					'action' => self::AJAX_ACTION,
+					'nonce'  => wp_create_nonce( self::AJAX_ACTION ),
+				)
+			);
+		}
+
+		/**
+		 * Load the pointer's look and script.
+		 *
+		 * @param array<string,mixed> $config action and nonce of the request that dismisses it, data to
+		 *                                    send along, and polite to wait for other plugins' pointers.
+		 * @return void
+		 */
+		public static function enqueue( array $config ) {
 			$css_path = WP_ULIKE_ADMIN_DIR . '/assets/css/activation-pointer.css';
 			$js_path  = WP_ULIKE_ADMIN_DIR . '/assets/js/activation-pointer.js';
 			$css_ver  = file_exists( $css_path ) ? (string) filemtime( $css_path ) : WP_ULIKE_VERSION;
@@ -135,9 +151,7 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 				array(
 					'menuSelector' => self::MENU_SELECTOR,
 					'ajaxUrl'      => admin_url( 'admin-ajax.php' ),
-					'action'       => self::AJAX_ACTION,
-					'nonce'        => wp_create_nonce( self::AJAX_ACTION ),
-				)
+				) + $config
 			);
 		}
 
@@ -162,7 +176,7 @@ if ( ! class_exists( 'WP_Ulike_Activation_Pointer' ) ) {
 		 * @return void
 		 */
 		public static function maybe_network_notice() {
-			if ( ! is_multisite() || ! is_network_admin() || ! self::is_pointer_pending() || ! self::user_has_menu_capability() ) {
+			if ( ! is_multisite() || ! is_network_admin() || ! self::is_pending() || ! self::user_has_menu_capability() ) {
 				return;
 			}
 

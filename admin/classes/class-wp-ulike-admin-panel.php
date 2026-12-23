@@ -438,6 +438,12 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                 'fields' => $content_types_fields
             );
 
+            // Notification bell, while the feature is on.
+            $notifications = WP_Ulike_Notification_Admin::settings_section();
+            if ( $notifications ) {
+                $sections[] = $notifications;
+            }
+
             // Pro: keep real settings tabs. Free: one teaser page after enough likes.
             $is_pro_active     = defined( 'WP_ULIKE_PRO_VERSION' );
             $show_pro_sections = $is_pro_active || wp_ulike_should_show_pro_upsells();
@@ -1159,6 +1165,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
             $child_order = array(
                 'content-types',
                 'general',
+                'notification-bell',
                 'pro-features',
                 'profiles',
                 'login-signup',

@@ -22,6 +22,7 @@ WP_Ulike_Deactivation_Feedback::init();
 WP_Ulike_Help_Beacon::init();
 WP_Ulike_Setup_Wizard::init();
 WP_Ulike_Activation_Pointer::init();
+WP_Ulike_Feature_Pointer::init();
 
 // include about menu functions
 require_once( WP_ULIKE_ADMIN_DIR . '/admin-functions.php');

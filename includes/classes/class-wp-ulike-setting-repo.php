@@ -283,7 +283,11 @@ class wp_ulike_setting_repo {
 	 * @return boolean
 	 */
 	public static function hasNotification( $typeName ){
-		$enable_notice = self::getOption( 'buddypress_group|enable_add_notification', false );
+		// The WP ULike bell tells members about everything except activities. Never notify twice.
+		if ( 'activity' !== $typeName && WP_Ulike_Notifications::is_enabled() ) {
+			return false;
+		}
+		$enable_notice = self::getOption( 'buddypress_group|enable_add_notification', false ) || WP_Ulike_Notifications::uses_buddypress();
 		$filter_notice = self::getOption( 'buddypress_group|filter_user_notification_types', array() );
 		// Ensure filter_notice is always an array to prevent in_array() errors
 		if ( ! is_array( $filter_notice ) ) {

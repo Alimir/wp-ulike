@@ -570,6 +570,7 @@ if( ! function_exists( 'wp_ulike_get_scheduled_hooks' ) ){
 			'wp_ulike_hub_refresh_facts',
 			'wp_ulike_hub_refresh_news',
 			'wp_ulike_weekly_summary',
+			'wp_ulike_notifications_cleanup',
 		);
 	}
 }
@@ -605,7 +606,7 @@ if( ! function_exists( 'wp_ulike_get_features' ) ){
 	 *                               recorded or URLs stop resolving.
 	 *
 	 * A switch records whether the site uses a feature at all, and every feature
-	 * starts on. It must not be wired to a setting that records whether the
+	 * starts on unless it is listed by wp_ulike_get_opt_in_features(). It must not be wired to a setting that records whether the
 	 * feature is *configured* — that would read as off on a site that has simply
 	 * not set the feature up yet, and then hide the settings needed to set it up.
 	 *
@@ -637,6 +638,13 @@ if( ! function_exists( 'wp_ulike_get_features' ) ){
 				// to their default look, so this should not be a surprise.
 				'warning'     => __( 'Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?', 'wp-ulike' ),
 			),
+		);
+
+		$features['notifications'] = array(
+			'label'       => __( 'Notification Bell', 'wp-ulike' ),
+			'description' => __( 'Shows members who liked their posts and comments.', 'wp-ulike' ),
+			'icon'        => 'bell',
+			'url'         => admin_url( 'admin.php?page=wp-ulike-settings&settings-page=notification-bell' ),
 		);
 
 		$features = apply_filters( 'wp_ulike_features', $features );
@@ -678,6 +686,18 @@ if( ! function_exists( 'wp_ulike_update_disabled_features' ) ){
 	}
 }
 
+if( ! function_exists( 'wp_ulike_get_opt_in_features' ) ){
+	/**
+	 * Features that stay off until an administrator switches them on, so an
+	 * update never changes what a site's visitors see.
+	 *
+	 * @return string[]
+	 */
+	function wp_ulike_get_opt_in_features(){
+		return (array) apply_filters( 'wp_ulike_opt_in_features', array( 'notifications' ) );
+	}
+}
+
 if( ! function_exists( 'wp_ulike_is_feature_enabled' ) ){
 	/**
 	 * Whether a feature is switched on.
@@ -689,7 +709,11 @@ if( ! function_exists( 'wp_ulike_is_feature_enabled' ) ){
 	 * @return boolean
 	 */
 	function wp_ulike_is_feature_enabled( $key ){
-		$enabled = ! in_array( $key, wp_ulike_get_disabled_features(), true );
+		if( in_array( $key, wp_ulike_get_opt_in_features(), true ) ){
+			$enabled = in_array( $key, (array) get_option( 'wp_ulike_opted_in_features', array() ), true );
+		} else {
+			$enabled = ! in_array( $key, wp_ulike_get_disabled_features(), true );
+		}
 
 		return (bool) apply_filters( 'wp_ulike_is_feature_enabled', $enabled, $key );
 	}
@@ -727,6 +751,8 @@ if( ! function_exists( 'wp_ulike_save_feature_states' ) ){
 		$enabled_keys = is_array( $enabled_keys ) ? $enabled_keys : array();
 		$disabled     = wp_ulike_get_disabled_features();
 		$changed      = array();
+		$opt_in       = wp_ulike_get_opt_in_features();
+		$opted_in     = (array) get_option( 'wp_ulike_opted_in_features', array() );
 
 		foreach( wp_ulike_get_features() as $key => $feature ){
 			$was     = wp_ulike_is_feature_enabled( $key );
@@ -738,12 +764,18 @@ if( ! function_exists( 'wp_ulike_save_feature_states' ) ){
 
 			$disabled = array_diff( $disabled, array( $key ) );
 
-			if( ! $enabled ){
+			if( in_array( $key, $opt_in, true ) ){
+				$opted_in = array_diff( $opted_in, array( $key ) );
+				if( $enabled ){
+					$opted_in[] = $key;
+				}
+			} elseif( ! $enabled ){
 				$disabled[] = $key;
 			}
 		}
 
 		wp_ulike_update_disabled_features( $disabled );
+		update_option( 'wp_ulike_opted_in_features', array_values( $opted_in ), true );
 
 		/**
 		 * Fires after feature switches are saved.

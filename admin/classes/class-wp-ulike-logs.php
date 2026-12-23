@@ -186,6 +186,36 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		}
 
 		/**
+		 * Item and voter of the rows being removed, read only when something listens.
+		 *
+		 * @param string $table Escaped legacy table name.
+		 * @param int[]  $ids   Row IDs.
+		 * @return object[]
+		 */
+		private function rows_about_to_go( $table, array $ids ) {
+			$source = WP_Ulike_Pulse_Registry::legacy_source_for_type( $this->identifier );
+			if ( ! $source || ! has_action( 'wp_ulike_log_deleted' ) ) {
+				return array();
+			}
+
+			$column = esc_sql( $source['column'] );
+			$in     = implode( ',', array_map( 'absint', $ids ) );
+
+			return (array) $this->wpdb->get_results( "SELECT `{$column}` AS item_id, user_id FROM `{$table}` WHERE id IN({$in})" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Identifiers from the type registry; IDs are integers.
+		}
+
+		/**
+		 * @param object[] $rows Rows from rows_about_to_go().
+		 * @return void
+		 */
+		private function announce_deleted( array $rows ) {
+			$source = WP_Ulike_Pulse_Registry::legacy_source_for_type( $this->identifier );
+			foreach ( $rows as $row ) {
+				do_action( 'wp_ulike_log_deleted', (int) $row->item_id, $source['item_type'], (int) $row->user_id, 'vote' );
+			}
+		}
+
+		/**
 		 * Delete selected rows
 		 *
 		 * @param array $items
@@ -216,7 +246,9 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 			if( ! empty( $selectedIds ) ){
 				$placeholders = implode( ',', array_fill( 0, count( $selectedIds ), '%d' ) );
 				$wpdb = $this->wpdb;
+				$gone = $this->rows_about_to_go( $table, $selectedIds );
 				$wpdb->query( $wpdb->prepare( "DELETE FROM `{$table}` WHERE `id` IN({$placeholders})", $selectedIds ) ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQL.NotPrepared -- Table and column names come from the type registry; the search clause is prepared.
+				$this->announce_deleted( $gone );
 			}
 		}
 
@@ -234,11 +266,17 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 			$table   = $this->legacy_table_sql();
 			$item_id = absint( $item_id );
 
-			return $this->wpdb->delete(
+			$gone    = $this->rows_about_to_go( $table, array( $item_id ) );
+			$deleted = $this->wpdb->delete(
 				$table,
 				array( 'id' => $item_id ),
 				array( '%d' )
 			);
+			if ( $deleted ) {
+				$this->announce_deleted( $gone );
+			}
+
+			return $deleted;
 		}
 
 		/**

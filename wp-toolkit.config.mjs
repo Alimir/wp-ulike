@@ -16,17 +16,24 @@ export default {
 					output: 'assets/js/wp-ulike.js',
 					minOutput: 'assets/js/wp-ulike.min.js',
 				},
+				{
+					sources: ['assets/js/src/bell.js'],
+					output: 'assets/js/bell.js',
+					minOutput: 'assets/js/bell.min.js',
+				},
 			],
 			minify: [],
 		},
 		css: {
 			sassEntries: {
 				'assets/css/wp-ulike.css': 'assets/sass/wp-ulike.scss',
+				'assets/css/bell.css': 'assets/sass/bell.scss',
+				'assets/css/bell-button.css': 'assets/sass/bell-button.scss',
 				'admin/assets/css/admin.css': 'admin/assets/sass/admin.scss',
 				'admin/assets/css/plugins.css': 'admin/assets/sass/plugins.scss',
 				'admin/assets/css/hub.css': 'admin/assets/sass/hub.scss',
 			},
-			minifySeparate: ['assets/css/wp-ulike.css'],
+			minifySeparate: ['assets/css/wp-ulike.css', 'assets/css/bell.css', 'assets/css/bell-button.css'],
 		},
 		watch: {
 			scss: [],
@@ -36,6 +43,7 @@ export default {
 
 	build: {
 		excludes: [
+			'docs',
 			'assets/sass',
 			'admin/assets/sass',
 			'assets/js/src',
@@ -50,7 +58,13 @@ export default {
 			'includes/blocks/button/webpack.config.js',
 			'includes/blocks/top-content/webpack.config.js',
 		],
-		devOnlyFiles: ['assets/js/wp-ulike.js', 'assets/css/wp-ulike.css'],
+		devOnlyFiles: [
+			'assets/js/wp-ulike.js',
+			'assets/css/wp-ulike.css',
+			'assets/js/bell.js',
+			'assets/css/bell.css',
+			'assets/css/bell-button.css',
+		],
 		preprocess: {
 			DEV: false,
 			TODO: false,

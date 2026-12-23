@@ -825,6 +825,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 			} )();
 			</script>
 
+			<?php WP_Ulike_Notification_Admin::render_card(); ?>
+
 			<!-- Features -->
 			<?php $features = isset( $data['features'] ) && is_array( $data['features'] ) ? $data['features'] : array(); ?>
 			<?php if ( ! empty( $features ) ) : ?>
