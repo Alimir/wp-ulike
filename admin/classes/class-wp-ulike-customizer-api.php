@@ -28,6 +28,13 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
         protected static $schema_cache = null;
 
         /**
+         * Button style the preview is limited to ('' = show all).
+         *
+         * @var string
+         */
+        protected $preview_focus = '';
+
+        /**
          * Field types that are informational only (not form fields)
          */
         const INFORMATIONAL_FIELD_TYPES = array( 'submessage', 'content', 'heading', 'subheading', 'callback' );
@@ -169,6 +176,95 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
         }
 
         /**
+         * Where each template is in use on the site: style => [ label, ... ].
+         *
+         * Reads the template picked for each content type in Settings, and the
+         * template of every enabled Pro Display Automation rule. Order follows
+         * the content types, so the first entry is the most prominent one.
+         *
+         * @return array<string, string[]>
+         */
+        protected function get_template_usage() {
+            $labels = array(
+                'posts_group'      => __( 'Posts', 'wp-ulike' ),
+                'comments_group'   => __( 'Comments', 'wp-ulike' ),
+                'buddypress_group' => __( 'Activities', 'wp-ulike' ),
+                'bbpress_group'    => __( 'Topics', 'wp-ulike' ),
+            );
+
+            $used     = array();
+            $settings = get_option( 'wp_ulike_settings', array() );
+            if ( is_array( $settings ) ) {
+                foreach ( $settings as $key => $group ) {
+                    if ( is_string( $key ) && '_group' === substr( $key, -6 ) && is_array( $group ) && ! empty( $group['template'] ) ) {
+                        $used[ (string) $group['template'] ][] = isset( $labels[ $key ] )
+                            ? $labels[ $key ]
+                            : ucfirst( str_replace( '_', ' ', substr( $key, 0, -6 ) ) );
+                    }
+                }
+            }
+
+            // Pro Display Automation: a rule with its own template puts that template on the page.
+            $rules = get_option( 'wp_ulike_pro_display_rules', array() );
+            if ( is_array( $rules ) ) {
+                foreach ( $rules as $rule ) {
+                    if ( ! is_array( $rule ) || empty( $rule['enabled'] ) || empty( $rule['template'] ) ) {
+                        continue;
+                    }
+                    $title = ! empty( $rule['title'] ) ? (string) $rule['title'] : __( 'Display rule', 'wp-ulike' );
+                    $used[ (string) $rule['template'] ][] = $title;
+                }
+            }
+
+            foreach ( $used as $style => $places ) {
+                $used[ $style ] = array_values( array_unique( $places ) );
+            }
+
+            return $used;
+        }
+
+        /**
+         * Templates a button style can be limited to.
+         *
+         * The id is the wrapper class every template prints on its .wpulike
+         * element, so a scoped rule needs no markup or script change. Each
+         * entry lists where the template is used (posts, comments, ...), so
+         * a person picks "Crown, used on Posts" instead of guessing.
+         *
+         * @return array[] { id, label, used_on[] }
+         */
+        protected function get_template_scopes() {
+            if ( ! function_exists( 'wp_ulike_generate_templates_list' ) ) {
+                return array();
+            }
+
+            $used = $this->get_template_usage();
+
+            $scopes = array();
+            foreach ( (array) wp_ulike_generate_templates_list() as $style => $template ) {
+                if ( empty( $template['callback'] ) || ! is_callable( $template['callback'] ) ) {
+                    continue;
+                }
+                if ( ! empty( $template['is_engagement_template'] ) ) {
+                    continue;
+                }
+                if ( ! empty( $template['is_locked'] ) && ! defined( 'WP_ULIKE_PRO_VERSION' ) ) {
+                    continue;
+                }
+                $scopes[] = array(
+                    'id'      => (string) $style,
+                    'label'   => ! empty( $template['name'] ) ? (string) $template['name'] : (string) $style,
+                    'symbol'  => ! empty( $template['symbol'] ) ? esc_url_raw( $template['symbol'] ) : '',
+                    'scope_class' => wp_ulike_get_template_style_class( $style ),
+                    'aliases' => wp_ulike_get_template_class_names( $style ),
+                    'used_on' => isset( $used[ $style ] ) ? array_values( array_unique( $used[ $style ] ) ) : array(),
+                );
+            }
+
+            return $scopes;
+        }
+
+        /**
          * Build schema from customizer sections
          */
         protected function build_schema_from_customizer() {
@@ -181,6 +277,9 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
             $schema = array(
                 'pages' => apply_filters( 'wp_ulike_optiwich_customizer_pages', $pages ),
             );
+
+            $schema['template_scopes']       = $this->get_template_scopes();
+            $schema['template_scope_config'] = wp_ulike_get_template_scope_config();
 
             if ( class_exists( 'wp_ulike_developer_options' ) ) {
                 $schema['preview_styles'] = wp_ulike_developer_options::preview_styles();
@@ -290,6 +389,9 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                             }
                             if ( isset( $section['nav_placement'] ) ) {
                                 $section_data['nav_placement'] = $section['nav_placement'];
+                            }
+                            if ( ! empty( $section['template_scope'] ) ) {
+                                $section_data['template_scope'] = true;
                             }
                             if ( isset( $section['panel'] ) ) {
                                 $section_data['panel'] = $section['panel'];
@@ -771,6 +873,11 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
             // Add preview parameter to detect preview mode in pro version
             $_GET['preview'] = true;
 
+            // Optional: show one button style (the one being customized) on its own.
+            $this->preview_focus = isset( $_GET['style'] )
+                ? sanitize_html_class( wp_unslash( $_GET['style'] ) )
+                : '';
+
             // Render template preview
             $preview_html = $this->render_template_preview( $template_type );
 
@@ -918,6 +1025,9 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
             min-height: 100vh;
             overflow-y: auto;
         }
+        .ulp-customizer-button-more { grid-column: 1 / -1; margin-top: 4px; }
+        .ulp-customizer-button-more > summary { cursor: pointer; padding: 10px 4px; font-size: 12px; font-weight: 600; color: #50575e; }
+        .ulp-customizer-button-more > .ulp-customizer-button-templates { margin-top: 8px; }
         .ulp-customizer-preview-root {
             width: 100%;
             max-width: 100%;
@@ -1029,6 +1139,9 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                 if ( ! empty( $template['is_locked'] ) && ! defined( 'WP_ULIKE_PRO_VERSION' ) ) {
                     continue;
                 }
+                if ( '' !== $this->preview_focus && $style !== $this->preview_focus ) {
+                    continue;
+                }
 
                 $markup = do_shortcode(
                     sprintf(
@@ -1046,9 +1159,29 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                 }
 
                 $template_html[ $style ] = array(
+                    'style'  => $style,
                     'label'  => ! empty( $template['name'] ) ? $template['name'] : $style,
                     'markup' => $markup,
                 );
+            }
+
+            // Templates in use come first, so what people see on their site is on top.
+            $usage = $this->get_template_usage();
+            if ( '' === $this->preview_focus && ! empty( $usage ) ) {
+                $ordered = array();
+                foreach ( array_keys( $usage ) as $used_style ) {
+                    if ( isset( $template_html[ $used_style ] ) ) {
+                        $ordered[ $used_style ] = $template_html[ $used_style ];
+                    }
+                }
+                foreach ( $template_html as $style => $item ) {
+                    if ( ! isset( $ordered[ $style ] ) ) {
+                        $ordered[ $style ] = $item;
+                    }
+                }
+                $template_html = $ordered;
+                reset( $template_html );
+                $first_style = (string) key( $template_html );
             }
 
             // Vote states for the first template — targets Active / Removed controls.
@@ -1077,7 +1210,9 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
 
                 $first_label = $template_html[ $first_style ]['label'];
                 echo '<div class="ulp-customizer-button-preview-item ulp-customizer-button-states">';
-                echo '<p class="ulp-customizer-preview-label">' . esc_html( $first_label ) . '</p>';
+                echo '<p class="ulp-customizer-preview-label">' . esc_html( $first_label );
+                $this->render_preview_tags( $usage[ $first_style ] ?? array(), $template_html[ $first_style ]['markup'] );
+                echo '</p>';
                 echo '<div class="ulp-customizer-button-states-grid">';
                 foreach ( $states as $state ) {
                     echo '<div class="ulp-customizer-button-state">';
@@ -1089,27 +1224,86 @@ if ( ! class_exists( 'wp_ulike_customizer_api' ) ) {
                 echo '</div></div>';
             }
 
-            echo '<div class="ulp-customizer-button-templates">';
-            foreach ( $template_html as $style => $item ) {
-                // First template already shown in vote states.
-                if ( $style === $first_style ) {
-                    continue;
-                }
-                echo '<div class="ulp-customizer-button-preview-item">';
-                echo '<p class="ulp-customizer-preview-label">' . esc_html( $item['label'] ) . '</p>';
+            $render_item = function ( $item ) use ( $usage ) {
+                echo '<div class="ulp-customizer-button-preview-item' . ( $this->is_pair_markup( $item['markup'] ) ? ' is-pair' : '' ) . '" data-style="' . esc_attr( $item['style'] ) . '">';
+                echo '<p class="ulp-customizer-preview-label">' . esc_html( $item['label'] );
+                $this->render_preview_tags( $usage[ $item['style'] ] ?? array(), $item['markup'] );
+                echo '</p>';
                 // Always show the idle (unliked) state — a liked preview post would
                 // otherwise lock templates like Animated Heart on the white active icon.
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- shortcode markup
                 echo $this->mutate_button_preview_state( $item['markup'], 'default_forced' );
                 echo '</div>';
+            };
+
+            // Unused templates fold away once some are in use; otherwise show every template.
+            $in_use = array();
+            $rest   = array();
+            foreach ( $template_html as $style => $item ) {
+                // First template already shown in vote states.
+                if ( $style === $first_style ) {
+                    continue;
+                }
+                if ( isset( $usage[ $style ] ) ) {
+                    $in_use[] = $item;
+                } else {
+                    $rest[] = $item;
+                }
+            }
+            $fold = '' === $this->preview_focus && ! empty( $usage ) && ! empty( $rest );
+
+            echo '<div class="ulp-customizer-button-templates">';
+            foreach ( $fold ? $in_use : array_merge( $in_use, $rest ) as $item ) {
+                $render_item( $item );
+            }
+            if ( $fold ) {
+                echo '<details class="ulp-customizer-button-more"><summary>';
+                /* translators: %d: number of other templates. */
+                echo esc_html( sprintf( __( 'Other templates (%d)', 'wp-ulike' ), count( $rest ) ) );
+                echo '</summary><div class="ulp-customizer-button-templates">';
+                foreach ( $rest as $item ) {
+                    $render_item( $item );
+                }
+                echo '</div></details>';
             }
             echo '</div>';
 
-            $this->render_login_prompt_preview();
+            // The login prompt is styled for the whole site, not per template, so it
+            // stays out of a single-template view where it cannot be edited.
+            if ( '' === $this->preview_focus ) {
+                $this->render_login_prompt_preview();
+            }
 
             echo '</div>';
 
             remove_filter( 'wp_ulike_add_templates_args', $hide_likers, 999 );
+        }
+
+        /**
+         * Whether a template renders two buttons (like and dislike).
+         *
+         * @param string $markup Template markup.
+         * @return bool
+         */
+        protected function is_pair_markup( $markup ) {
+            return substr_count( (string) $markup, 'wp_ulike_general_class' ) > 1;
+        }
+
+        /**
+         * Small notes under a template's name in the preview: where it is used,
+         * and that it is a pair (two buttons: like and dislike), so the second
+         * button does not look like a duplicate.
+         *
+         * @param string[] $places Where the template is used.
+         * @param string   $markup Template markup.
+         */
+        protected function render_preview_tags( $places, $markup ) {
+            if ( ! empty( $places ) ) {
+                echo '<span class="ulp-customizer-preview-tag">' . esc_html( implode( ', ', $places ) ) . '</span>';
+            }
+            if ( $this->is_pair_markup( $markup ) ) {
+                echo '<span class="ulp-customizer-preview-tag">' . esc_html__( 'Like + Dislike pair', 'wp-ulike' ) . '</span>';
+            }
         }
 
         /**

@@ -1072,6 +1072,7 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 				$users_cache[ $user_obj->ID ] = $user_obj;
 			}
 			wp_ulike_get_author_page_url( 0, $user_ids );
+			update_meta_cache( 'user', $user_ids );
 
 			foreach ( $get_users as $user ) {
 				$user_id = absint( $user );
@@ -1084,7 +1085,7 @@ if( ! function_exists( 'wp_ulike_get_likers_template' ) ){
 				if ( $user_info ):
 					if( strpos( $out_template, '%USER_AVATAR%' ) !== false ) {
 						$avatar_size 	= $parsed_args['avatar_size'];
-						$USER_AVATAR 	= get_avatar( $user_info->user_email, $avatar_size, '' , 'avatar' );
+						$USER_AVATAR 	= wp_ulike_get_liker_avatar( $user_info, $avatar_size, array( 'class' => 'avatar' ) );
 						$out_template 	= str_replace( "%USER_AVATAR%", $USER_AVATAR, $out_template );
 					}
 					if( strpos( $out_template, '%USER_NAME%' ) !== false) {

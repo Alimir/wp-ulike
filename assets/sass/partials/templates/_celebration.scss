@@ -1,0 +1,187 @@
+/**
+ * Shared grammar for the celebration templates (Crown, Confetti).
+ *
+ * One control: a 44px stage with the mark, then the count, all inside a
+ * single button. Quiet until liked, then it takes the template's accent.
+ *
+ * How the motion stays quiet on reload, with no script changes:
+ * The liked look is plain CSS on .wp_ulike_btn_is_active, and the motion is a
+ * transition of one registered number, --wpulike-p, from 0 to 1. A page that
+ * loads already liked starts at 1, so nothing replays. Each template turns
+ * that number into a path with calc() (a drop, an arc, a flash). Browsers
+ * without @property skip the motion and show the finished state.
+ *
+ * Each template sets --wpulike-accent (text and ring) and draws its own moment.
+ */
+
+@property --wpulike-p {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.wpulike-crown,
+.wpulike-confetti {
+  .wp_ulike_general_class {
+    align-items: center;
+  }
+
+  .wpulike-stage {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    pointer-events: none;
+  }
+
+  .wpulike-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    transition: translate 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .wpulike-svg-mark {
+    grid-area: 1 / 1;
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    transition: opacity 140ms ease;
+
+    path {
+      fill: inherit;
+    }
+  }
+
+  .wpulike-svg-mark-on {
+    opacity: 0;
+  }
+
+  .count-box {
+    margin: 0;
+    color: inherit;
+    font-size: 18px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    line-height: 1;
+    white-space: nowrap;
+    // A small hop as the number changes, in either direction.
+    transform: translateY(calc(-5px * 4 * var(--wpulike-p) * (1 - var(--wpulike-p))));
+    transition: color 180ms ease;
+  }
+}
+
+.wpulike.wpulike-crown button.wp_ulike_btn,
+.wpulike.wpulike-confetti button.wp_ulike_btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: auto;
+  min-width: 44px;
+  min-height: 44px;
+  margin: 0;
+  padding: 0 12px 0 0;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  box-shadow: none;
+  color: inherit;
+  font-size: initial;
+  line-height: 1;
+  overflow: visible;
+  white-space: nowrap;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  --wpulike-p: 0;
+  transition: --wpulike-p 260ms linear;
+
+  &:hover,
+  &:focus,
+  &:focus-visible {
+    background: transparent;
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--wpulike-accent);
+    outline-offset: 2px;
+  }
+
+  // The mark lifts to meet the pointer. Liked marks stay put.
+  &:hover:not(.wp_ulike_btn_is_active) .wpulike-mark {
+    translate: 0 -2px;
+  }
+
+  &.wp_ulike_btn_is_active,
+  &.wp_ulike_btn_is_active:hover,
+  &.wp_ulike_btn_is_active:focus {
+    background: transparent;
+    color: var(--wpulike-accent);
+    --wpulike-p: 1;
+    transition: --wpulike-p 640ms linear;
+
+    .wpulike-svg-mark-off {
+      opacity: 0;
+    }
+
+    .wpulike-svg-mark-on {
+      opacity: 1;
+    }
+  }
+}
+
+.wpulike.wpulike-crown .wp_ulike_is_loading button.wp_ulike_btn,
+.wpulike.wpulike-confetti .wp_ulike_is_loading button.wp_ulike_btn {
+  background-image: none;
+
+  span,
+  svg,
+  i {
+    visibility: visible;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wpulike.wpulike-crown *,
+  .wpulike.wpulike-crown *::before,
+  .wpulike.wpulike-crown *::after,
+  .wpulike.wpulike-confetti *,
+  .wpulike.wpulike-confetti *::before,
+  .wpulike.wpulike-confetti *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+#buddypress #activity-stream .activity-meta,
+#buddypress #activity-stream .activity-comments,
+#buddypress #activity-stream .activity-inner,
+#bbpress-forums .bbp-reply-content,
+#bbpress-forums .bbp-topic-content,
+#bbpress-forums .bbp-forum-content {
+  .wpulike-crown button.wp_ulike_btn,
+  .wpulike-confetti button.wp_ulike_btn {
+    width: auto;
+    min-height: 44px;
+    padding: 0 12px 0 0;
+    border: 0;
+    border-radius: 22px;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active,
+  .wpulike-crown button.wp_ulike_btn.wp_ulike_btn_is_active:hover,
+  .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active,
+  .wpulike-confetti button.wp_ulike_btn.wp_ulike_btn_is_active:hover {
+    background: transparent;
+    color: var(--wpulike-accent);
+  }
+}

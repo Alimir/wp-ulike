@@ -23,6 +23,13 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
         protected $option_domain = 'wp_ulike_customize';
 
         /**
+         * Template wrapper class the rules being built are limited to ('' = global).
+         *
+         * @var string
+         */
+        protected $scope_style = '';
+
+        /**
          * Option name for cached CSS
          */
         protected $css_cache_option = 'wp_ulike_customizer_css_cache';
@@ -202,6 +209,27 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
                 }
             }
 
+            // Per-template styles: the same fields, limited to one template.
+            // Only sections that opt in (the Button section) take part.
+            if ( ! empty( $values[ $this->scope_values_key() ] ) && is_array( $values[ $this->scope_values_key() ] ) ) {
+                foreach ( $values[ $this->scope_values_key() ] as $style => $style_values ) {
+                    if ( ! is_string( $style ) || ! preg_match( '/^[a-z0-9_-]+$/i', $style ) || ! is_array( $style_values ) || empty( $style_values ) ) {
+                        continue;
+                    }
+
+                    $this->scope_style = $style;
+                    foreach ( $schema['pages'] as $page ) {
+                        foreach ( (array) ( $page['sections'] ?? array() ) as $section ) {
+                            if ( empty( $section['template_scope'] ) || empty( $section['fields'] ) || ! is_array( $section['fields'] ) ) {
+                                continue;
+                            }
+                            $this->process_fields( $section['fields'], $style_values, '', $media_maps );
+                        }
+                    }
+                    $this->scope_style = '';
+                }
+            }
+
             return $this->media_maps_to_css( $media_maps );
         }
 
@@ -284,6 +312,87 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
         }
 
         /**
+         * Limit a field's selector list to one template.
+         *
+         * Every template wrapper carries wpulike-style-{key} (added in
+         * wp_ulike_add_template_style_class). Global rules target "all but
+         * engagement templates", so that part is swapped for the template class. The class is repeated so a
+         * template rule always beats the global one, whatever the order or
+         * media query. A selector that already names the template is kept,
+         * one that names another template is dropped, and a bare .wpulike
+         * selector (Pro additions) is scoped by its wrapper.
+         *
+         * @param string $selector Comma separated selectors.
+         * @param string $style    Template key, e.g. wpulike-crown.
+         * @return string Scoped selectors, or '' when none apply.
+         */
+        /**
+         * Key the per-template values are stored under.
+         *
+         * @return string
+         */
+        protected function scope_values_key() {
+            $config = wp_ulike_get_template_scope_config();
+            return $config['values_key'];
+        }
+
+        protected function scope_selector( $selector, $style ) {
+            $config = wp_ulike_get_template_scope_config();
+            $token  = $config['token'];
+            $class  = wp_ulike_get_template_style_class( $style );
+            $double = '.' . $class . '.' . $class;
+            $names  = array();
+            foreach ( wp_ulike_get_template_class_names( $style ) as $name ) {
+                $names[] = preg_quote( $name, '/' );
+            }
+            $named  = '/\.(?:' . implode( '|', $names ) . ')(?![\w-])/';
+            $bare   = '/^' . preg_quote( $config['root'], '/' ) . '(?![\w-])/';
+            $scoped = array();
+
+            foreach ( $this->split_selector_list( $selector ) as $part ) {
+                if ( false !== strpos( $part, $token ) ) {
+                    // Global layout rules skip the fixed-layout templates; their own style must not.
+                    $scoped[] = str_replace( $config['strip'], '', str_replace( $token, $double, $part ) );
+                } elseif ( preg_match( $named, $part ) ) {
+                    // Names the template by its wrapper class: same wrapper, scoped class.
+                    $scoped[] = preg_replace( $named, $double, $part, 1 );
+                } elseif ( preg_match( $bare, $part ) ) {
+                    $scoped[] = preg_replace( $bare, $config['root'] . $double, $part, 1 );
+                }
+            }
+
+            return implode( ', ', $scoped );
+        }
+
+        /**
+         * Split a selector list on top-level commas (not those inside parentheses).
+         *
+         * @param string $selector Selector list.
+         * @return string[]
+         */
+        protected function split_selector_list( $selector ) {
+            $parts = array();
+            $depth = 0;
+            $start = 0;
+            $len   = strlen( $selector );
+
+            for ( $i = 0; $i < $len; $i++ ) {
+                $char = $selector[ $i ];
+                if ( '(' === $char ) {
+                    $depth++;
+                } elseif ( ')' === $char ) {
+                    $depth = max( 0, $depth - 1 );
+                } elseif ( ',' === $char && 0 === $depth ) {
+                    $parts[] = trim( substr( $selector, $start, $i - $start ) );
+                    $start   = $i + 1;
+                }
+            }
+            $parts[] = trim( substr( $selector, $start ) );
+
+            return array_values( array_filter( $parts, 'strlen' ) );
+        }
+
+        /**
          * Process fields recursively
          *
          * @param array  $fields     Fields array
@@ -294,6 +403,11 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
         protected function process_fields( $fields, $values, $path, &$media_maps ) {
             foreach ( $fields as $field ) {
                 if ( ! isset( $field['id'] ) ) {
+                    continue;
+                }
+
+                // Options that belong to the whole site (the login prompt is not a template).
+                if ( '' !== $this->scope_style && ! empty( $field['global_only'] ) ) {
                     continue;
                 }
 
@@ -338,6 +452,9 @@ if ( ! class_exists( 'wp_ulike_css_generator' ) ) {
                     $outputs = $this->generate_css_from_field( $field, $value );
                     foreach ( $outputs as $output ) {
                         $selector = $this->sanitize_css_selector( $output['selector'] );
+                        if ( ! empty( $selector ) && '' !== $this->scope_style ) {
+                            $selector = $this->scope_selector( $selector, $this->scope_style );
+                        }
                         if ( empty( $selector ) ) {
                             continue;
                         }

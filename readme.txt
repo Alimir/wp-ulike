@@ -5,8 +5,8 @@ Author: TechnoWich
 Tags: like button, voting, engagement, popular posts, ai
 Requires PHP: 7.3.0
 Requires at least: 6.0
-Tested up to: 7.1
-Stable tag: 5.2.9
+Tested up to: 7.2
+Stable tag: 5.2.10
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -198,6 +198,12 @@ WP ULike stores all votes in your own database and keeps working without an inte
 **Ask AI on Overview (optional).** Only when you open Overview and ask a question, WP ULike sends your question, the last few messages of that conversation, and totals, titles of your public posts and setup choices (such as which features are on) to the AI provider you connected under Settings > Connectors. With Pro, it adds aggregate figures such as views, countries and reactions, and your license status, never the key. No visitor or member details are sent. The conversation is saved only in your own browser.
 
 == Changelog ==
+
+= 5.2.10 =
+* Added: Crown and Confetti button templates. Their look grows as an item gets more likes.
+* Added: Customize → Button can style a single template on its own. Pick it from a list with pictures. "All buttons" works as before, and your current styles stay as they are.
+* Improved: Likers without a photo show their initials.
+* Improved: The Button preview shows the templates you use first and keeps the rest tidy.
 
 = 5.2.9 =
 * Security: Hardened voting, the likers box, and internal file locks.

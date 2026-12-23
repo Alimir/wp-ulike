@@ -859,3 +859,440 @@ if ( ! function_exists( 'wp_ulike_do_action_ref_array' ) ) {
 		do_action_ref_array( $hook, array_values( (array) $args ) );
 	}
 }
+
+if ( ! function_exists( 'wp_ulike_liker_hue' ) ) {
+	/**
+	 * Stable hue for a name. Same input, same color, every time.
+	 *
+	 * Lightness and chroma stay fixed (see wp_ulike_oklch_hex()). Only the hue
+	 * moves, which is what keeps a row of initials equally soft.
+	 *
+	 * @param string $seed Name or email.
+	 * @return int 0–359
+	 */
+	function wp_ulike_liker_hue( $seed ) {
+		$hash   = 5381;
+		$seed   = mb_strtolower( (string) $seed );
+		$length = mb_strlen( $seed );
+
+		for ( $i = 0; $i < $length; $i++ ) {
+			$hash = ( ( $hash * 33 ) + mb_ord( mb_substr( $seed, $i, 1 ) ) ) % 4294967296;
+		}
+
+		return (int) ( $hash % 360 );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_oklch_hex' ) ) {
+	/**
+	 * OKLCH to hex. Lightness is perceptual, so every hue stays the same weight.
+	 *
+	 * @param float $lightness 0–1.
+	 * @param float $chroma    Colorfulness.
+	 * @param float $hue       Degrees.
+	 * @return string
+	 */
+	function wp_ulike_oklch_hex( $lightness, $chroma, $hue ) {
+		$a = $chroma * cos( deg2rad( $hue ) );
+		$b = $chroma * sin( deg2rad( $hue ) );
+		$l = $lightness + 0.3963377774 * $a + 0.2158037573 * $b;
+		$m = $lightness - 0.1055613458 * $a - 0.0638541728 * $b;
+		$s = $lightness - 0.0894841775 * $a - 1.2914855480 * $b;
+		$l = $l ** 3;
+		$m = $m ** 3;
+		$s = $s ** 3;
+
+		$channels = array(
+			4.0767416621 * $l - 3.3077115913 * $m + 0.2309699292 * $s,
+			-1.2684380046 * $l + 2.6097574011 * $m - 0.3413193965 * $s,
+			-0.0041960863 * $l - 0.7034186147 * $m + 1.7076147010 * $s,
+		);
+
+		$hex = '#';
+		foreach ( $channels as $channel ) {
+			$channel = min( 1, max( 0, $channel ) );
+			$encoded = ( $channel <= 0.0031308 )
+				? 12.92 * $channel
+				: 1.055 * pow( $channel, 1 / 2.4 ) - 0.055;
+			$hex    .= str_pad( dechex( (int) round( $encoded * 255 ) ), 2, '0', STR_PAD_LEFT );
+		}
+
+		return $hex;
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_liker_colors' ) ) {
+	/**
+	 * Quiet initials pair: pale tint, darker ink, same hue.
+	 *
+	 * oklch(0.93 0.03 H) on oklch(0.40 0.06 H). Contrast stays above 7:1
+	 * and nothing clips, so a pile never looks like a bag of primary colors.
+	 *
+	 * @param string $seed Name or email.
+	 * @return array{bg:string,fg:string,hue:int}
+	 */
+	function wp_ulike_liker_colors( $seed ) {
+		$hue = wp_ulike_liker_hue( $seed );
+
+		return array(
+			'hue' => $hue,
+			'bg'  => wp_ulike_oklch_hex( 0.93, 0.03, $hue ),
+			'fg'  => wp_ulike_oklch_hex( 0.40, 0.06, $hue ),
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_name_initials' ) ) {
+	/**
+	 * First letter of the first and last name, or the first two letters of a single name.
+	 *
+	 * @param string $name Display name.
+	 * @return string
+	 */
+	function wp_ulike_get_name_initials( $name ) {
+		$name = trim( (string) preg_replace( '/\s+/u', ' ', wp_strip_all_tags( (string) $name ) ) );
+		if ( '' === $name ) {
+			return '?';
+		}
+
+		$parts = preg_split( '/\s+/u', $name );
+		$parts = is_array( $parts ) ? array_values( array_filter( $parts, 'strlen' ) ) : array();
+		if ( empty( $parts ) ) {
+			return '?';
+		}
+
+		if ( count( $parts ) >= 2 ) {
+			$letters = mb_substr( $parts[0], 0, 1 ) . mb_substr( $parts[ count( $parts ) - 1 ], 0, 1 );
+		} else {
+			$letters = mb_substr( $parts[0], 0, 2 );
+		}
+
+		$letters = mb_strtoupper( $letters );
+
+		return '' !== $letters ? $letters : '?';
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_is_gravatar_host' ) ) {
+	/**
+	 * Whether a URL points at Gravatar (or WordPress.com's avatar proxy).
+	 *
+	 * @param string $url Avatar URL.
+	 * @return bool
+	 */
+	function wp_ulike_is_gravatar_host( $url ) {
+		$host = wp_parse_url( $url, PHP_URL_HOST );
+		if ( ! is_string( $host ) || '' === $host ) {
+			return false;
+		}
+
+		return (bool) preg_match( '/(^|\.)(gravatar\.com|wp\.com)$/i', $host );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_is_placeholder_avatar_url' ) ) {
+	/**
+	 * Whether this URL is a generic stand-in rather than a person's photo.
+	 *
+	 * Mystery man, blank, forced Gravatar defaults, and the string "404"
+	 * (WordPress's own "no image" default) all count. Pro adds its uploaded
+	 * default avatar through the filter.
+	 *
+	 * @param string $url         Avatar URL.
+	 * @param mixed  $id_or_email User id, email, or user object.
+	 * @return bool
+	 */
+	function wp_ulike_is_placeholder_avatar_url( $url, $id_or_email = '' ) {
+		$url = is_string( $url ) ? trim( $url ) : '';
+		if ( '' === $url || in_array( strtolower( $url ), array( '404', 'mystery', 'blank', 'mm', 'mp', 'identicon', 'monsterid', 'wavatar', 'retro', 'robohash', 'gravatar_default' ), true ) ) {
+			return true;
+		}
+
+		$lower = strtolower( $url );
+		if ( false !== strpos( $lower, 'blank.gif' ) || false !== strpos( $lower, 'ad516503a11cd5ca435acc9bb6523536' ) ) {
+			return true;
+		}
+
+		// f=y asks Gravatar for the default image even when a photo exists.
+		if ( preg_match( '/[?&]f=y(?:&|$)/', $lower ) && wp_ulike_is_gravatar_host( $url ) ) {
+			return true;
+		}
+
+		// gravatar.com/avatar/ with no user hash is the shared default image.
+		if ( preg_match( '#gravatar\.com/avatar/?(?:\?|$)#', $lower ) ) {
+			return true;
+		}
+
+		return (bool) apply_filters( 'wp_ulike_is_placeholder_avatar_url', false, $url, $id_or_email );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_gravatar_probe_url' ) ) {
+	/**
+	 * Gravatar URL that 404s when the account has no photo.
+	 *
+	 * d=404 keeps the mystery-man image from loading. A real photo still returns 200.
+	 *
+	 * @param string $url  Gravatar URL.
+	 * @param int    $size Display size in pixels. The request is 2x for sharp screens.
+	 * @return string
+	 */
+	function wp_ulike_gravatar_probe_url( $url, $size ) {
+		$url = remove_query_arg( array( 'd', 'f', 's' ), $url );
+
+		return add_query_arg(
+			array(
+				's' => max( 16, absint( $size ) ) * 2,
+				'd' => '404',
+			),
+			$url
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_resolve_liker_identity' ) ) {
+	/**
+	 * Name and email for a liker avatar.
+	 *
+	 * @param mixed $id_or_email User id, email, WP_User, or a partial user object.
+	 * @param array $args        Optional `name` override.
+	 * @return array{user_id:int,email:string,name:string}
+	 */
+	function wp_ulike_resolve_liker_identity( $id_or_email, $args = array() ) {
+		$user_id = 0;
+		$email   = '';
+		$name    = ! empty( $args['name'] ) ? sanitize_text_field( $args['name'] ) : '';
+
+		if ( $id_or_email instanceof WP_User ) {
+			$user_id = (int) $id_or_email->ID;
+			$email   = (string) $id_or_email->user_email;
+			if ( '' === $name ) {
+				$name = trim( $id_or_email->first_name . ' ' . $id_or_email->last_name );
+				if ( '' === $name ) {
+					$name = (string) $id_or_email->display_name;
+				}
+			}
+		} elseif ( is_object( $id_or_email ) && ! empty( $id_or_email->ID ) ) {
+			$user_id = (int) $id_or_email->ID;
+			$email   = isset( $id_or_email->user_email ) ? (string) $id_or_email->user_email : '';
+			if ( '' === $name ) {
+				$first = (string) get_user_meta( $user_id, 'first_name', true );
+				$last  = (string) get_user_meta( $user_id, 'last_name', true );
+				$name  = trim( $first . ' ' . $last );
+				if ( '' === $name && ! empty( $id_or_email->display_name ) ) {
+					$name = (string) $id_or_email->display_name;
+				}
+			}
+		} elseif ( is_numeric( $id_or_email ) ) {
+			$user = get_userdata( (int) $id_or_email );
+			if ( $user ) {
+				return wp_ulike_resolve_liker_identity( $user, $args );
+			}
+		} elseif ( is_string( $id_or_email ) && is_email( $id_or_email ) ) {
+			$email = $id_or_email;
+			$user  = get_user_by( 'email', $id_or_email );
+			if ( $user ) {
+				$resolved = wp_ulike_resolve_liker_identity( $user, $args );
+				if ( '' === $name ) {
+					return $resolved;
+				}
+				$resolved['name'] = $name;
+				return $resolved;
+			}
+			if ( '' === $name ) {
+				$name = (string) strstr( $id_or_email, '@', true );
+			}
+		}
+
+		if ( '' === $name && $user_id ) {
+			$user = get_userdata( $user_id );
+			if ( $user ) {
+				$name  = (string) $user->display_name;
+				$email = '' !== $email ? $email : (string) $user->user_email;
+			}
+		}
+
+		return array(
+			'user_id' => $user_id,
+			'email'   => $email,
+			'name'    => $name,
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_liker_avatar_source' ) ) {
+	/**
+	 * Decide whether a liker has a real photo, a Gravatar worth trying, or neither.
+	 *
+	 * @param mixed $id_or_email User id, email, or user object.
+	 * @param int   $size        Avatar size in pixels.
+	 * @return array{type:string,url:string}
+	 */
+	function wp_ulike_get_liker_avatar_source( $id_or_email, $size = 64 ) {
+		$size = max( 16, absint( $size ) );
+		$data = get_avatar_data(
+			$id_or_email,
+			array(
+				'size'    => $size,
+				'default' => '404',
+			)
+		);
+		$url  = ( is_array( $data ) && isset( $data['url'] ) && is_string( $data['url'] ) ) ? $data['url'] : '';
+
+		if ( wp_ulike_is_placeholder_avatar_url( $url, $id_or_email ) ) {
+			return array(
+				'type' => 'initials',
+				'url'  => '',
+			);
+		}
+
+		if ( wp_ulike_is_gravatar_host( $url ) ) {
+			if ( ! get_option( 'show_avatars' ) ) {
+				return array(
+					'type' => 'initials',
+					'url'  => '',
+				);
+			}
+
+			return array(
+				'type' => 'gravatar',
+				'url'  => wp_ulike_gravatar_probe_url( $url, $size ),
+			);
+		}
+
+		if ( wp_http_validate_url( $url ) ) {
+			return array(
+				'type' => 'image',
+				'url'  => $url,
+			);
+		}
+
+		return array(
+			'type' => 'initials',
+			'url'  => '',
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_initials_svg_data_uri' ) ) {
+	/**
+	 * Letter avatar as an SVG data URI, for templates that only have an img src.
+	 *
+	 * @param string               $initials Letters.
+	 * @param array{bg:string,fg:string} $colors Palette pair.
+	 * @return string
+	 */
+	function wp_ulike_get_initials_svg_data_uri( $initials, $colors ) {
+		$bg = ( isset( $colors['bg'] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $colors['bg'] ) ) ? $colors['bg'] : '#e8eef2';
+		$fg = ( isset( $colors['fg'] ) && preg_match( '/^#[0-9A-Fa-f]{6}$/', $colors['fg'] ) ) ? $colors['fg'] : '#3c4a55';
+
+		$svg = sprintf(
+			'<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80" viewBox="0 0 80 80"><rect width="80" height="80" fill="%1$s"/><text x="40" y="40" dominant-baseline="central" text-anchor="middle" fill="%2$s" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,sans-serif" font-size="30" font-weight="600" letter-spacing="-0.8">%3$s</text></svg>',
+			$bg,
+			$fg,
+			esc_html( $initials )
+		);
+
+		return 'data:image/svg+xml;charset=UTF-8,' . rawurlencode( $svg );
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_liker_avatar_url' ) ) {
+	/**
+	 * Avatar URL for a liker, or an initials image when they have no photo.
+	 *
+	 * Custom modal templates still use this inside an img tag. A real upload
+	 * or Gravatar is returned as https. Everyone else gets a small SVG so the
+	 * gray Gravatar placeholder never shows.
+	 *
+	 * @param mixed $id_or_email User id, email, or user object.
+	 * @param int   $size        Avatar size in pixels.
+	 * @param array $args        Optional `name`.
+	 * @return string
+	 */
+	function wp_ulike_get_liker_avatar_url( $id_or_email, $size = 64, $args = array() ) {
+		$identity = wp_ulike_resolve_liker_identity( $id_or_email, $args );
+		$source   = wp_ulike_get_liker_avatar_source( $identity['user_id'] ? $identity['user_id'] : $id_or_email, $size );
+
+		if ( 'initials' !== $source['type'] && '' !== $source['url'] ) {
+			return $source['url'];
+		}
+
+		$seed = '' !== $identity['name'] ? $identity['name'] : $identity['email'];
+
+		return wp_ulike_get_initials_svg_data_uri(
+			wp_ulike_get_name_initials( $identity['name'] ),
+			wp_ulike_liker_colors( $seed )
+		);
+	}
+}
+
+if ( ! function_exists( 'wp_ulike_get_liker_avatar' ) ) {
+	/**
+	 * Liker avatar markup.
+	 *
+	 * A real uploaded photo is shown immediately. A Gravatar is requested with
+	 * d=404 and revealed by script only if it loads. Otherwise the person is
+	 * their initials on a light background — never the mystery-man placeholder.
+	 *
+	 * @param mixed $id_or_email User id, email, or user object.
+	 * @param int   $size        Avatar size in pixels.
+	 * @param array $args        Optional `class` and `name`.
+	 * @return string
+	 */
+	function wp_ulike_get_liker_avatar( $id_or_email, $size = 64, $args = array() ) {
+		$size     = max( 16, absint( $size ) );
+		$identity = wp_ulike_resolve_liker_identity( $id_or_email, $args );
+		$lookup   = $identity['user_id'] ? $identity['user_id'] : $id_or_email;
+		$source   = wp_ulike_get_liker_avatar_source( $lookup, $size );
+		$initials = wp_ulike_get_name_initials( $identity['name'] );
+		$seed     = '' !== $identity['name'] ? $identity['name'] : $identity['email'];
+		$colors   = wp_ulike_liker_colors( $seed );
+
+		$classes = array( 'wp-ulike-avatar' );
+		if ( ! empty( $args['class'] ) ) {
+			foreach ( preg_split( '/\s+/', (string) $args['class'] ) as $class_name ) {
+				$class_name = sanitize_html_class( $class_name );
+				if ( '' !== $class_name ) {
+					$classes[] = $class_name;
+				}
+			}
+		}
+
+		$style = sprintf(
+			'--wp-ulike-h:%1$d;--wp-ulike-avatar-size:%2$dpx;background-color:%3$s;color:%4$s;',
+			(int) $colors['hue'],
+			$size,
+			$colors['bg'],
+			$colors['fg']
+		);
+
+		$letters = sprintf(
+			'<span class="wp-ulike-avatar__letters" aria-hidden="true">%s</span>',
+			esc_html( $initials )
+		);
+
+		$image = '';
+		if ( 'image' === $source['type'] || 'gravatar' === $source['type'] ) {
+			$classes[] = ( 'image' === $source['type'] ) ? 'wp-ulike-avatar--photo is-loaded' : 'wp-ulike-avatar--maybe';
+			$image     = sprintf(
+				'<img class="wp-ulike-avatar__img avatar" src="%1$s" alt="" width="%2$d" height="%2$d" />',
+				esc_url( $source['url'] ),
+				$size
+			);
+		} else {
+			$classes[] = 'wp-ulike-avatar--initials';
+		}
+
+		$html = sprintf(
+			'<span class="%1$s" style="%2$s" role="img" aria-label="%3$s">%4$s%5$s</span>',
+			esc_attr( implode( ' ', $classes ) ),
+			esc_attr( $style ),
+			esc_attr( '' !== $identity['name'] ? $identity['name'] : $initials ),
+			$image,
+			$letters
+		);
+
+		return apply_filters( 'wp_ulike_liker_avatar_html', $html, $id_or_email, $size, $args );
+	}
+}

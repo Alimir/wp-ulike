@@ -10,6 +10,35 @@ if ( ! defined( 'WPINC' ) ) {
 }
 
 /*******************************************************
+  Template wrapper class
+*******************************************************/
+
+if ( ! function_exists( 'wp_ulike_add_template_style_class' ) ) {
+	/**
+	 * Print the template key on every button wrapper as wpulike-style-{key}.
+	 *
+	 * Templates name their wrapper in their own way (Pro uses wpulike-bookheart
+	 * for wp-ulike-pro-book-heart, and two templates share one class), so this
+	 * gives every template one predictable class. The customizer uses it to
+	 * style a single template.
+	 *
+	 * @param array $template_args Template arguments.
+	 * @return array
+	 */
+	function wp_ulike_add_template_style_class( $template_args ) {
+		if ( is_array( $template_args ) && ! empty( $template_args['style'] ) ) {
+			$class = wp_ulike_get_template_style_class( $template_args['style'] );
+			$existing = isset( $template_args['wrapper_class'] ) ? (string) $template_args['wrapper_class'] : '';
+			if ( false === strpos( ' ' . $existing . ' ', ' ' . $class . ' ' ) ) {
+				$template_args['wrapper_class'] = trim( $existing . ' ' . $class );
+			}
+		}
+		return $template_args;
+	}
+	add_filter( 'wp_ulike_add_templates_args', 'wp_ulike_add_template_style_class', 99 );
+}
+
+/*******************************************************
   Post Type Auto Display
 *******************************************************/
 

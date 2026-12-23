@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: WP ULike 5.2.8\n"
+"Project-Id-Version: WP ULike 5.2.10\n"
 "Report-Msgid-Bugs-To: https://wpulike.com\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: WP ULike Team <info@wpulike.com>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T08:33:07+00:00\n"
+"POT-Creation-Date: 2026-12-18T11:41:17+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: wp-ulike\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: admin/classes/class-wp-ulike-admin-pages.php:163
 #: admin/classes/class-wp-ulike-admin-pages.php:164
-#: admin/classes/class-wp-ulike-customizer-api.php:247
+#: admin/classes/class-wp-ulike-customizer-api.php:346
 #: admin/includes/templates/activation-pointer-dialog.php:22
 #: includes/blocks/index.php:18
 #: includes/classes/class-wp-ulike-abilities.php:42
@@ -332,6 +332,7 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:72
 #: admin/classes/class-wp-ulike-admin-panel.php:354
 #: admin/classes/class-wp-ulike-admin-panel.php:388
+#: admin/classes/class-wp-ulike-customizer-api.php:189
 #: admin/includes/templates/about.php:163
 #: admin/includes/templates/setup-wizard-dialog.php:74
 #: includes/classes/class-wp-ulike-overview.php:750
@@ -345,6 +346,7 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:73
 #: admin/classes/class-wp-ulike-admin-panel.php:355
 #: admin/classes/class-wp-ulike-admin-panel.php:401
+#: admin/classes/class-wp-ulike-customizer-api.php:190
 #: admin/includes/templates/about.php:164
 #: admin/includes/templates/setup-wizard-dialog.php:78
 #: includes/classes/class-wp-ulike-overview.php:756
@@ -357,6 +359,7 @@ msgstr ""
 #: admin/admin-ajax.php:345
 #: admin/classes/class-wp-ulike-admin-panel.php:74
 #: admin/classes/class-wp-ulike-admin-panel.php:356
+#: admin/classes/class-wp-ulike-customizer-api.php:191
 #: admin/includes/templates/about.php:165
 #: includes/classes/class-wp-ulike-overview.php:762
 #: includes/hooks/privacy.php:21
@@ -367,6 +370,7 @@ msgstr ""
 #: admin/admin-ajax.php:346
 #: admin/classes/class-wp-ulike-admin-panel.php:75
 #: admin/classes/class-wp-ulike-admin-panel.php:357
+#: admin/classes/class-wp-ulike-customizer-api.php:192
 #: admin/includes/templates/about.php:166
 #: includes/classes/class-wp-ulike-overview.php:770
 #: includes/hooks/privacy.php:22
@@ -412,8 +416,8 @@ msgstr ""
 #: admin/classes/class-wp-ulike-admin-panel.php:847
 #: admin/classes/class-wp-ulike-admin-panel.php:854
 #: admin/classes/class-wp-ulike-admin-panel.php:880
-#: admin/classes/class-wp-ulike-customizer-api.php:1194
-#: admin/classes/class-wp-ulike-customizer-api.php:1217
+#: admin/classes/class-wp-ulike-customizer-api.php:1384
+#: admin/classes/class-wp-ulike-customizer-api.php:1407
 #: admin/classes/class-wp-ulike-settings-api.php:1367
 #: admin/classes/class-wp-ulike-widget.php:440
 msgid "Like"
@@ -571,8 +575,8 @@ msgid "Date"
 msgstr ""
 
 #: admin/admin-ajax.php:399
-#: admin/classes/class-wp-ulike-customizer-api.php:1246
-#: includes/classes/class-wp-ulike-customizer.php:613
+#: admin/classes/class-wp-ulike-customizer-api.php:1436
+#: includes/classes/class-wp-ulike-customizer.php:620
 msgid "User"
 msgstr ""
 
@@ -723,7 +727,7 @@ msgstr ""
 
 #. translators: Generic error message shown when something goes wrong
 #: admin/admin-ajax.php:439
-#: admin/classes/class-wp-ulike-customizer-api.php:1279
+#: admin/classes/class-wp-ulike-customizer-api.php:1469
 #: admin/classes/class-wp-ulike-settings-api.php:1140
 msgid "Something went wrong"
 msgstr ""
@@ -1624,7 +1628,7 @@ msgid "Average rating"
 msgstr ""
 
 #: admin/admin-ajax.php:683
-#: includes/functions/templates.php:210
+#: includes/functions/templates.php:222
 msgid "Star Rating"
 msgstr ""
 
@@ -1637,7 +1641,7 @@ msgid "Star ratings in this period."
 msgstr ""
 
 #: admin/admin-ajax.php:686
-#: includes/functions/templates.php:202
+#: includes/functions/templates.php:214
 msgid "Emoji Reactions"
 msgstr ""
 
@@ -1785,8 +1789,8 @@ msgstr ""
 
 #: admin/admin-ajax.php:828
 #: admin/admin-ajax.php:952
-#: admin/classes/class-wp-ulike-customizer-api.php:673
-#: admin/classes/class-wp-ulike-customizer-api.php:680
+#: admin/classes/class-wp-ulike-customizer-api.php:775
+#: admin/classes/class-wp-ulike-customizer-api.php:782
 #: admin/classes/class-wp-ulike-settings-api.php:618
 #: admin/classes/class-wp-ulike-settings-api.php:626
 msgid "Invalid request data."
@@ -1794,7 +1798,7 @@ msgstr ""
 
 #: admin/admin-functions.php:133
 #: includes/classes/class-wp-ulike-customizer.php:54
-#: includes/classes/class-wp-ulike-customizer.php:213
+#: includes/classes/class-wp-ulike-customizer.php:214
 msgid "Button"
 msgstr ""
 
@@ -1893,13 +1897,13 @@ msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:122
 #: admin/includes/templates/about.php:712
-#: includes/functions/general.php:639
+#: includes/functions/general.php:632
 msgid "Customize"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-pages.php:129
 #: includes/classes/class-wp-ulike-hub.php:318
-#: includes/functions/general.php:632
+#: includes/functions/general.php:625
 #: includes/plugin.php:203
 msgid "Statistics"
 msgstr ""
@@ -1915,8 +1919,8 @@ msgstr ""
 #. translators: Generic label for general section
 #: admin/classes/class-wp-ulike-admin-panel.php:54
 #: admin/classes/class-wp-ulike-settings-api.php:1355
-#: includes/classes/class-wp-ulike-customizer.php:682
-#: includes/classes/class-wp-ulike-customizer.php:748
+#: includes/classes/class-wp-ulike-customizer.php:693
+#: includes/classes/class-wp-ulike-customizer.php:759
 #: includes/classes/class-wp-ulike-overview.php:514
 #: includes/classes/class-wp-ulike-overview.php:523
 msgid "General"
@@ -2604,7 +2608,7 @@ msgid "Choose whether to display an image icon or text label on the button."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:835
-#: includes/classes/class-wp-ulike-customizer.php:442
+#: includes/classes/class-wp-ulike-customizer.php:443
 msgid "Image"
 msgstr ""
 
@@ -2655,7 +2659,7 @@ msgid "Upload an image icon for the button state."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:911
-#: includes/classes/class-wp-ulike-customizer.php:459
+#: includes/classes/class-wp-ulike-customizer.php:460
 msgid "Counter"
 msgstr ""
 
@@ -2728,17 +2732,17 @@ msgid "Inline: Show avatars directly below the button. Popover: Show avatars in 
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:970
-#: admin/classes/class-wp-ulike-customizer-api.php:1191
+#: admin/classes/class-wp-ulike-customizer-api.php:1381
 msgid "Inline"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:971
-#: admin/classes/class-wp-ulike-customizer-api.php:1204
+#: admin/classes/class-wp-ulike-customizer-api.php:1394
 msgid "Popover"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:997
-#: includes/classes/class-wp-ulike-customizer.php:700
+#: includes/classes/class-wp-ulike-customizer.php:711
 msgid "Avatar Size"
 msgstr ""
 
@@ -2950,79 +2954,92 @@ msgstr ""
 msgid "Read More"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:712
+#: admin/classes/class-wp-ulike-customizer-api.php:214
+msgid "Display rule"
+msgstr ""
+
+#: admin/classes/class-wp-ulike-customizer-api.php:814
 #: admin/classes/class-wp-ulike-settings-api.php:660
 msgid "Settings saved successfully."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:811
+#: admin/classes/class-wp-ulike-customizer-api.php:918
 msgid "WP ULike Customizer Preview"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:977
+#: admin/classes/class-wp-ulike-customizer-api.php:1087
 msgid "Template preview not found."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1059
-#: includes/classes/class-wp-ulike-customizer.php:102
-#: includes/classes/class-wp-ulike-customizer.php:248
-#: includes/classes/class-wp-ulike-customizer.php:483
+#: admin/classes/class-wp-ulike-customizer-api.php:1192
+#: includes/classes/class-wp-ulike-customizer.php:103
+#: includes/classes/class-wp-ulike-customizer.php:249
+#: includes/classes/class-wp-ulike-customizer.php:484
 msgid "Normal"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1063
-#: includes/classes/class-wp-ulike-customizer.php:150
-#: includes/classes/class-wp-ulike-customizer.php:355
-#: includes/classes/class-wp-ulike-customizer.php:516
+#: admin/classes/class-wp-ulike-customizer-api.php:1196
+#: includes/classes/class-wp-ulike-customizer.php:151
+#: includes/classes/class-wp-ulike-customizer.php:356
+#: includes/classes/class-wp-ulike-customizer.php:517
 msgid "Active"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1070
-#: includes/classes/class-wp-ulike-customizer.php:170
-#: includes/classes/class-wp-ulike-customizer.php:402
-#: includes/classes/class-wp-ulike-customizer.php:541
+#: admin/classes/class-wp-ulike-customizer-api.php:1203
+#: includes/classes/class-wp-ulike-customizer.php:171
+#: includes/classes/class-wp-ulike-customizer.php:403
+#: includes/classes/class-wp-ulike-customizer.php:542
 msgid "Removed"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1273
-#: includes/classes/class-wp-ulike-customizer.php:871
+#. translators: %d: number of other templates.
+#: admin/classes/class-wp-ulike-customizer-api.php:1262
+msgid "Other templates (%d)"
+msgstr ""
+
+#: admin/classes/class-wp-ulike-customizer-api.php:1301
+msgid "Like + Dislike pair"
+msgstr ""
+
+#: admin/classes/class-wp-ulike-customizer-api.php:1463
+#: includes/classes/class-wp-ulike-customizer.php:882
 msgid "Info"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1273
+#: admin/classes/class-wp-ulike-customizer-api.php:1463
 msgid "Please wait..."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1276
-#: includes/classes/class-wp-ulike-customizer.php:913
+#: admin/classes/class-wp-ulike-customizer-api.php:1466
+#: includes/classes/class-wp-ulike-customizer.php:924
 msgid "Success"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1276
+#: admin/classes/class-wp-ulike-customizer-api.php:1466
 msgid "You liked this post."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1279
-#: includes/classes/class-wp-ulike-customizer.php:954
+#: admin/classes/class-wp-ulike-customizer-api.php:1469
+#: includes/classes/class-wp-ulike-customizer.php:965
 #: includes/pro.php:376
 msgid "Error"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1282
-#: includes/classes/class-wp-ulike-customizer.php:995
+#: admin/classes/class-wp-ulike-customizer-api.php:1472
+#: includes/classes/class-wp-ulike-customizer.php:1006
 msgid "Warning"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1282
+#: admin/classes/class-wp-ulike-customizer-api.php:1472
 msgid "Please check your settings."
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1298
-#: includes/classes/class-wp-ulike-customizer.php:572
+#: admin/classes/class-wp-ulike-customizer-api.php:1488
+#: includes/classes/class-wp-ulike-customizer.php:574
 msgid "Login Prompt"
 msgstr ""
 
-#: admin/classes/class-wp-ulike-customizer-api.php:1302
+#: admin/classes/class-wp-ulike-customizer-api.php:1492
 msgid "Your custom login template does not use the wp_ulike_login_prompt class, so these styles do not apply to it."
 msgstr ""
 
@@ -3464,7 +3481,7 @@ msgstr ""
 
 #. translators: Label for width field
 #: admin/classes/class-wp-ulike-settings-api.php:1341
-#: includes/classes/class-wp-ulike-customizer.php:764
+#: includes/classes/class-wp-ulike-customizer.php:775
 msgid "Width"
 msgstr ""
 
@@ -3602,7 +3619,7 @@ msgid "Simple"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-widget.php:635
-#: includes/classes/class-wp-ulike-customizer.php:611
+#: includes/classes/class-wp-ulike-customizer.php:618
 #: includes/functions/templates.php:35
 msgid "Heart"
 msgstr ""
@@ -4275,7 +4292,7 @@ msgid "Undo a mis-click. Then the vote stays."
 msgstr ""
 
 #: admin/includes/templates/setup-wizard-dialog.php:192
-#: includes/functions/general.php:1703
+#: includes/functions/general.php:1697
 msgid "Unlike once, then lock"
 msgstr ""
 
@@ -4424,233 +4441,233 @@ msgstr ""
 msgid "Unable to obtain lock for this request."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:60
+#: includes/classes/class-wp-ulike-customizer.php:61
 msgid "Wrapper"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:65
+#: includes/classes/class-wp-ulike-customizer.php:66
 msgid "Alignment"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:67
+#: includes/classes/class-wp-ulike-customizer.php:68
 msgid "Left"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:68
+#: includes/classes/class-wp-ulike-customizer.php:69
 msgid "Center"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:69
+#: includes/classes/class-wp-ulike-customizer.php:70
 msgid "Right"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:93
-#: includes/classes/class-wp-ulike-customizer.php:580
-#: includes/classes/class-wp-ulike-customizer.php:690
-#: includes/classes/class-wp-ulike-customizer.php:756
+#: includes/classes/class-wp-ulike-customizer.php:94
+#: includes/classes/class-wp-ulike-customizer.php:583
+#: includes/classes/class-wp-ulike-customizer.php:701
+#: includes/classes/class-wp-ulike-customizer.php:767
 msgid "Typography"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:107
-#: includes/classes/class-wp-ulike-customizer.php:135
-#: includes/classes/class-wp-ulike-customizer.php:156
-#: includes/classes/class-wp-ulike-customizer.php:176
-#: includes/classes/class-wp-ulike-customizer.php:260
-#: includes/classes/class-wp-ulike-customizer.php:318
-#: includes/classes/class-wp-ulike-customizer.php:367
-#: includes/classes/class-wp-ulike-customizer.php:414
-#: includes/classes/class-wp-ulike-customizer.php:494
-#: includes/classes/class-wp-ulike-customizer.php:528
-#: includes/classes/class-wp-ulike-customizer.php:553
-#: includes/classes/class-wp-ulike-customizer.php:637
-#: includes/classes/class-wp-ulike-customizer.php:708
-#: includes/classes/class-wp-ulike-customizer.php:883
-#: includes/classes/class-wp-ulike-customizer.php:924
-#: includes/classes/class-wp-ulike-customizer.php:965
-#: includes/classes/class-wp-ulike-customizer.php:1006
+#: includes/classes/class-wp-ulike-customizer.php:108
+#: includes/classes/class-wp-ulike-customizer.php:136
+#: includes/classes/class-wp-ulike-customizer.php:157
+#: includes/classes/class-wp-ulike-customizer.php:177
+#: includes/classes/class-wp-ulike-customizer.php:261
+#: includes/classes/class-wp-ulike-customizer.php:319
+#: includes/classes/class-wp-ulike-customizer.php:368
+#: includes/classes/class-wp-ulike-customizer.php:415
+#: includes/classes/class-wp-ulike-customizer.php:495
+#: includes/classes/class-wp-ulike-customizer.php:529
+#: includes/classes/class-wp-ulike-customizer.php:554
+#: includes/classes/class-wp-ulike-customizer.php:645
+#: includes/classes/class-wp-ulike-customizer.php:719
+#: includes/classes/class-wp-ulike-customizer.php:894
+#: includes/classes/class-wp-ulike-customizer.php:935
+#: includes/classes/class-wp-ulike-customizer.php:976
+#: includes/classes/class-wp-ulike-customizer.php:1017
 msgid "Background"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:114
-#: includes/classes/class-wp-ulike-customizer.php:143
-#: includes/classes/class-wp-ulike-customizer.php:162
-#: includes/classes/class-wp-ulike-customizer.php:182
-#: includes/classes/class-wp-ulike-customizer.php:282
-#: includes/classes/class-wp-ulike-customizer.php:340
-#: includes/classes/class-wp-ulike-customizer.php:388
-#: includes/classes/class-wp-ulike-customizer.php:434
-#: includes/classes/class-wp-ulike-customizer.php:501
-#: includes/classes/class-wp-ulike-customizer.php:534
-#: includes/classes/class-wp-ulike-customizer.php:559
-#: includes/classes/class-wp-ulike-customizer.php:644
-#: includes/classes/class-wp-ulike-customizer.php:715
-#: includes/classes/class-wp-ulike-customizer.php:890
-#: includes/classes/class-wp-ulike-customizer.php:931
-#: includes/classes/class-wp-ulike-customizer.php:972
-#: includes/classes/class-wp-ulike-customizer.php:1013
+#: includes/classes/class-wp-ulike-customizer.php:115
+#: includes/classes/class-wp-ulike-customizer.php:144
+#: includes/classes/class-wp-ulike-customizer.php:163
+#: includes/classes/class-wp-ulike-customizer.php:183
+#: includes/classes/class-wp-ulike-customizer.php:283
+#: includes/classes/class-wp-ulike-customizer.php:341
+#: includes/classes/class-wp-ulike-customizer.php:389
+#: includes/classes/class-wp-ulike-customizer.php:435
+#: includes/classes/class-wp-ulike-customizer.php:502
+#: includes/classes/class-wp-ulike-customizer.php:535
+#: includes/classes/class-wp-ulike-customizer.php:560
+#: includes/classes/class-wp-ulike-customizer.php:653
+#: includes/classes/class-wp-ulike-customizer.php:726
+#: includes/classes/class-wp-ulike-customizer.php:901
+#: includes/classes/class-wp-ulike-customizer.php:942
+#: includes/classes/class-wp-ulike-customizer.php:983
+#: includes/classes/class-wp-ulike-customizer.php:1024
 msgid "Border"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:121
-#: includes/classes/class-wp-ulike-customizer.php:508
+#: includes/classes/class-wp-ulike-customizer.php:122
+#: includes/classes/class-wp-ulike-customizer.php:509
 msgid "Outline"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:122
+#: includes/classes/class-wp-ulike-customizer.php:123
 msgid "The thin inner frame on templates that have one, such as Heart."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:129
-#: includes/classes/class-wp-ulike-customizer.php:305
+#: includes/classes/class-wp-ulike-customizer.php:130
+#: includes/classes/class-wp-ulike-customizer.php:306
 msgid "Hover"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:195
-#: includes/classes/class-wp-ulike-customizer.php:229
-#: includes/classes/class-wp-ulike-customizer.php:465
-#: includes/classes/class-wp-ulike-customizer.php:664
-#: includes/classes/class-wp-ulike-customizer.php:723
-#: includes/classes/class-wp-ulike-customizer.php:787
+#: includes/classes/class-wp-ulike-customizer.php:196
+#: includes/classes/class-wp-ulike-customizer.php:230
+#: includes/classes/class-wp-ulike-customizer.php:466
+#: includes/classes/class-wp-ulike-customizer.php:675
+#: includes/classes/class-wp-ulike-customizer.php:734
+#: includes/classes/class-wp-ulike-customizer.php:798
 msgid "Padding"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:205
-#: includes/classes/class-wp-ulike-customizer.php:239
-#: includes/classes/class-wp-ulike-customizer.php:474
-#: includes/classes/class-wp-ulike-customizer.php:732
+#: includes/classes/class-wp-ulike-customizer.php:206
+#: includes/classes/class-wp-ulike-customizer.php:240
+#: includes/classes/class-wp-ulike-customizer.php:475
+#: includes/classes/class-wp-ulike-customizer.php:743
 msgid "Margin"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:220
+#: includes/classes/class-wp-ulike-customizer.php:221
 msgid "Dimensions"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:253
-#: includes/classes/class-wp-ulike-customizer.php:311
-#: includes/classes/class-wp-ulike-customizer.php:360
-#: includes/classes/class-wp-ulike-customizer.php:407
-#: includes/classes/class-wp-ulike-customizer.php:488
-#: includes/classes/class-wp-ulike-customizer.php:521
-#: includes/classes/class-wp-ulike-customizer.php:546
-#: includes/classes/class-wp-ulike-customizer.php:588
-#: includes/classes/class-wp-ulike-customizer.php:876
-#: includes/classes/class-wp-ulike-customizer.php:918
-#: includes/classes/class-wp-ulike-customizer.php:959
-#: includes/classes/class-wp-ulike-customizer.php:1000
+#: includes/classes/class-wp-ulike-customizer.php:254
+#: includes/classes/class-wp-ulike-customizer.php:312
+#: includes/classes/class-wp-ulike-customizer.php:361
+#: includes/classes/class-wp-ulike-customizer.php:408
+#: includes/classes/class-wp-ulike-customizer.php:489
+#: includes/classes/class-wp-ulike-customizer.php:522
+#: includes/classes/class-wp-ulike-customizer.php:547
+#: includes/classes/class-wp-ulike-customizer.php:592
+#: includes/classes/class-wp-ulike-customizer.php:887
+#: includes/classes/class-wp-ulike-customizer.php:929
+#: includes/classes/class-wp-ulike-customizer.php:970
+#: includes/classes/class-wp-ulike-customizer.php:1011
 msgid "Text Color"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:268
-#: includes/classes/class-wp-ulike-customizer.php:327
-#: includes/classes/class-wp-ulike-customizer.php:375
-#: includes/classes/class-wp-ulike-customizer.php:422
+#: includes/classes/class-wp-ulike-customizer.php:269
+#: includes/classes/class-wp-ulike-customizer.php:328
+#: includes/classes/class-wp-ulike-customizer.php:376
+#: includes/classes/class-wp-ulike-customizer.php:423
 msgid "Icon Color"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:291
-#: includes/classes/class-wp-ulike-customizer.php:899
-#: includes/classes/class-wp-ulike-customizer.php:940
-#: includes/classes/class-wp-ulike-customizer.php:981
-#: includes/classes/class-wp-ulike-customizer.php:1022
+#: includes/classes/class-wp-ulike-customizer.php:292
+#: includes/classes/class-wp-ulike-customizer.php:910
+#: includes/classes/class-wp-ulike-customizer.php:951
+#: includes/classes/class-wp-ulike-customizer.php:992
+#: includes/classes/class-wp-ulike-customizer.php:1033
 msgid "Image Dimensions"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:299
-#: includes/classes/class-wp-ulike-customizer.php:349
-#: includes/classes/class-wp-ulike-customizer.php:396
+#: includes/classes/class-wp-ulike-customizer.php:300
+#: includes/classes/class-wp-ulike-customizer.php:350
+#: includes/classes/class-wp-ulike-customizer.php:397
 msgid "Like Image"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:453
+#: includes/classes/class-wp-ulike-customizer.php:454
 msgid "Custom Spinner"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:454
+#: includes/classes/class-wp-ulike-customizer.php:455
 msgid "Image shown on the button while a vote is saving."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:509
+#: includes/classes/class-wp-ulike-customizer.php:510
 msgid "The thin frame and pointer on templates that have one, such as Simple."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:595
+#: includes/classes/class-wp-ulike-customizer.php:600
 msgid "Link Color"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:601
+#: includes/classes/class-wp-ulike-customizer.php:607
 msgid "Accent"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:602
+#: includes/classes/class-wp-ulike-customizer.php:608
 msgid "Tints the icon, border, and background together."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:609
+#: includes/classes/class-wp-ulike-customizer.php:616
 msgid "Icon"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:612
+#: includes/classes/class-wp-ulike-customizer.php:619
 msgid "Lock"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:614
+#: includes/classes/class-wp-ulike-customizer.php:621
 msgid "None"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:651
-#: includes/classes/class-wp-ulike-customizer.php:775
+#: includes/classes/class-wp-ulike-customizer.php:661
+#: includes/classes/class-wp-ulike-customizer.php:786
 msgid "Border Radius"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:675
+#: includes/classes/class-wp-ulike-customizer.php:686
 msgid "Likers"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:742
+#: includes/classes/class-wp-ulike-customizer.php:753
 msgid "Toast"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:795
+#: includes/classes/class-wp-ulike-customizer.php:806
 msgid "Layout"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:800
+#: includes/classes/class-wp-ulike-customizer.php:811
 msgid "Position"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:802
+#: includes/classes/class-wp-ulike-customizer.php:813
 msgid "Bottom Right"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:803
+#: includes/classes/class-wp-ulike-customizer.php:814
 msgid "Bottom Left"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:804
+#: includes/classes/class-wp-ulike-customizer.php:815
 msgid "Top Right"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:805
+#: includes/classes/class-wp-ulike-customizer.php:816
 msgid "Top Left"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:841
+#: includes/classes/class-wp-ulike-customizer.php:852
 msgid "Vertical Offset"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:853
+#: includes/classes/class-wp-ulike-customizer.php:864
 msgid "Horizontal Offset"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:864
+#: includes/classes/class-wp-ulike-customizer.php:875
 #: includes/classes/class-wp-ulike-developer-options.php:426
 msgid "Styles"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-customizer.php:907
-#: includes/classes/class-wp-ulike-customizer.php:948
-#: includes/classes/class-wp-ulike-customizer.php:989
-#: includes/classes/class-wp-ulike-customizer.php:1030
+#: includes/classes/class-wp-ulike-customizer.php:918
+#: includes/classes/class-wp-ulike-customizer.php:959
+#: includes/classes/class-wp-ulike-customizer.php:1000
+#: includes/classes/class-wp-ulike-customizer.php:1041
 msgid "Icon Image"
 msgstr ""
 
@@ -5686,11 +5703,11 @@ msgstr ""
 msgid "Like Button"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setting-repo.php:329
+#: includes/classes/class-wp-ulike-setting-repo.php:332
 msgid "You need to login in order to like this post: "
 msgstr ""
 
-#: includes/classes/class-wp-ulike-setting-repo.php:331
+#: includes/classes/class-wp-ulike-setting-repo.php:334
 msgid "click here"
 msgstr ""
 
@@ -5909,64 +5926,64 @@ msgstr ""
 msgid "Table info is empty."
 msgstr ""
 
-#: includes/functions/general.php:633
+#: includes/functions/general.php:626
 msgid "Charts, top content, and engagement reports."
 msgstr ""
 
-#: includes/functions/general.php:636
+#: includes/functions/general.php:629
 msgid "Turning Statistics off hides the dashboard. Votes keep working and existing reports stay. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:640
+#: includes/functions/general.php:633
 msgid "Visual designer for button styles, colors, and templates, plus custom CSS and snippets. While off, designer styling is not applied. Custom CSS and snippets still work and stay editable there."
 msgstr ""
 
-#: includes/functions/general.php:645
+#: includes/functions/general.php:638
 msgid "Turning Customize off also stops its styling being applied, so buttons go back to their default look on the front end. Your saved design is kept and returns when you switch it back on. Turn it off?"
 msgstr ""
 
-#: includes/functions/general.php:945
+#: includes/functions/general.php:938
 msgid "Author page"
 msgstr ""
 
 #. translators: 1: list of template variables, 2: automatic profile variable, 3: author page variable.
-#: includes/functions/general.php:1006
+#: includes/functions/general.php:999
 msgid "Allowed Variables: %1$s. %2$s links to the profile from your profile plugin, or to the WordPress author page when you have none. %3$s always links to the author page. People with no published posts get no author page link."
 msgstr ""
 
-#: includes/functions/general.php:1686
+#: includes/functions/general.php:1680
 msgid "Unlimited votes"
 msgstr ""
 
-#: includes/functions/general.php:1687
+#: includes/functions/general.php:1681
 msgid "One vote per browser (cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1688
+#: includes/functions/general.php:1682
 msgid "One vote per person (user/IP)"
 msgstr ""
 
-#: includes/functions/general.php:1689
+#: includes/functions/general.php:1683
 msgid "Strict (user/IP + cookie)"
 msgstr ""
 
-#: includes/functions/general.php:1702
+#: includes/functions/general.php:1696
 msgid "Allow unlike"
 msgstr ""
 
-#: includes/functions/general.php:1704
+#: includes/functions/general.php:1698
 msgid "Lock the vote"
 msgstr ""
 
-#: includes/functions/general.php:1731
+#: includes/functions/general.php:1725
 msgid "Top of Content"
 msgstr ""
 
-#: includes/functions/general.php:1732
+#: includes/functions/general.php:1726
 msgid "Bottom of Content"
 msgstr ""
 
-#: includes/functions/general.php:1733
+#: includes/functions/general.php:1727
 msgid "Top and Bottom"
 msgstr ""
 
@@ -5978,83 +5995,91 @@ msgstr ""
 msgid "Animated Heart"
 msgstr ""
 
-#: includes/functions/templates.php:82
-msgid "Simple Up/Down Vote"
+#: includes/functions/templates.php:53
+msgid "Crown"
 msgstr ""
 
-#: includes/functions/templates.php:88
-msgid "Book Heart"
+#: includes/functions/templates.php:59
+msgid "Confetti"
 msgstr ""
 
 #: includes/functions/templates.php:94
-msgid "Check Mark"
+msgid "Simple Up/Down Vote"
 msgstr ""
 
 #: includes/functions/templates.php:100
-msgid "Voter Thumb"
+msgid "Book Heart"
 msgstr ""
 
 #: includes/functions/templates.php:106
-msgid "Check Vote"
+msgid "Check Mark"
 msgstr ""
 
 #: includes/functions/templates.php:112
-msgid "Broken Heart"
+msgid "Voter Thumb"
 msgstr ""
 
 #: includes/functions/templates.php:118
-msgid "Positive/Negative Circles"
+msgid "Check Vote"
 msgstr ""
 
 #: includes/functions/templates.php:124
-msgid "FeedBack"
+msgid "Broken Heart"
 msgstr ""
 
 #: includes/functions/templates.php:130
-msgid "Rating Face"
+msgid "Positive/Negative Circles"
 msgstr ""
 
 #: includes/functions/templates.php:136
-msgid "Rating Boy"
+msgid "FeedBack"
 msgstr ""
 
 #: includes/functions/templates.php:142
-msgid "Rating Girl"
+msgid "Rating Face"
 msgstr ""
 
 #: includes/functions/templates.php:148
-msgid "Up/Down Votes"
+msgid "Rating Boy"
 msgstr ""
 
 #: includes/functions/templates.php:154
-msgid "Star Thumb"
+msgid "Rating Girl"
 msgstr ""
 
 #: includes/functions/templates.php:160
-msgid "Arrow Votings"
+msgid "Up/Down Votes"
 msgstr ""
 
 #: includes/functions/templates.php:166
-msgid "Minimal Votings"
+msgid "Star Thumb"
 msgstr ""
 
 #: includes/functions/templates.php:172
-msgid "Badge Thumb"
+msgid "Arrow Votings"
 msgstr ""
 
 #: includes/functions/templates.php:178
-msgid "Fave Star"
+msgid "Minimal Votings"
 msgstr ""
 
 #: includes/functions/templates.php:184
-msgid "Pin Button"
+msgid "Badge Thumb"
 msgstr ""
 
 #: includes/functions/templates.php:190
-msgid "Clapping Button"
+msgid "Fave Star"
 msgstr ""
 
 #: includes/functions/templates.php:196
+msgid "Pin Button"
+msgstr ""
+
+#: includes/functions/templates.php:202
+msgid "Clapping Button"
+msgstr ""
+
+#: includes/functions/templates.php:208
 msgid "Smiley Switch button"
 msgstr ""
 
