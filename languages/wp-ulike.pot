@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-23T12:06:26+00:00\n"
+"POT-Creation-Date: 2026-12-23T12:28:11+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: wp-ulike\n"
@@ -2119,7 +2119,7 @@ msgid "Weekly Email Summary"
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:194
-msgid "Get one short email every Monday with last week's likes and your most liked posts. Nothing is sent until you turn this on."
+msgid "Get one short email every Monday with last week's likes and your most liked posts. Nothing is sent while your site gets no likes."
 msgstr ""
 
 #: admin/classes/class-wp-ulike-admin-panel.php:200
@@ -3956,7 +3956,7 @@ msgid "Back up"
 msgstr ""
 
 #: admin/includes/templates/about.php:726
-#: includes/classes/class-wp-ulike-texts.php:359
+#: includes/classes/class-wp-ulike-texts.php:367
 msgid "Translate texts"
 msgstr ""
 
@@ -4090,13 +4090,13 @@ msgid "Likes are on your posts again. Home and Pages wait until you invite them.
 msgstr ""
 
 #: admin/includes/templates/activation-pointer-dialog.php:36
-#: admin/includes/templates/setup-wizard-dialog.php:243
+#: admin/includes/templates/setup-wizard-dialog.php:246
 #: includes/classes/class-wp-ulike-setup-wizard.php:213
 msgid "Continue"
 msgstr ""
 
 #: admin/includes/templates/activation-pointer-dialog.php:37
-#: admin/includes/templates/setup-wizard-dialog.php:234
+#: admin/includes/templates/setup-wizard-dialog.php:237
 msgid "Open settings"
 msgstr ""
 
@@ -4509,15 +4509,19 @@ msgstr ""
 msgid "You are set"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:235
+#: admin/includes/templates/setup-wizard-dialog.php:234
+msgid "Every Monday you get one short email with your likes. You can turn it off on the Overview."
+msgstr ""
+
+#: admin/includes/templates/setup-wizard-dialog.php:238
 msgid "See it on your site"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:240
+#: admin/includes/templates/setup-wizard-dialog.php:243
 msgid "Use these choices"
 msgstr ""
 
-#: admin/includes/templates/setup-wizard-dialog.php:242
+#: admin/includes/templates/setup-wizard-dialog.php:245
 #: includes/classes/class-wp-ulike-setup-wizard.php:212
 msgid "Back"
 msgstr ""
@@ -6148,72 +6152,72 @@ msgstr ""
 msgid "Lists and Dates"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:357
+#: includes/classes/class-wp-ulike-texts.php:365
 msgid "Another language? Translate all texts at once, with AI or a file."
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:399
+#: includes/classes/class-wp-ulike-texts.php:407
 msgid "Post"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:400
+#: includes/classes/class-wp-ulike-texts.php:408
 msgid "Comment"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:401
+#: includes/classes/class-wp-ulike-texts.php:409
 msgid "Other content"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:404
+#: includes/classes/class-wp-ulike-texts.php:412
 msgid "one person"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:405
+#: includes/classes/class-wp-ulike-texts.php:413
 msgid "two people"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:406
+#: includes/classes/class-wp-ulike-texts.php:414
 msgid "three or more people"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:407
+#: includes/classes/class-wp-ulike-texts.php:415
 msgid "one person, names hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:408
+#: includes/classes/class-wp-ulike-texts.php:416
 msgid "several people, names hidden"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:409
+#: includes/classes/class-wp-ulike-texts.php:417
 msgid "one star"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:410
+#: includes/classes/class-wp-ulike-texts.php:418
 msgid "milestone"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:423
+#: includes/classes/class-wp-ulike-texts.php:431
 msgid "the person"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:424
+#: includes/classes/class-wp-ulike-texts.php:432
 msgid "the title"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:425
+#: includes/classes/class-wp-ulike-texts.php:433
 msgid "the second person"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:426
+#: includes/classes/class-wp-ulike-texts.php:434
 msgid "the number of people"
 msgstr ""
 
-#: includes/classes/class-wp-ulike-texts.php:427
+#: includes/classes/class-wp-ulike-texts.php:435
 msgid "the number"
 msgstr ""
 
 #. translators: %s: codes such as %1$s that the site fills in.
-#: includes/classes/class-wp-ulike-texts.php:439
+#: includes/classes/class-wp-ulike-texts.php:447
 msgid "Keep %s: it is filled in for you."
 msgstr ""
 

@@ -72,6 +72,9 @@ if ( ! class_exists( 'wp_ulike_register_action_hook' ) ) :
      * Fired for each blog when the plugin is activated.
      */
     private static function single_activate() {
+      // Read before the tables are created. Very old sites have it, but no settings.
+      $never_installed = false === get_option( 'wp_ulike_dbVersion', false );
+
       wp_ulike_activator::get_instance()->activate();
 
       $is_fresh_install = false;
@@ -82,11 +85,13 @@ if ( ! class_exists( 'wp_ulike_register_action_hook' ) ) :
       }
 
       // Claim the option before anything else can, so it is never autoloaded.
-      // Field defaults belong to the settings schema, not here -- this stays
-      // empty on purpose. A configured site stores 17-30 KB, which is far too
-      // much to unserialize on every request, including the many that never
-      // render a button. No-op once the option exists.
-      add_option( 'wp_ulike_settings', array(), '', 'no' );
+      // Field defaults belong to the settings schema, not here. A configured
+      // site stores 17-30 KB, which is far too much to unserialize on every
+      // request, including the many that never render a button.
+      // No-op once the option exists.
+      // One exception: new sites start with the weekly email on. Not in a
+      // network, where one administrator would get an email for every site.
+      add_option( 'wp_ulike_settings', $is_fresh_install && $never_installed && ! is_multisite() ? array( 'weekly_summary' => '1' ) : array(), '', 'no' );
 
       if ( $is_fresh_install && class_exists( 'WP_Ulike_Setup_Wizard' ) ) {
         WP_Ulike_Setup_Wizard::mark_pending();

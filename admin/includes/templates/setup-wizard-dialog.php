@@ -230,6 +230,9 @@ $current_symbol = isset( $style_options[ $current_style ]['symbol'] ) ? $style_o
 				<span class="wp-ulike-setup__tick" aria-hidden="true">&#10003;</span>
 				<h3 class="wp-ulike-setup__panel-title"><?php esc_html_e( 'You are set', 'wp-ulike' ); ?></h3>
 				<p class="wp-ulike-setup__panel-desc" data-setup-success-text></p>
+				<?php if ( WP_Ulike_Weekly_Summary::is_enabled() ) : ?>
+					<p class="wp-ulike-setup__hint"><?php esc_html_e( 'Every Monday you get one short email with your likes. You can turn it off on the Overview.', 'wp-ulike' ); ?></p>
+				<?php endif; ?>
 				<div class="wp-ulike-setup__success-actions" data-setup-success-actions hidden>
 					<a class="button button-primary" href="#" data-setup-open-settings><?php esc_html_e( 'Open settings', 'wp-ulike' ); ?></a>
 					<a class="button" href="#" target="_blank" rel="noopener" data-setup-view-site><?php esc_html_e( 'See it on your site', 'wp-ulike' ); ?></a>

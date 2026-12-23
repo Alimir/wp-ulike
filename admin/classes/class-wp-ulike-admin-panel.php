@@ -191,7 +191,7 @@ if ( ! class_exists( 'wp_ulike_admin_panel' ) ) {
                         'id'      => 'weekly_summary',
                         'type'    => 'switcher',
                         'title'   => esc_html__( 'Weekly Email Summary', 'wp-ulike' ),
-                        'desc'    => esc_html__( 'Get one short email every Monday with last week\'s likes and your most liked posts. Nothing is sent until you turn this on.', 'wp-ulike' ),
+                        'desc'    => esc_html__( 'Get one short email every Monday with last week\'s likes and your most liked posts. Nothing is sent while your site gets no likes.', 'wp-ulike' ),
                         'default' => false,
                     ),
                     array(
