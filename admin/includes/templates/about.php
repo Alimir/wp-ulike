@@ -297,10 +297,8 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 								<?php $saved_model = (string) wp_ulike_get_option( 'ai_model', '' ); ?>
 								<form class="wp-ulike-about-ask__form wp-ulike-about-ask__model" hidden>
 									<label for="wp-ulike-ask-model"><?php esc_html_e( 'AI model for answers, translations and the weekly email', 'wp-ulike' ); ?></label>
-									<input type="text" id="wp-ulike-ask-model" list="wp-ulike-ask-models" maxlength="100" autocomplete="off" spellcheck="false" dir="ltr" placeholder="<?php esc_attr_e( 'Search models…', 'wp-ulike' ); ?>" />
-									<datalist id="wp-ulike-ask-models"></datalist>
-									<button type="submit" class="button"><?php esc_html_e( 'Save', 'wp-ulike' ); ?></button>
-									<button type="button" class="button-link" data-model-reset><?php esc_html_e( 'Use automatic', 'wp-ulike' ); ?></button>
+									<input type="text" id="wp-ulike-ask-model" role="combobox" aria-expanded="true" aria-autocomplete="list" aria-controls="wp-ulike-ask-models" maxlength="100" autocomplete="off" spellcheck="false" placeholder="<?php esc_attr_e( 'Search models…', 'wp-ulike' ); ?>" />
+									<ul class="wp-ulike-about-ask__models" id="wp-ulike-ask-models" role="listbox" aria-label="<?php esc_attr_e( 'AI models', 'wp-ulike' ); ?>"></ul>
 									<p class="wp-ulike-ov__hint" role="status" data-model-status></p>
 								</form>
 								<p class="wp-ulike-ov__hint"><?php esc_html_e( 'Powered by the AI provider you connected in WordPress. Only totals, public post titles and your setup choices are shared.', 'wp-ulike' ); ?></p>
@@ -331,8 +329,10 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 						input = box.querySelector( 'input[type="text"]' ),
 						modelForm = box.querySelector( '.wp-ulike-about-ask__model' ),
 						modelInput = modelForm.querySelector( 'input' ),
-						modelList = modelForm.querySelector( 'datalist' ),
-						modelSubmit = modelForm.querySelector( 'button[type="submit"]' ),
+						modelList = modelForm.querySelector( 'ul' ),
+						models = [],
+						modelActive = null,
+						modelSaving = false,
 						failed = <?php echo WP_Ulike_Overview::js( __( 'Something went wrong. Please try again.', 'wp-ulike' ) ); ?>,
 						modelStatus = modelForm.querySelector( '[data-model-status]' ),
 						modelSaved = <?php echo WP_Ulike_Overview::js( $saved_model ); ?>,
@@ -415,28 +415,60 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					}
 
 					var modelsLoaded = false;
-					// The list comes from the connected providers; asked once. Any name can be typed when there is no list.
+					// The list comes from the connected providers; asked once.
 					function loadModels() {
 						if ( modelsLoaded ) { return; }
 						modelsLoaded = true;
+						modelStatus.textContent = <?php echo WP_Ulike_Overview::js( __( 'Loading models…', 'wp-ulike' ) ); ?>;
 						var q = new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( WP_Ulike_Assistant::ACTION . '_models' ); ?>, nonce: box.dataset.nonce } );
 						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: q } )
 							.then( function ( r ) { return r.json(); } )
 							.then( function ( r ) {
-								( r && Array.isArray( r.data ) ? r.data : [] ).forEach( function ( m ) {
-									var o = document.createElement( 'option' );
-									o.value = m.id;
-									o.label = m.provider;
-									modelList.appendChild( o );
-								} );
+								models = r && Array.isArray( r.data ) ? r.data : [];
+								modelStatus.textContent = '';
+								showModels();
 							} )
-							.catch( function () { modelsLoaded = false; } );
+							.catch( function () { modelsLoaded = false; modelStatus.textContent = failed; } );
 					}
-					// Empty, so the browser offers the whole list; the model in use stays visible below.
+					function setActive( item, still ) {
+						if ( modelActive ) { modelActive.classList.remove( 'is-active' ); }
+						modelActive = item || null;
+						if ( ! item ) { modelInput.removeAttribute( 'aria-activedescendant' ); return; }
+						item.classList.add( 'is-active' );
+						modelInput.setAttribute( 'aria-activedescendant', item.id );
+						if ( still ) { return; }
+						// Only the list scrolls, never the page.
+						if ( item.offsetTop < modelList.scrollTop ) { modelList.scrollTop = item.offsetTop; }
+						if ( item.offsetTop + item.offsetHeight > modelList.scrollTop + modelList.clientHeight ) { modelList.scrollTop = item.offsetTop + item.offsetHeight - modelList.clientHeight; }
+					}
+					// "Automatic" first, then every model that has all the typed words.
+					function showModels() {
+						var words = modelInput.value.toLowerCase().split( /\s+/ ).filter( Boolean ), selected = null;
+						modelList.textContent = '';
+						[ { id: '', provider: <?php echo WP_Ulike_Overview::js( __( 'Recommended', 'wp-ulike' ) ); ?> } ].concat( models ).forEach( function ( m, n ) {
+							var name = m.id || automatic, text = ( name + ' ' + m.provider ).toLowerCase();
+							if ( ! words.every( function ( w ) { return text.indexOf( w ) > -1; } ) ) { return; }
+							var item = document.createElement( 'li' ), title = document.createElement( 'bdi' ), from = document.createElement( 'span' );
+							item.id = 'wp-ulike-ask-model-' + n;
+							item.setAttribute( 'role', 'option' );
+							item.setAttribute( 'aria-selected', m.id === modelSaved ? 'true' : 'false' );
+							item.dataset.model = m.id;
+							title.textContent = name;
+							from.textContent = m.provider;
+							item.appendChild( title );
+							item.appendChild( from );
+							modelList.appendChild( item );
+							if ( m.id === modelSaved ) { selected = item; }
+						} );
+						modelList.hidden = ! modelList.children.length;
+						if ( models.length ) { modelStatus.textContent = modelList.hidden ? <?php echo WP_Ulike_Overview::js( __( 'No model found.', 'wp-ulike' ) ); ?> : ''; }
+						setActive( selected || modelList.firstElementChild );
+					}
 					function openModels() {
 						modelInput.value = '';
 						modelStatus.textContent = '';
 						modelForm.hidden = false;
+						showModels();
 						loadModels();
 					}
 
@@ -499,28 +531,48 @@ $group_order    = array( 'engagement', 'setup', 'pro' );
 					} );
 					function saveModel( model ) {
 						var save = new URLSearchParams( { action: <?php echo WP_Ulike_Overview::js( WP_Ulike_Assistant::ACTION . '_model' ); ?>, nonce: box.dataset.nonce, model: model } );
-						modelStatus.textContent = '';
-						modelSubmit.disabled = true;
+						if ( modelSaving ) { return; }
+						modelSaving = true;
+						modelStatus.textContent = <?php echo WP_Ulike_Overview::js( __( 'Saving…', 'wp-ulike' ) ); ?>;
 						fetch( ajaxurl, { method: 'POST', credentials: 'same-origin', body: save } )
 							.then( function ( r ) { return r.json(); } )
 							.then( function ( r ) {
-								if ( ! r || ! r.success ) { modelStatus.textContent = r && r.data && r.data.message || ''; return; }
+								if ( ! r || ! r.success ) { modelStatus.textContent = r && r.data && r.data.message || failed; return; }
 								modelSaved = model;
 								current.querySelector( '.wp-ulike-about-ask__current-name' ).textContent = model || automatic;
 								modelForm.hidden = true;
+								current.querySelector( '[data-model-edit]' ).focus( { preventScroll: true } );
 								// A question that failed because of the model is asked again.
 								if ( retryLast ) { ask( last[0], last[1], last[2], true ); }
 							} )
 							.catch( function () { modelStatus.textContent = failed; } )
-							.then( function () { modelSubmit.disabled = false; } );
+							.then( function () { modelSaving = false; } );
 					}
 					modelForm.addEventListener( 'submit', function ( e ) {
 						e.preventDefault();
-						var model = modelInput.value.trim();
-						if ( model ) { saveModel( model ); } else { modelInput.focus(); }
+						// Providers that do not share a list: the typed name is used.
+						if ( ! models.length && modelInput.value.trim() ) { saveModel( modelInput.value.trim() ); return; }
+						if ( modelActive ) { saveModel( modelActive.dataset.model ); }
 					} );
-					modelForm.addEventListener( 'click', function ( e ) {
-						if ( e.target.closest( '[data-model-reset]' ) ) { saveModel( '' ); }
+					modelInput.addEventListener( 'input', showModels );
+					modelInput.addEventListener( 'keydown', function ( e ) {
+						if ( 'Escape' === e.key ) {
+							modelForm.hidden = true;
+							current.querySelector( '[data-model-edit]' ).focus();
+						}
+						if ( 'ArrowDown' !== e.key && 'ArrowUp' !== e.key ) { return; }
+						e.preventDefault();
+						var to = modelActive && modelActive[ 'ArrowDown' === e.key ? 'nextElementSibling' : 'previousElementSibling' ];
+						if ( to ) { setActive( to ); }
+					} );
+					// Mouse and keyboard share one highlight.
+					modelList.addEventListener( 'mousemove', function ( e ) {
+						var item = e.target.closest( 'li' );
+						if ( item && item !== modelActive ) { setActive( item, true ); }
+					} );
+					modelList.addEventListener( 'click', function ( e ) {
+						var item = e.target.closest( 'li' );
+						if ( item ) { setActive( item ); saveModel( item.dataset.model ); }
 					} );
 					current.addEventListener( 'click', function ( e ) {
 						if ( ! e.target.closest( '[data-model-edit]' ) ) { return; }

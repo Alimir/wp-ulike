@@ -1495,6 +1495,54 @@ hr.wp-ulike-about-card__body + hr,
 			color: #646970;
 		}
 
+		.wp-ulike-about-ask__models {
+			position: relative;
+			width: 100%;
+			max-height: 216px;
+			margin: 0;
+			padding: 4px;
+			box-sizing: border-box;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			border: 1px solid #dcdcde;
+
+			&[hidden] {
+				display: none;
+			}
+
+			li {
+				display: flex;
+				align-items: baseline;
+				justify-content: space-between;
+				gap: 12px;
+				margin: 0;
+				padding: 7px 10px;
+				font-size: 13px;
+				line-height: 1.4;
+				cursor: pointer;
+
+				&.is-active {
+					background: rgba(var(--wpu-accent-rgb), 0.08);
+				}
+			}
+
+			bdi {
+				min-width: 0;
+				overflow-wrap: anywhere;
+			}
+
+			span {
+				flex: none;
+				font-size: 12px;
+				color: #646970;
+			}
+
+			[aria-selected='true'] bdi {
+				font-weight: 600;
+				color: var(--wpu-accent);
+			}
+		}
+
 		.wp-ulike-ov__hint {
 			width: 100%;
 			margin: 0;
