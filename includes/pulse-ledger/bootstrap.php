@@ -35,21 +35,6 @@ WP_Ulike_Pulse_Meta_Purge::init();
 WP_Ulike_Guest_Cache_Purge::init();
 WP_Ulike_Pulse_CLI::register();
 
-add_action(
-	'plugins_loaded',
-	static function () {
-		if ( function_exists( 'wp_cache_add_global_groups' ) ) {
-			wp_cache_add_global_groups(
-				array(
-					WP_ULIKE_SLUG,
-					WP_Ulike_Query_Cache::STATS_GROUP,
-				)
-			);
-		}
-	},
-	1
-);
-
 add_action( 'admin_post_wp_ulike_flush_stats_cache', 'wp_ulike_admin_post_flush_stats_cache' );
 
 if ( is_admin() && class_exists( 'WP_Ulike_Pulse_Admin' ) ) {

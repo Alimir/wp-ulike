@@ -18,13 +18,13 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Sync' ) ) {
 	const TIME_LIMIT      = 20;
 
 	/**
-	 * Blog-scoped MySQL GET_LOCK name (multisite-safe).
+	 * MySQL GET_LOCK name. Locks are shared by the whole database server, so it names the site.
 	 *
 	 * @return string
 	 */
 	private static function lock_name() {
 		global $wpdb;
-		return 'wp_ulike_pulse_sync_' . md5( (string) $wpdb->prefix );
+		return 'wp_ulike_pulse_sync_' . md5( DB_NAME . $wpdb->prefix );
 	}
 
 	/**

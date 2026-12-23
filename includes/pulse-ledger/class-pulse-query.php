@@ -1252,7 +1252,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Query' ) ) {
 			$item_id      = absint( $item_id );
 
 			if ( 'all' === $status ) {
-				$legacy_status = self::legacy_active_status_sql( 'l.status' );
+				$legacy_status = self::legacy_active_status_sql( 'l`.`status' );
 				$eng_status    = "e.engagement_key IN ('like','dislike') AND e.status = 'active'";
 			} else {
 				$legacy_status = $wpdb->prepare( 'l.status = %s', $status );

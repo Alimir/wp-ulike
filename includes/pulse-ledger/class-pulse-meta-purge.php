@@ -278,7 +278,7 @@ if ( ! class_exists( 'WP_Ulike_Pulse_Meta_Purge' ) ) {
 		 */
 		private static function lock_name() {
 			global $wpdb;
-			return 'wp_ulike_pulse_purge_' . md5( (string) $wpdb->prefix );
+			return 'wp_ulike_pulse_purge_' . md5( DB_NAME . $wpdb->prefix );
 		}
 	}
 }

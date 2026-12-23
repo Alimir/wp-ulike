@@ -120,17 +120,24 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		/**
 		 * get SQL results
 		 *
+		 * @param bool $with_source Keep which vote table each row came from, in `_src`.
 		 * @return object
 		 */
-		public function get_results(){
+		public function get_results( $with_source = false ){
 			if ( wp_ulike_use_pulse_queries() ) {
-				return WP_Ulike_Pulse_Log_Bridge::get_log_rows(
+				$rows = WP_Ulike_Pulse_Log_Bridge::get_log_rows(
 					$this->identifier,
 					$this->page,
 					$this->per_page,
 					$this->sort,
 					$this->search
 				);
+				if ( ! $with_source ) {
+					foreach ( $rows as $row ) {
+						unset( $row->_src );
+					}
+				}
+				return $rows;
 			}
 
 			$table = $this->legacy_table_sql();
@@ -226,7 +233,7 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 				$selected_ids = array();
 				foreach ( $items as $item ) {
 					if ( ! empty( $item['id'] ) ) {
-						$selected_ids[] = absint( $item['id'] );
+						$selected_ids[] = (int) $item['id'];
 					}
 				}
 				if ( ! empty( $selected_ids ) ) {
@@ -313,7 +320,14 @@ if ( ! class_exists( 'wp_ulike_logs' ) ) {
 		 * @return object
 		 */
 		private function get_trnasformed_rows(){
-			$dataset = $this->get_results();
+			$dataset = $this->get_results( true );
+			foreach ( $dataset as $row ) {
+				// The screen sends this ID back to delete the row (see WP_Ulike_Pulse_Log_Bridge::delete_log_row()).
+				if ( isset( $row->_src ) && 'legacy' === $row->_src ) {
+					$row->id = -absint( $row->id );
+				}
+				unset( $row->_src );
+			}
 			return $this->get_formatted_data( $dataset );
 		}
 
