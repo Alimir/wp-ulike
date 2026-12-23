@@ -128,21 +128,21 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 == Screenshots ==
 
-1. **Likes on posts and comments:** one click, no sign-up, and the count updates instantly.
+1. **Like button:** one tap on posts, comments, and products, no sign-up needed. The count and the faces of recent likers update instantly.
 
-2. **Notification bell:** members see who liked their posts and comments, grouped, in a panel that feels like Instagram.
+2. **Notification bell:** members see who liked their posts and comments, grouped, on desktop and phone.
 
-3. **Overview with Ask AI:** last week's likes, the busiest day, top posts, a plain tip, and quick answers, inside WordPress.
+3. **Top List block:** show your most liked posts and products on any page with the block or the `[wp_ulike_top]` shortcode.
 
-4. **Top List block:** show your most liked posts on any page with the block or the `[wp_ulike_top]` shortcode.
+4. **Overview with Ask AI:** last week's likes, the busiest day, your top posts, a plain tip, and answers to your questions, inside WordPress.
 
-5. **Live customizer:** pick a button style and change colors, icons, and spacing with a real-time preview.
+5. **AI features:** ask what to share next, get a Monday email with one idea for the week, and translate every visitor text in one click.
 
-6. **AI features:** Ask AI what to share next, a Monday email with one idea for the week, and every visitor text translated in one click.
+6. **Statistics:** trends, totals, top content, and your most active members, inside WordPress.
 
-7. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
+7. **Live customizer:** pick a button style and change colors, sizes, and spacing with a real-time preview.
 
-8. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
+8. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
 
 == Frequently Asked Questions ==
 
@@ -249,6 +249,7 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Improved: Settings backup is easier to use: pick Back up or Restore.
 * Security: Likers of private, draft and password-protected content can no longer be requested by visitors.
 * Improved: Erasing a person's data also removes them from saved likers lists.
+* Fixed: On sites where guests can like, the likers box could show too few faces, or the oldest likers first. It shows your latest members again.
 * Fixed: When several people like the same item at the same moment, every like is saved. Before, some of them could get an error on busy sites.
 * Fixed: Initials of likers show correctly for names that start with an emoji, and for Persian and Arabic names.
 * Fixed: Likes given while votes move to the new storage keep their latest state.
