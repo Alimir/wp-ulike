@@ -32,6 +32,10 @@ Pageviews tell you who showed up. Reactions tell you who cared. WP ULike ships a
 
 **Pro** (optional) adds who liked each post, deeper audience and content reports, and full WooCommerce store insights.
 
+= Your likes in your inbox, every Monday =
+
+One short email tells you how last week went: your likes, how that compares with the week before, your busiest day and your most liked posts. It works without AI. Connect an AI provider and it can also write the opening and give you one idea for the week. New sites get it from the start, and one click turns it off. Sites without likes get no email.
+
 = Ask AI about your own numbers =
 
 On WordPress 7.0 or newer, connect any AI provider under Settings > Connectors and Overview gains an **Ask AI** chat. Ask "How did last week go?", "What should I promote?" or "Where do I change this setting?" and get a short answer in your language, based on your real totals, top posts and setup. It keeps the conversation in your browser, lets you pick the model, and never changes anything on your site. With Pro, it also knows your views, countries, reactions and license. Everything is optional and off until you connect a provider.
@@ -76,7 +80,8 @@ Included with free:
 * **Auto-display settings** for posts, comments, BuddyPress, bbPress, and WooCommerce
 * **Notification Bell** that tells members who liked their posts, comments and topics, as a menu item, block or `[wp_ulike_bell]` shortcode
 * **Your own words and language:** change or translate what visitors read, with AI, a file or by hand. Ready for WPML
-* **Weekly email summary** and **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
+* **Weekly email summary** with your likes and most liked posts, every Monday
+* **Ask AI** on Overview, optional and powered by the AI provider you connect in WordPress 7.0 or newer
 * **Settings backup** (JSON export/import) and **Site Health** table check
 * **Privacy tools** for user-linked vote data and optional IP anonymization
 
@@ -125,15 +130,19 @@ Works out of the box. [Documentation](https://docs.wpulike.com/?utm_source=wp-re
 
 1. **Likes on posts and comments:** one click, no sign-up, and the count updates instantly.
 
-2. **Top List block:** show your most liked posts on any page with the block or the `[wp_ulike_top]` shortcode.
+2. **Notification bell:** members see who liked their posts and comments, grouped, in a panel that feels like Instagram.
 
-3. **Overview:** last week's likes, the busiest day, top posts, a plain tip, and Ask AI for quick answers, inside WordPress.
+3. **Overview with Ask AI:** last week's likes, the busiest day, top posts, a plain tip, and quick answers, inside WordPress.
 
-4. **Live customizer:** pick a button style and change colors, icons, and spacing with a real-time preview.
+4. **Top List block:** show your most liked posts on any page with the block or the `[wp_ulike_top]` shortcode.
 
-5. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
+5. **Live customizer:** pick a button style and change colors, icons, and spacing with a real-time preview.
 
-6. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
+6. **AI features:** Ask AI what to share next, a Monday email with one idea for the week, and every visitor text translated in one click.
+
+7. **Content settings:** choose where buttons appear on posts, comments, WooCommerce, BuddyPress, and bbPress.
+
+8. **Statistics:** totals, trends, top content, and the best time to publish, inside WordPress.
 
 == Frequently Asked Questions ==
 
@@ -233,6 +242,7 @@ WP ULike stores all votes in your own database and keeps working without an inte
 * Added: After an update, administrators hear about useful new features once, on the Dashboard or Plugins screen, one at a time. Nothing is turned on without asking.
 * Added: Translate texts in the Overview. Translate everything visitors read with your AI provider in one click, or download the texts, change them anywhere and import them again.
 * Added: Change the wording of the bell, the Top List and dates yourself under Settings → Translations → Strings. The texts are ready for WPML too.
+* Improved: New sites start with the weekly email summary on. Existing sites keep their choice, and it can be turned off on the Overview.
 * Improved: On sites in another language, the Overview suggests translating texts visitors still read in English.
 * Improved: Settings backup is easier to use: pick Back up or Restore.
 * Security: Likers of private, draft and password-protected content can no longer be requested by visitors.
