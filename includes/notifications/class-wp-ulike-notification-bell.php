@@ -146,6 +146,11 @@ if ( ! class_exists( 'WP_Ulike_Notification_Bell' ) ) {
 		 * @return void
 		 */
 		public static function enqueue_script() {
+			// A menu, a block and a page can each ask for it. The settings are printed once.
+			if ( wp_script_is( self::HANDLE, 'enqueued' ) ) {
+				return;
+			}
+
 			$suffix = '.min';
 			// @if DEV
 			$suffix = '';
