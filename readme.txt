@@ -431,7 +431,7 @@ WP ULike stores all votes in your own database and keeps working without an inte
 
 == Upgrade Notice ==
 = 5.3.0 =
-New: a Notification Bell that shows members who liked their posts, and one-click translation of all texts. Using WP ULike Pro? Update WP ULike first, then Pro to 2.4.0.
+New: a Notification Bell that shows members who liked their posts, and one-click translation of all texts. Using WP ULike Pro? Update WP ULike first, then Pro to 2.4.0. If you use a page cache, clear it after updating.
 
 = 5.2.7 =
 Security update. Please update now, then purge your page cache if you use a full-page cache plugin. If guest votes behave differently afterwards, see the FAQ.
